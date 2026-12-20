@@ -389,7 +389,7 @@ function toast(text){
 
 /* ===== product photography ===== */
 function productArt(p){
-  return '<img src="'+p.img+'" alt="'+esc(p.alt)+'" width="900" height="900" decoding="async">';
+  return '<img src="'+p.img+'" alt="'+esc(p.alt)+'" width="900" height="900">';
 }
 
 function discountPct(p){ return p.old > p.price ? Math.round((1 - p.price/p.old) * 100) : 0; }
