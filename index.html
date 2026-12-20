@@ -1,345 +1,19 @@
-<html lang="ar" dir="rtl"><head>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="description" content="دار — عطور وعناية بالبشرة. كتالوج وسلة وطلب كضيف بالجنيه المصري، والدفع عند الاستلام أو دفع إلكتروني تجريبي.">
-<link rel="icon" href="data:,">
+<meta name="theme-color" content="#0d3b3e">
+<meta name="description" content="دار — عطور وعناية بالبشرة. كتالوج وسلة وطلب كضيف بالجنيه المصري، مع دفع عند الاستلام.">
 <title>دار — عطور وعناية بالبشرة</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<style>
-:root{
-  color-scheme:light dark;
-  --bg:#f6ecdb; --bg2:#efe0c8; --surface:#fffaf0; --surface2:#fbf2e0;
-  --ink:#22302c; --muted:#6d6152; --line:#e2d2b6;
-  --teal:#0d3b3e; --teal2:#14555a; --terra:#b5502f; --terra-d:#96401f;
-  --amber:#c98a2d; --ok:#1e7a4f; --err:#b3261e; --gold-soft:#f3dfba;
-  --shadow:0 10px 30px rgba(60,40,10,.14); --radius:18px;
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#0c1d1e; --bg2:#0a1718; --surface:#132a2b; --surface2:#173334;
-    --ink:#f0e6d2; --muted:#b7a98f; --line:#27484a;
-    --teal:#0a2e30; --teal2:#1d6a70; --terra:#d97a52; --terra-d:#e08a63;
-    --amber:#d9a44a; --ok:#4cc38a; --err:#ff8a80; --gold-soft:#27484a;
-    --shadow:0 10px 30px rgba(0,0,0,.45);
-  }
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--bg);color:var(--ink);
-  font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.65;
-  padding-bottom:calc(68px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-}
-@media(min-width:860px){body{padding-bottom:0}}
-h1,h2,h3,.brand{font-family:"El Messiri",serif;line-height:1.3}
-img{max-width:100%;display:block}
-button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
-.wrap{max-width:1180px;margin-inline:auto;padding-inline:16px}
-.muted{color:var(--muted)} .small{font-size:.88rem}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  min-height:48px;padding:10px 22px;border-radius:999px;border:1px solid transparent;
-  background:var(--terra);color:#fff;font-weight:700;text-decoration:none;
-  transition:background .15s,transform .15s;
-}
-.btn:hover{background:var(--terra-d)}
-.btn:active{transform:scale(.98)}
-.btn[disabled]{opacity:.55;cursor:not-allowed}
-.btn.ghost{background:transparent;border-color:var(--teal2);color:var(--teal2)}
-@media(prefers-color-scheme:dark){.btn.ghost{color:var(--ink)}}
-.btn.teal{background:var(--teal);color:#f6ecdb}
-.btn.block{width:100%}
-.chip{
-  display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 16px;
-  border-radius:999px;border:1px solid var(--line);background:var(--surface);
-  font-weight:600;white-space:nowrap;
-}
-.chip[aria-pressed="true"]{background:var(--teal);color:#f6ecdb;border-color:var(--teal)}
-
-/* announcement + header */
-.announce{background:var(--teal);color:#f3e7d3;text-align:center;padding:8px 14px;font-size:.92rem;font-weight:600}
-header.site{
-  position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);
-  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
-}
-.header-in{display:flex;align-items:center;gap:14px;min-height:64px}
-.brand{font-size:1.9rem;font-weight:700;color:var(--teal2);text-decoration:none;line-height:1}
-@media(prefers-color-scheme:dark){.brand{color:var(--ink)}}
-.brand small{display:block;font-family:"IBM Plex Sans Arabic",sans-serif;font-size:.68rem;font-weight:600;color:var(--terra);letter-spacing:.04em}
-nav.main{display:none;gap:4px;margin-inline-start:12px}
-@media(min-width:860px){nav.main{display:flex}}
-nav.main button{background:none;border:0;min-height:44px;padding:8px 14px;font-weight:600;border-radius:999px}
-nav.main button:hover,nav.main button.active{background:var(--gold-soft)}
-.header-actions{margin-inline-start:auto;display:flex;gap:6px;align-items:center}
-.icon-btn{
-  position:relative;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);
-  background:var(--surface);display:grid;place-items:center;font-size:1.15rem;
-}
-.cart-count{
-  position:absolute;top:0;inset-inline-end:0;min-width:22px;height:22px;padding:0 5px;
-  border-radius:999px;background:var(--terra);color:#fff;font-size:.78rem;font-weight:700;
-  display:grid;place-items:center;
-}
-.cart-count[hidden]{display:none}
-
-/* hero */
-.hero{position:relative;border-radius:0 0 28px 28px;overflow:hidden;background:var(--teal)}
-.hero img{width:100%;height:min(62vh,540px);object-fit:cover;object-position:center 68%}
-.hero-card{
-  position:relative;margin:-86px 16px 0;background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;
-}
-@media(min-width:860px){
-  .hero-card{max-width:560px;margin:-170px 48px 0;padding:30px}
-}
-.hero-card h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.5rem);color:var(--teal2)}
-@media(prefers-color-scheme:dark){.hero-card h1{color:var(--ink)}}
-.hero-card p{margin:0 0 16px;color:var(--muted)}
-.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
-.honest{
-  margin-top:16px;padding:10px 14px;border-radius:12px;background:var(--surface2);
-  border:1px dashed var(--amber);font-size:.9rem;
-}
-section.block{padding:38px 0 6px}
-.sec-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:16px}
-.sec-head h2{margin:0;font-size:clamp(1.4rem,3.4vw,1.9rem)}
-.sec-head p{margin:2px 0 0;color:var(--muted)}
-.link-btn{background:none;border:0;color:var(--terra);font-weight:700;min-height:44px;padding:8px 4px}
-
-/* category tiles */
-.tiles{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:700px){.tiles{grid-template-columns:repeat(3,1fr)}}
-.tile{
-  position:relative;border:0;padding:0;border-radius:var(--radius);overflow:hidden;text-align:start;
-  min-height:190px;box-shadow:var(--shadow);background:var(--teal);
-}
-.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tile span{
-  position:absolute;inset-inline:0;bottom:0;padding:34px 18px 14px;color:#fff;font-weight:700;font-size:1.2rem;
-  background:linear-gradient(transparent,rgba(6,30,32,.82));font-family:"El Messiri",serif;
-}
-.tile span small{display:block;font-family:"IBM Plex Sans Arabic",sans-serif;font-size:.85rem;font-weight:500;opacity:.92}
-
-/* product grid */
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:18px}}
-@media(min-width:1024px){.grid{grid-template-columns:repeat(4,1fr)}}
-.card{
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-  overflow:hidden;display:flex;flex-direction:column;
-}
-.card .art{position:relative;border:0;padding:0;background:none;width:100%}
-.card .art svg{width:100%;height:auto;display:block}
-.badge{
-  position:absolute;top:10px;inset-inline-start:10px;background:var(--terra);color:#fff;
-  font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;
-}
-.badge.new{background:var(--teal2)}
-.badge.out{background:#5c554b}
-.wish{
-  position:absolute;top:8px;inset-inline-end:8px;width:44px;height:44px;border-radius:50%;
-  border:1px solid var(--line);background:var(--surface);font-size:1.1rem;display:grid;place-items:center;
-}
-.wish[aria-pressed="true"]{color:var(--terra);border-color:var(--terra)}
-.card-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
-.card-body h3{margin:0;font-size:1.05rem}
-.card-body .cat{color:var(--muted);font-size:.85rem}
-.price-row{display:flex;align-items:baseline;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
-.price{font-weight:700;font-size:1.12rem;color:var(--teal2)}
-@media(prefers-color-scheme:dark){.price{color:var(--amber)}}
-.old-price{color:var(--muted);text-decoration:line-through;font-size:.92rem}
-.card .add{margin:10px 14px 14px;min-height:46px}
-.stock-note{font-size:.85rem;color:var(--err);font-weight:600}
-
-/* shop toolbar */
-.toolbar{display:grid;gap:12px;margin-bottom:16px}
-.search-box{position:relative}
-.search-box input{
-  width:100%;min-height:52px;border-radius:999px;border:1px solid var(--line);
-  background:var(--surface);padding:10px 48px 10px 18px;font-size:1rem;
-}
-.search-box .s-icon{position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%);pointer-events:none}
-.suggest{
-  position:absolute;inset-inline:0;top:calc(100% + 6px);z-index:30;background:var(--surface);
-  border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;
-}
-.suggest button{display:flex;width:100%;justify-content:space-between;gap:10px;background:none;border:0;
-  min-height:48px;padding:10px 16px;text-align:start}
-.suggest button:hover{background:var(--surface2)}
-.chips-row{display:flex;gap:8px;flex-wrap:wrap}
-.filters-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.filters-row select{
-  min-height:46px;border-radius:999px;border:1px solid var(--line);background:var(--surface);padding:8px 14px;
-}
-.toggle{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:6px 14px;border:1px solid var(--line);
-  border-radius:999px;background:var(--surface);font-weight:600;cursor:pointer}
-.toggle input{width:20px;height:20px;accent-color:var(--teal2)}
-.empty{
-  text-align:center;padding:44px 20px;background:var(--surface);border:1px dashed var(--line);
-  border-radius:var(--radius);
-}
-.empty .big{font-size:2.2rem}
-
-/* product view */
-.back-btn{background:none;border:0;font-weight:700;color:var(--terra);min-height:44px;padding:8px 2px}
-.product-layout{display:grid;gap:22px;padding-bottom:10px}
-@media(min-width:860px){.product-layout{grid-template-columns:1fr 1fr;align-items:start}}
-.product-art{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
-.product-art svg{width:100%;height:auto;display:block}
-.product-info h1{margin:4px 0 6px;font-size:clamp(1.6rem,4.5vw,2.3rem)}
-.variant-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
-.field-label{font-weight:700;margin-top:16px;display:block}
-.qty-row{display:flex;align-items:center;gap:14px;margin-top:8px}
-.qty-ctrl{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
-.qty-ctrl button{width:46px;height:46px;border:0;background:none;font-size:1.25rem;font-weight:700}
-.qty-ctrl output{min-width:34px;text-align:center;font-weight:700}
-.buy-row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-.buy-row .btn{flex:1;min-width:150px}
-.trust-line{margin-top:14px;padding:12px 14px;background:var(--surface2);border-radius:12px;font-size:.93rem}
-details.acc{border-top:1px solid var(--line);padding:6px 0}
-details.acc summary{min-height:46px;display:flex;align-items:center;font-weight:700;cursor:pointer}
-details.acc p,details.acc li{color:var(--muted)}
-.benefits{margin:10px 0;padding:0;list-style:none;display:grid;gap:6px}
-.benefits li::before{content:"✦ ";color:var(--amber)}
-
-/* coupons strip */
-.coupon-grid{display:grid;gap:12px}
-@media(min-width:700px){.coupon-grid{grid-template-columns:repeat(3,1fr)}}
-.coupon-card{
-  background:var(--teal);color:#f3e7d3;border-radius:var(--radius);padding:18px;
-  border:1px dashed var(--amber);
-}
-.coupon-card code{font-size:1.25rem;font-weight:700;letter-spacing:.06em;color:#fff}
-.coupon-card p{margin:4px 0 12px;opacity:.92;font-size:.93rem}
-.coupon-card button{min-height:44px;border-radius:999px;border:1px solid var(--amber);
-  background:transparent;color:#f3e7d3;padding:8px 18px;font-weight:700}
-
-/* drawer */
-.overlay{position:fixed;inset:0;background:rgba(8,25,26,.55);z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
-.overlay.show{opacity:1;pointer-events:auto}
-.drawer{
-  position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(430px,94vw);z-index:60;
-  background:var(--surface);box-shadow:var(--shadow);display:flex;flex-direction:column;
-  transform:translateX(-108%);transition:transform .25s ease;
-}
-[dir="rtl"] .drawer{transform:translateX(-108%)}
-.drawer.open{transform:translateX(0)}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
-.drawer-head h2{margin:0;font-size:1.3rem}
-.drawer-body{flex:1;overflow-y:auto;padding:16px 18px}
-.drawer-foot{border-top:1px solid var(--line);padding:16px 18px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-.cart-item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.cart-item .thumb{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
-.cart-item .thumb svg{width:100%;height:auto;display:block}
-.cart-item h3{margin:0;font-size:1rem}
-.cart-item .meta{color:var(--muted);font-size:.87rem}
-.remove-btn{background:none;border:0;color:var(--err);font-weight:600;min-height:40px;padding:6px 2px}
-.qty-ctrl.small button{width:38px;height:38px;font-size:1.05rem}
-.qty-ctrl.small output{min-width:26px}
-.ship-progress{background:var(--surface2);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:.92rem}
-.progress-track{height:9px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:8px}
-.progress-fill{height:100%;background:var(--ok);border-radius:999px;transition:width .3s}
-.totals{display:grid;gap:6px;margin:12px 0}
-.totals div{display:flex;justify-content:space-between;gap:12px}
-.totals .grand{font-weight:700;font-size:1.15rem;border-top:1px solid var(--line);padding-top:10px}
-.totals .disc{color:var(--ok);font-weight:600}
-.coupon-row{display:flex;gap:8px;margin-top:12px}
-.coupon-row input{flex:1;min-width:0;min-height:48px;border:1px solid var(--line);border-radius:12px;
-  background:var(--surface2);padding:10px 14px;text-transform:uppercase}
-.msg{font-size:.92rem;margin-top:8px}
-.msg.ok{color:var(--ok)} .msg.err{color:var(--err)}
-
-/* forms / checkout */
-.checkout-layout{display:grid;gap:20px;padding-bottom:20px}
-@media(min-width:960px){.checkout-layout{grid-template-columns:1.25fr .85fr;align-items:start}}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
-.panel h2{margin:0 0 14px;font-size:1.3rem}
-.form-grid{display:grid;gap:14px}
-@media(min-width:640px){.form-grid.two{grid-template-columns:1fr 1fr}}
-.field label{display:block;font-weight:600;margin-bottom:5px}
-.field input,.field select,.field textarea{
-  width:100%;min-height:50px;border:1px solid var(--line);border-radius:12px;
-  background:var(--surface2);padding:11px 14px;
-}
-.field textarea{min-height:84px;resize:vertical}
-.field .err-text{display:none;color:var(--err);font-size:.88rem;margin-top:4px}
-.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--err)}
-.field.invalid .err-text{display:block}
-.radio-card{
-  display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;
-  padding:14px;cursor:pointer;background:var(--surface2);min-height:56px;
-}
-.radio-card input{width:22px;height:22px;margin-top:3px;accent-color:var(--teal2);flex:none}
-.radio-card b{display:block}
-.radio-card span{color:var(--muted);font-size:.92rem}
-.radio-card:has(input:checked){border-color:var(--teal2);box-shadow:0 0 0 1px var(--teal2)}
-.summary-item{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
-.alert{border-radius:14px;padding:14px 16px;margin-bottom:16px;font-weight:600}
-.alert.err{background:color-mix(in srgb,var(--err) 12%,var(--surface));color:var(--err);border:1px solid var(--err)}
-.alert.ok{background:color-mix(in srgb,var(--ok) 12%,var(--surface));color:var(--ok);border:1px solid var(--ok)}
-
-/* confirmation / track */
-.success-hero{text-align:center;padding:34px 18px}
-.success-hero .seal{
-  width:84px;height:84px;margin:0 auto 14px;border-radius:50%;background:var(--teal);
-  color:#f3e7d3;display:grid;place-items:center;font-size:2.2rem;
-}
-.order-num{font-size:1.5rem;font-weight:700;letter-spacing:.05em}
-.timeline{display:grid;gap:0;margin:18px 0}
-.timeline li{list-style:none;position:relative;padding:0 30px 22px 0;color:var(--muted)}
-.timeline li::before{content:"";position:absolute;inset-inline-start:6px;top:7px;width:13px;height:13px;
-  border-radius:50%;background:var(--line)}
-.timeline li::after{content:"";position:absolute;inset-inline-start:12px;top:24px;bottom:0;width:2px;background:var(--line)}
-.timeline li:last-child::after{display:none}
-.timeline li.done{color:var(--ink);font-weight:700}
-.timeline li.done::before{background:var(--ok)}
-.timeline{padding:0}
-.order-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:12px}
-
-/* footer + bottom nav */
-footer.site{margin-top:52px;background:var(--teal);color:#e9dcc2;padding:38px 0 30px}
-footer.site h2{color:#fff;margin:0 0 8px}
-.footer-grid{display:grid;gap:24px}
-@media(min-width:800px){.footer-grid{grid-template-columns:1.3fr 1fr 1fr}}
-footer.site button{background:none;border:0;color:#e9dcc2;min-height:44px;padding:8px 2px;text-align:start;font-weight:600}
-footer.site button:hover{color:#fff;text-decoration:underline}
-.footer-links{display:grid;justify-items:start}
-.bottom-nav{
-  position:fixed;bottom:0;inset-inline:0;z-index:45;background:var(--surface);
-  border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);
-  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-}
-@media(min-width:860px){.bottom-nav{display:none}}
-.bottom-nav button{
-  background:none;border:0;min-height:60px;display:grid;place-items:center;align-content:center;gap:1px;
-  font-size:.82rem;font-weight:600;color:var(--muted);position:relative;
-}
-.bottom-nav button .ic{font-size:1.25rem;line-height:1}
-.bottom-nav button.active{color:var(--terra)}
-.bottom-nav .cart-count{top:6px;inset-inline-end:calc(50% - 26px)}
-.toast{
-  position:fixed;bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  inset-inline:16px;z-index:80;background:var(--teal);color:#f6ecdb;border-radius:14px;
-  padding:14px 18px;font-weight:600;box-shadow:var(--shadow);text-align:center;
-  opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s;max-width:520px;margin-inline:auto;
-}
-@media(min-width:860px){.toast{bottom:28px}}
-.toast.show{opacity:1;transform:none}
-.view{display:none}
-.view.active{display:block}
-.info-body h3{margin:20px 0 6px}
-.info-body p,.info-body li{color:var(--muted)}
-@media(prefers-reduced-motion:reduce){
-  *{transition:none!important;scroll-behavior:auto!important}
-}
-</style>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/IBMPlexSansArabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ElMessiri-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
 <div class="announce">شحن مجاني للطلبات فوق 1,500 ج.م · الدفع عند الاستلام متاح في كل المحافظات</div>
 
 <header class="site">
@@ -352,23 +26,23 @@ footer.site button:hover{color:#fff;text-decoration:underline}
       <button data-nav="track">تتبع طلبك</button>
     </nav>
     <div class="header-actions">
-      <button class="icon-btn" id="headerSearchBtn" aria-label="ابحث في المتجر">⌕</button>
-      <button class="icon-btn" id="headerCartBtn" aria-label="افتح سلة التسوق">🛍
+      <button class="icon-btn" id="headerSearchBtn" aria-label="ابحث في المتجر"><svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.2"/><path d="m15.6 15.6 4 4"/></svg></button>
+      <button class="icon-btn" id="headerCartBtn" aria-label="افتح سلة التسوق"><svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8h11l-1 12h-9l-1-12Z"/><path d="M9.5 8V6.2a2.5 2.5 0 0 1 5 0V8"/></svg>
         <span class="cart-count" id="cartCount" hidden="">0</span>
       </button>
     </div>
   </div>
 </header>
 
-<main>
+<main id="main">
 <!-- ============ HOME ============ -->
 <div class="view active" id="view-home">
   <div class="hero">
-    <img src="assets/hero.webp" alt="زجاجات عطر كهرمانية وبرطمانات عناية بالبشرة على رف حجري أمام قوس فيروزي">
+    <img src="assets/hero.webp" width="1600" height="1000" fetchpriority="high" decoding="async" alt="زجاجة عطر كهرمانية على خلفية زرقاء مخضرة بجانب ورق أصفر">
   </div>
   <div class="wrap">
-    <div class="hero-card">
-      <h1>عطرٌ يليق بدارك، وعناية تليق ببشرتك</h1>
+    <div class="hero-card" data-reveal>
+      <h1 class="mask">عطرٌ يليق بدارك، وعناية تليق ببشرتك</h1>
       <p>تشكيلة صغيرة مختارة بعناية: عطور شرقية ومسكية، وعناية يومية بمكونات واضحة مكتوبة على كل منتج. الأسعار بالجنيه المصري شاملة الضريبة، والشحن يظهر قبل ما تدفع.</p>
       <div class="hero-cta">
         <button class="btn" data-nav="shop">تصفح المتجر</button>
@@ -378,35 +52,35 @@ footer.site button:hover{color:#fff;text-decoration:underline}
     </div>
   </div>
 
-  <section class="block wrap">
-    <div class="sec-head"><div><h2>تسوق حسب ما تحتاجه</h2><p>ثلاث فئات، من غير لفّ كتير.</p></div></div>
-    <div class="tiles">
+  <section class="block wrap" data-reveal>
+    <div class="sec-head" data-reveal><div><h2>تسوق حسب ما تحتاجه</h2><p>ثلاث فئات، من غير لفّ كتير.</p></div></div>
+    <div class="tiles" data-reveal>
       <button class="tile" data-nav="shop" data-cat-link="perfumes">
-        <img src="assets/perfumes.webp" alt="ثلاث زجاجات عطر مع عود وبتلات ورد" loading="lazy">
+        <img src="assets/tile-perfumes.webp" width="900" height="600" loading="lazy" decoding="async" alt="رفوف متجر عطور مليئة بزجاجات العطر">
         <span>العطور<small>عود وعنبر ومسك وياسمين</small></span>
       </button>
       <button class="tile" data-nav="shop" data-cat-link="skincare">
-        <img src="assets/skincare.webp" alt="برطمانات كريم وسيروم بجانب أوراق الصبار" loading="lazy">
+        <img src="assets/tile-skincare.webp" width="900" height="600" loading="lazy" decoding="async" alt="منتجات عناية موزعة على قماش وردي">
         <span>العناية بالبشرة<small>ترطيب وسيروم وتنظيف لطيف</small></span>
       </button>
       <button class="tile" data-nav="shop" data-cat-link="gifts">
-        <img src="assets/gifts.webp" alt="صندوق هدية فيروزي فيه عطر وكريم وشمعة" loading="lazy">
+        <img src="assets/tile-gifts.webp" width="900" height="600" loading="lazy" decoding="async" alt="صناديق هدايا مغلفة بأشرطة على منصة عرض">
         <span>الهدايا والباقات<small>صناديق جاهزة للإهداء</small></span>
       </button>
     </div>
   </section>
 
-  <section class="block wrap">
-    <div class="sec-head">
+  <section class="block wrap" data-reveal>
+    <div class="sec-head" data-reveal>
       <div><h2>مختارات الدار</h2><p>أربعة منتجات نبدأ بها عادةً.</p></div>
       <button class="link-btn" data-nav="shop">كل المنتجات ←</button>
     </div>
-    <div class="grid" id="featuredGrid"><article class="card"><div class="art"><button class="art" data-open="oud" aria-label="عرض عود الدار" style="display:block"><svg viewBox="0 0 300 300" role="img" aria-label="عود الدار"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c98a2d"></stop><stop offset="1" stop-color="#8a4b16"></stop></linearGradient></defs><rect width="300" height="300" fill="#f0dfC2"></rect><path d="M52 300 V150 a98 98 0 0 1 196 0 V300 Z" fill="#ffffff" opacity=".38"></path><circle cx="232" cy="66" r="26" fill="#c98a2d" opacity=".5"></circle><ellipse cx="150" cy="272" rx="86" ry="12" fill="#000000" opacity=".12"></ellipse><rect x="118" y="52" width="64" height="46" rx="8" fill="#2b2b26"></rect><rect x="136" y="98" width="28" height="18" fill="#c98a2d"></rect><rect x="92" y="116" width="116" height="150" rx="16" fill="url(#g1)"></rect><rect x="104" y="128" width="18" height="126" rx="9" fill="#ffffff" opacity=".28"></rect><rect x="118" y="168" width="64" height="52" rx="6" fill="#fffaf0" opacity=".94"></rect><text x="150" y="202" text-anchor="middle" font-size="24" fill="#0d3b3e" font-family="serif" font-weight="bold">دار</text></svg></button><span class="badge">خصم 17%</span><button class="wish" data-wish="oud" aria-pressed="false" aria-label="أضف عود الدار للمفضلة">♡</button></div><div class="card-body"><span class="cat">العطور</span><h3><button data-open="oud" style="background:none;border:0;padding:0;font:inherit;font-weight:700;min-height:36px;text-align:start">عود الدار</button></h3><div class="price-row"><span class="price">1,450 ج.م</span><span class="old-price">1,750 ج.م</span><span class="muted small">50 مل</span></div></div><button class="btn add" data-add="oud">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="amber" aria-label="عرض عنبر ليلي" style="display:block"><svg viewBox="0 0 300 300" role="img" aria-label="عنبر ليلي"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6bb5"></stop><stop offset="1" stop-color="#3d2b4f"></stop></linearGradient></defs><rect width="300" height="300" fill="#e6ddf2"></rect><path d="M52 300 V150 a98 98 0 0 1 196 0 V300 Z" fill="#ffffff" opacity=".38"></path><circle cx="232" cy="66" r="26" fill="#8a6bb5" opacity=".5"></circle><ellipse cx="150" cy="272" rx="86" ry="12" fill="#000000" opacity=".12"></ellipse><rect x="118" y="52" width="64" height="46" rx="8" fill="#2b2b26"></rect><rect x="136" y="98" width="28" height="18" fill="#8a6bb5"></rect><rect x="92" y="116" width="116" height="150" rx="16" fill="url(#g2)"></rect><rect x="104" y="128" width="18" height="126" rx="9" fill="#ffffff" opacity=".28"></rect><rect x="118" y="168" width="64" height="52" rx="6" fill="#fffaf0" opacity=".94"></rect><text x="150" y="202" text-anchor="middle" font-size="24" fill="#0d3b3e" font-family="serif" font-weight="bold">دار</text></svg></button><span class="badge new">جديد</span><button class="wish" data-wish="amber" aria-pressed="false" aria-label="أضف عنبر ليلي للمفضلة">♡</button></div><div class="card-body"><span class="cat">العطور</span><h3><button data-open="amber" style="background:none;border:0;padding:0;font:inherit;font-weight:700;min-height:36px;text-align:start">عنبر ليلي</button></h3><div class="price-row"><span class="price">1,250 ج.م</span><span class="muted small">50 مل</span></div></div><button class="btn add" data-add="amber">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="vitc" aria-label="عرض سيروم فيتامين C" style="display:block"><svg viewBox="0 0 300 300" role="img" aria-label="سيروم فيتامين C"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eda94f"></stop><stop offset="1" stop-color="#c97b1e"></stop></linearGradient></defs><rect width="300" height="300" fill="#fbeed3"></rect><path d="M52 300 V150 a98 98 0 0 1 196 0 V300 Z" fill="#ffffff" opacity=".38"></path><circle cx="232" cy="66" r="26" fill="#eda94f" opacity=".5"></circle><ellipse cx="150" cy="272" rx="86" ry="12" fill="#000000" opacity=".12"></ellipse><rect x="136" y="44" width="28" height="34" rx="13" fill="#eda94f"></rect><rect x="128" y="78" width="44" height="34" rx="6" fill="#2b2b26"></rect><rect x="104" y="112" width="92" height="154" rx="18" fill="url(#g3)"></rect><rect x="146" y="112" width="8" height="104" fill="#ffffff" opacity=".45"></rect><rect x="116" y="172" width="68" height="48" rx="6" fill="#fffaf0" opacity=".94"></rect><text x="150" y="203" text-anchor="middle" font-size="22" fill="#0d3b3e" font-family="serif" font-weight="bold">دار</text></svg></button><span class="badge">خصم 16%</span><button class="wish" data-wish="vitc" aria-pressed="false" aria-label="أضف سيروم فيتامين C للمفضلة">♡</button></div><div class="card-body"><span class="cat">العناية بالبشرة</span><h3><button data-open="vitc" style="background:none;border:0;padding:0;font:inherit;font-weight:700;min-height:36px;text-align:start">سيروم فيتامين C</button></h3><div class="price-row"><span class="price">640 ج.م</span><span class="old-price">760 ج.م</span><span class="muted small">30 مل</span></div></div><button class="btn add" data-add="vitc">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="aloe" aria-label="عرض كريم الترطيب بالصبار" style="display:block"><svg viewBox="0 0 300 300" role="img" aria-label="كريم الترطيب بالصبار"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#93b894"></stop><stop offset="1" stop-color="#4e7a52"></stop></linearGradient></defs><rect width="300" height="300" fill="#e6f0e2"></rect><path d="M52 300 V150 a98 98 0 0 1 196 0 V300 Z" fill="#ffffff" opacity=".38"></path><circle cx="232" cy="66" r="26" fill="#93b894" opacity=".5"></circle><ellipse cx="150" cy="272" rx="86" ry="12" fill="#000000" opacity=".12"></ellipse><rect x="82" y="118" width="136" height="34" rx="12" fill="#93b894"></rect><rect x="76" y="150" width="148" height="104" rx="20" fill="url(#g4)"></rect><rect x="90" y="162" width="16" height="80" rx="8" fill="#ffffff" opacity=".28"></rect><rect x="116" y="182" width="68" height="46" rx="6" fill="#fffaf0" opacity=".94"></rect><text x="150" y="212" text-anchor="middle" font-size="22" fill="#0d3b3e" font-family="serif" font-weight="bold">دار</text></svg></button><span class="badge new">جديد</span><button class="wish" data-wish="aloe" aria-pressed="false" aria-label="أضف كريم الترطيب بالصبار للمفضلة">♡</button></div><div class="card-body"><span class="cat">العناية بالبشرة</span><h3><button data-open="aloe" style="background:none;border:0;padding:0;font:inherit;font-weight:700;min-height:36px;text-align:start">كريم الترطيب بالصبار</button></h3><div class="price-row"><span class="price">420 ج.م</span><span class="muted small">100 مل</span></div></div><button class="btn add" data-add="aloe">أضف للسلة</button></article></div>
+    <div class="grid" id="featuredGrid"><article class="card"><div class="art"><button class="art" data-open="oud" aria-label="عرض عود الدار"><img src="assets/product-oud.webp" alt="زجاجة عطر كهرمانية زجاجية مائلة على سطح أخضر فاتح" width="900" height="900" loading="lazy" decoding="async"></button><span class="badge">خصم 17%</span><button class="wish" data-wish="oud" aria-pressed="false" aria-label="أضف عود الدار للمفضلة">♡</button></div><div class="card-body"><span class="cat">العطور</span><h3><button class="name-btn" data-open="oud">عود الدار</button></h3><div class="price-row"><span class="price">1,450 ج.م</span><span class="old-price">1,750 ج.م</span><span class="muted small">50 مل</span></div></div><button class="btn add" data-add="oud">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="amber" aria-label="عرض عنبر ليلي"><img src="assets/product-amber.webp" alt="زجاجة عطر داكنة على سطح عاكس مع دخان خفيف في الخلفية" width="900" height="900" loading="lazy" decoding="async"></button><span class="badge new">جديد</span><button class="wish" data-wish="amber" aria-pressed="false" aria-label="أضف عنبر ليلي للمفضلة">♡</button></div><div class="card-body"><span class="cat">العطور</span><h3><button class="name-btn" data-open="amber">عنبر ليلي</button></h3><div class="price-row"><span class="price">1,250 ج.م</span><span class="muted small">50 مل</span></div></div><button class="btn add" data-add="amber">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="vitc" aria-label="عرض سيروم فيتامين C"><img src="assets/product-vitc.webp" alt="زجاجة سيروم بقطارة بجانب شرائح برتقال على سطح عاكس" width="900" height="900" loading="lazy" decoding="async"></button><span class="badge">خصم 16%</span><button class="wish" data-wish="vitc" aria-pressed="false" aria-label="أضف سيروم فيتامين C للمفضلة">♡</button></div><div class="card-body"><span class="cat">العناية بالبشرة</span><h3><button class="name-btn" data-open="vitc">سيروم فيتامين C</button></h3><div class="price-row"><span class="price">640 ج.م</span><span class="old-price">760 ج.م</span><span class="muted small">30 مل</span></div></div><button class="btn add" data-add="vitc">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="aloe" aria-label="عرض كريم الترطيب بالصبار"><img src="assets/product-aloe.webp" alt="برطمان كريم أبيض بجانب علبته على سطح أبيض" width="900" height="900" loading="lazy" decoding="async"></button><span class="badge new">جديد</span><button class="wish" data-wish="aloe" aria-pressed="false" aria-label="أضف كريم الترطيب بالصبار للمفضلة">♡</button></div><div class="card-body"><span class="cat">العناية بالبشرة</span><h3><button class="name-btn" data-open="aloe">كريم الترطيب بالصبار</button></h3><div class="price-row"><span class="price">420 ج.م</span><span class="muted small">100 مل</span></div></div><button class="btn add" data-add="aloe">أضف للسلة</button></article></div>
   </section>
 
-  <section class="block wrap">
-    <div class="sec-head"><div><h2>كوبونات تجريبية</h2><p>جرّبها في السلة، الخصم يظهر فوراً في الملخص.</p></div></div>
-    <div class="coupon-grid">
+  <section class="block wrap" data-reveal>
+    <div class="sec-head" data-reveal><div><h2>كوبونات تجريبية</h2><p>جرّبها في السلة، الخصم يظهر فوراً في الملخص.</p></div></div>
+    <div class="coupon-grid" data-reveal>
       <div class="coupon-card"><code dir="ltr">DAR10</code><p>خصم 10% على قيمة المنتجات.</p>
         <button data-copy="DAR10">انسخ الكود</button></div>
       <div class="coupon-card"><code dir="ltr">WELCOME50</code><p>خصم 50 ج.م على الطلبات من 500 ج.م.</p>
@@ -416,8 +90,8 @@ footer.site button:hover{color:#fff;text-decoration:underline}
     </div>
   </section>
 
-  <section class="block wrap">
-    <div class="panel">
+  <section class="block wrap" data-reveal>
+    <div class="panel" data-reveal>
       <h2>قبل ما تطلب، اعرف دي</h2>
       <ul class="benefits">
         <li>الشحن 60 ج.م للطلب العادي (2–4 أيام عمل) أو 110 ج.م سريع (يوم–يومين)، ومجاني فوق 1,500 ج.م.</li>
@@ -431,11 +105,11 @@ footer.site button:hover{color:#fff;text-decoration:underline}
 
 <!-- ============ SHOP ============ -->
 <div class="view" id="view-shop">
-  <section class="block wrap" style="padding-top:24px">
-    <div class="sec-head"><div><h2 id="shopTitle">المتجر</h2><p id="shopSub">كل المنتجات، بالجنيه المصري.</p></div></div>
+  <section class="block wrap pt24">
+    <div class="sec-head" data-reveal><div><h2 id="shopTitle">المتجر</h2><p id="shopSub">كل المنتجات، بالجنيه المصري.</p></div></div>
     <div class="toolbar">
       <div class="search-box">
-        <span class="s-icon" aria-hidden="true">⌕</span>
+        <span class="s-icon" aria-hidden="true"><svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.2"/><path d="m15.6 15.6 4 4"/></svg></span>
         <input id="searchInput" type="search" placeholder="ابحث عن عود، سيروم، مسك…" aria-label="ابحث في المنتجات" autocomplete="off">
         <div class="suggest" id="suggestBox" hidden=""></div>
       </div>
@@ -462,9 +136,9 @@ footer.site button:hover{color:#fff;text-decoration:underline}
         <span class="muted small" id="resultCount" aria-live="polite">12 منتج</span>
       </div>
     </div>
-    <div class="grid" id="shopGrid"><article class="card"><div class="art"><button class="art" data-open="oud" aria-label="عرض عود الدار" style="display:block"><svg viewBox="0 0 300 300" role="img" aria-label="عود الدار"><defs><linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c98a2d"></stop><stop offset="1" stop-color="#8a4b16"></stop></linearGradient></defs><rect width="300" height="300" fill="#f0dfC2"></rect><path d="M52 300 V150 a98 98 0 0 1 196 0 V300 Z" fill="#ffffff" opacity=".38"></path><circle cx="232" cy="66" r="26" fill="#c98a2d" opacity=".5"></circle><ellipse cx="150" cy="272" rx="86" ry="12" fill="#000000" opacity=".12"></ellipse><rect x="118" y="52" width="64" height="46" rx="8" fill="#2b2b26"></rect><rect x="136" y="98" width="28" height="18" fill="#c98a2d"></rect><rect x="92" y="116" width="116" height="150" rx="16" fill="url(#g5)"></rect><rect x="104" y="128" width="18" height="126" rx="9" fill="#ffffff" opacity=".28"></rect><rect x="118" y="168" width="64" height="52" rx="6" fill="#fffaf0" opacity=".94"></rect><text x="150" y="202" text-anchor="middle" font-size="24" fill="#0d3b3e" font-family="serif" font-weight="bold">دار</text></svg></button><span class="badge">خصم 17%</span><button class="wish" data-wish="oud" aria-pressed="false" aria-label="أضف عود الدار للمفضلة">♡</button></div><div class="card-body"><span class="cat">العطور</span><h3><button data-open="oud" style="background:none;border:0;padding:0;font:inherit;font-weight:700;min-height:36px;text-align:start">عود الدار</button></h3><div class="price-row"><span class="price">1,450 ج.م</span><span class="old-price">1,750 ج.م</span><span class="muted small">50 مل</span></div></div><button class="btn add" data-add="oud">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="amber" aria-label="عرض عنبر ليلي" style="display:block"><svg viewBox="0 0 300 300" role="img" aria-label="عنبر ليلي"><defs><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6bb5"></stop><stop offset="1" stop-color="#3d2b4f"></stop></linearGradient></defs><rect width="300" height="300" fill="#e6ddf2"></rect><path d="M52 300 V150 a98 98 0 0 1 196 0 V300 Z" fill="#ffffff" opacity=".38"></path><circle cx="232" cy="66" r="26" fill="#8a6bb5" opacity=".5"></circle><ellipse cx="150" cy="272" rx="86" ry="12" fill="#000000" opacity=".12"></ellipse><rect x="118" y="52" width="64" height="46" rx="8" fill="#2b2b26"></rect><rect x="136" y="98" width="28" height="18" fill="#8a6bb5"></rect><rect x="92" y="116" width="116" height="150" rx="16" fill="url(#g6)"></rect><rect x="104" y="128" width="18" height="126" rx="9" fill="#ffffff" opacity=".28"></rect><rect x="118" y="168" width="64" height="52" rx="6" fill="#fffaf0" opacity=".94"></rect><text x="150" y="202" text-anchor="middle" font-size="24" fill="#0d3b3e" font-family="serif" font-weight="bold">دار</text></svg></button><span class="badge new">جديد</span><button class="wish" data-wish="amber" aria-pressed="false" aria-label="أضف عنبر ليلي للمفضلة">♡</button></div><div class="card-body"><span class="cat">العطور</span><h3><button data-open="amber" style="background:none;border:0;padding:0;font:inherit;font-weight:700;min-height:36px;text-align:start">عنبر ليلي</button></h3><div class="price-row"><span class="price">1,250 ج.م</span><span class="muted small">50 مل</span></div></div><button class="btn add" data-add="amber">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="jasmine" aria-label="عرض ياسمين الصباح" style="display:block"><svg viewBox="0 0 300 300" role="img" aria-label="ياسمين الصباح"><defs><linearGradient id="g7" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3a7b5"></stop><stop offset="1" stop-color="#b56a7d"></stop></linearGradient></defs><rect width="300" height="300" fill="#f7e3e6"></rect><path d="M52 300 V150 a98 98 0 0 1 196 0 V300 Z" fill="#ffffff" opacity=".38"></path><circle cx="232" cy="66" r="26" fill="#e3a7b5" opacity=".5"></circle><ellipse cx="150" cy="272" rx="86" ry="12" fill="#000000" opacity=".12"></ellipse><rect x="126" y="58" width="48" height="42" rx="10" fill="#e8dcc4"></rect><rect x="140" y="100" width="20" height="16" fill="#e3a7b5"></rect><circle cx="150" cy="192" r="78" fill="url(#g7)"></circle><ellipse cx="118" cy="160" rx="16" ry="34" fill="#ffffff" opacity=".3"></ellipse><rect x="118" y="172" width="64" height="44" rx="6" fill="#fffaf0" opacity=".94"></rect><text x="150" y="202" text-anchor="middle" font-size="22" fill="#0d3b3e" font-family="serif" font-weight="bold">دار</text></svg></button><span class="badge">خصم 15%</span><button class="wish" data-wish="jasmine" aria-pressed="false" aria-label="أضف ياسمين الصباح للمفضلة">♡</button></div><div class="card-body"><span class="cat">العطور</span><h3><button data-open="jasmine" style="background:none;border:0;padding:0;font:inherit;font-weight:700;min-height:36px;text-align:start">ياسمين الصباح</button></h3><div class="price-row"><span class="price">980 ج.م</span><span class="old-price">1,150 ج.م</span><span class="muted small">50 مل</span></div></div><button class="btn add" data-add="jasmine">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="musk" aria-label="عرض مسك أبيض" style="display:block"><svg viewBox="0 0 300 300" role="img" aria-label="مسك أبيض"><defs><linearGradient id="g8" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b3c2a8"></stop><stop offset="1" stop-color="#7d8b74"></stop></linearGradient></defs><rect width="300" height="300" fill="#e9efe2"></rect><path d="M52 300 V150 a98 98 0 0 1 196 0 V300 Z" fill="#ffffff" opacity=".38"></path><circle cx="232" cy="66" r="26" fill="#b3c2a8" opacity=".5"></circle><ellipse cx="150" cy="272" rx="86" ry="12" fill="#000000" opacity=".12"></ellipse><rect x="126" y="58" width="48" height="42" rx="10" fill="#e8dcc4"></rect><rect x="140" y="100" width="20" height="16" fill="#b3c2a8"></rect><circle cx="150" cy="192" r="78" fill="url(#g8)"></circle><ellipse cx="118" cy="160" rx="16" ry="34" fill="#ffffff" opacity=".3"></ellipse><rect x="118" y="172" width="64" height="44" rx="6" fill="#fffaf0" opacity=".94"></rect><text x="150" y="202" text-anchor="middle" font-size="22" fill="#0d3b3e" font-family="serif" font-weight="bold">دار</text></svg></button><button class="wish" data-wish="musk" aria-pressed="false" aria-label="أضف مسك أبيض للمفضلة">♡</button></div><div class="card-body"><span class="cat">العطور</span><h3><button data-open="musk" style="background:none;border:0;padding:0;font:inherit;font-weight:700;min-height:36px;text-align:start">مسك أبيض</button></h3><div class="price-row"><span class="price">860 ج.م</span><span class="muted small">50 مل</span></div></div><button class="btn add" data-add="musk">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="bergamot" aria-label="عرض برغموت البحر" style="display:block"><svg viewBox="0 0 300 300" role="img" aria-label="برغموت البحر"><defs><linearGradient id="g9" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f929a"></stop><stop offset="1" stop-color="#14555a"></stop></linearGradient></defs><rect width="300" height="300" fill="#dceeed"></rect><path d="M52 300 V150 a98 98 0 0 1 196 0 V300 Z" fill="#ffffff" opacity=".38"></path><circle cx="232" cy="66" r="26" fill="#3f929a" opacity=".5"></circle><ellipse cx="150" cy="272" rx="86" ry="12" fill="#000000" opacity=".12"></ellipse><rect x="118" y="52" width="64" height="46" rx="8" fill="#2b2b26"></rect><rect x="136" y="98" width="28" height="18" fill="#3f929a"></rect><rect x="92" y="116" width="116" height="150" rx="16" fill="url(#g9)"></rect><rect x="104" y="128" width="18" height="126" rx="9" fill="#ffffff" opacity=".28"></rect><rect x="118" y="168" width="64" height="52" rx="6" fill="#fffaf0" opacity=".94"></rect><text x="150" y="202" text-anchor="middle" font-size="24" fill="#0d3b3e" font-family="serif" font-weight="bold">دار</text></svg></button><span class="badge out">نفد حالياً</span><button class="wish" data-wish="bergamot" aria-pressed="false" aria-label="أضف برغموت البحر للمفضلة">♡</button></div><div class="card-body"><span class="cat">العطور</span><h3><button data-open="bergamot" style="background:none;border:0;padding:0;font:inherit;font-weight:700;min-height:36px;text-align:start">برغموت البحر</button></h3><div class="price-row"><span class="price">1,100 ج.م</span><span class="muted small">50 مل</span></div></div><button class="btn ghost add" data-notify="bergamot">أعلمني عند التوفر</button></article><article class="card"><div class="art"><button class="art" data-open="vitc" aria-label="عرض سيروم فيتامين C" style="display:block"><svg viewBox="0 0 300 300" role="img" aria-label="سيروم فيتامين C"><defs><linearGradient id="g10" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eda94f"></stop><stop offset="1" stop-color="#c97b1e"></stop></linearGradient></defs><rect width="300" height="300" fill="#fbeed3"></rect><path d="M52 300 V150 a98 98 0 0 1 196 0 V300 Z" fill="#ffffff" opacity=".38"></path><circle cx="232" cy="66" r="26" fill="#eda94f" opacity=".5"></circle><ellipse cx="150" cy="272" rx="86" ry="12" fill="#000000" opacity=".12"></ellipse><rect x="136" y="44" width="28" height="34" rx="13" fill="#eda94f"></rect><rect x="128" y="78" width="44" height="34" rx="6" fill="#2b2b26"></rect><rect x="104" y="112" width="92" height="154" rx="18" fill="url(#g10)"></rect><rect x="146" y="112" width="8" height="104" fill="#ffffff" opacity=".45"></rect><rect x="116" y="172" width="68" height="48" rx="6" fill="#fffaf0" opacity=".94"></rect><text x="150" y="203" text-anchor="middle" font-size="22" fill="#0d3b3e" font-family="serif" font-weight="bold">دار</text></svg></button><span class="badge">خصم 16%</span><button class="wish" data-wish="vitc" aria-pressed="false" aria-label="أضف سيروم فيتامين C للمفضلة">♡</button></div><div class="card-body"><span class="cat">العناية بالبشرة</span><h3><button data-open="vitc" style="background:none;border:0;padding:0;font:inherit;font-weight:700;min-height:36px;text-align:start">سيروم فيتامين C</button></h3><div class="price-row"><span class="price">640 ج.م</span><span class="old-price">760 ج.م</span><span class="muted small">30 مل</span></div></div><button class="btn add" data-add="vitc">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="aloe" aria-label="عرض كريم الترطيب بالصبار" style="display:block"><svg viewBox="0 0 300 300" role="img" aria-label="كريم الترطيب بالصبار"><defs><linearGradient id="g11" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#93b894"></stop><stop offset="1" stop-color="#4e7a52"></stop></linearGradient></defs><rect width="300" height="300" fill="#e6f0e2"></rect><path d="M52 300 V150 a98 98 0 0 1 196 0 V300 Z" fill="#ffffff" opacity=".38"></path><circle cx="232" cy="66" r="26" fill="#93b894" opacity=".5"></circle><ellipse cx="150" cy="272" rx="86" ry="12" fill="#000000" opacity=".12"></ellipse><rect x="82" y="118" width="136" height="34" rx="12" fill="#93b894"></rect><rect x="76" y="150" width="148" height="104" rx="20" fill="url(#g11)"></rect><rect x="90" y="162" width="16" height="80" rx="8" fill="#ffffff" opacity=".28"></rect><rect x="116" y="182" width="68" height="46" rx="6" fill="#fffaf0" opacity=".94"></rect><text x="150" y="212" text-anchor="middle" font-size="22" fill="#0d3b3e" font-family="serif" font-weight="bold">دار</text></svg></button><span class="badge new">جديد</span><button class="wish" data-wish="aloe" aria-pressed="false" aria-label="أضف كريم الترطيب بالصبار للمفضلة">♡</button></div><div class="card-body"><span class="cat">العناية بالبشرة</span><h3><button data-open="aloe" style="background:none;border:0;padding:0;font:inherit;font-weight:700;min-height:36px;text-align:start">كريم الترطيب بالصبار</button></h3><div class="price-row"><span class="price">420 ج.م</span><span class="muted small">100 مل</span></div></div><button class="btn add" data-add="aloe">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="argan" aria-label="عرض زيت الأرغان النقي" style="display:block"><svg viewBox="0 0 300 300" role="img" aria-label="زيت الأرغان النقي"><defs><linearGradient id="g12" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d3a24e"></stop><stop offset="1" stop-color="#9a6a1c"></stop></linearGradient></defs><rect width="300" height="300" fill="#f6ead0"></rect><path d="M52 300 V150 a98 98 0 0 1 196 0 V300 Z" fill="#ffffff" opacity=".38"></path><circle cx="232" cy="66" r="26" fill="#d3a24e" opacity=".5"></circle><ellipse cx="150" cy="272" rx="86" ry="12" fill="#000000" opacity=".12"></ellipse><rect x="136" y="44" width="28" height="34" rx="13" fill="#d3a24e"></rect><rect x="128" y="78" width="44" height="34" rx="6" fill="#2b2b26"></rect><rect x="104" y="112" width="92" height="154" rx="18" fill="url(#g12)"></rect><rect x="146" y="112" width="8" height="104" fill="#ffffff" opacity=".45"></rect><rect x="116" y="172" width="68" height="48" rx="6" fill="#fffaf0" opacity=".94"></rect><text x="150" y="203" text-anchor="middle" font-size="22" fill="#0d3b3e" font-family="serif" font-weight="bold">دار</text></svg></button><button class="wish" data-wish="argan" aria-pressed="false" aria-label="أضف زيت الأرغان النقي للمفضلة">♡</button></div><div class="card-body"><span class="cat">العناية بالبشرة</span><h3><button data-open="argan" style="background:none;border:0;padding:0;font:inherit;font-weight:700;min-height:36px;text-align:start">زيت الأرغان النقي</button></h3><div class="price-row"><span class="price">380 ج.م</span><span class="muted small">50 مل</span></div></div><button class="btn add" data-add="argan">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="cleanser" aria-label="عرض غسول لطيف للوجه" style="display:block"><svg viewBox="0 0 300 300" role="img" aria-label="غسول لطيف للوجه"><defs><linearGradient id="g13" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9db8c2"></stop><stop offset="1" stop-color="#5b7d8a"></stop></linearGradient></defs><rect width="300" height="300" fill="#e3edf0"></rect><path d="M52 300 V150 a98 98 0 0 1 196 0 V300 Z" fill="#ffffff" opacity=".38"></path><circle cx="232" cy="66" r="26" fill="#9db8c2" opacity=".5"></circle><ellipse cx="150" cy="272" rx="86" ry="12" fill="#000000" opacity=".12"></ellipse><rect x="122" y="238" width="56" height="26" rx="6" fill="#2b2b26"></rect><path d="M104 66 h92 l10 172 h-112 z" fill="url(#g13)"></path><rect x="104" y="52" width="92" height="16" rx="6" fill="#9db8c2"></rect><rect x="118" y="130" width="64" height="52" rx="6" fill="#fffaf0" opacity=".94"></rect><text x="150" y="164" text-anchor="middle" font-size="22" fill="#0d3b3e" font-family="serif" font-weight="bold">دار</text></svg></button><button class="wish" data-wish="cleanser" aria-pressed="false" aria-label="أضف غسول لطيف للوجه للمفضلة">♡</button></div><div class="card-body"><span class="cat">العناية بالبشرة</span><h3><button data-open="cleanser" style="background:none;border:0;padding:0;font:inherit;font-weight:700;min-height:36px;text-align:start">غسول لطيف للوجه</button></h3><div class="price-row"><span class="price">310 ج.م</span><span class="muted small">150 مل</span></div></div><button class="btn add" data-add="cleanser">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="clay" aria-label="عرض قناع الطين المغربي" style="display:block"><svg viewBox="0 0 300 300" role="img" aria-label="قناع الطين المغربي"><defs><linearGradient id="g14" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cd8a68"></stop><stop offset="1" stop-color="#a05538"></stop></linearGradient></defs><rect width="300" height="300" fill="#f6e2d6"></rect><path d="M52 300 V150 a98 98 0 0 1 196 0 V300 Z" fill="#ffffff" opacity=".38"></path><circle cx="232" cy="66" r="26" fill="#cd8a68" opacity=".5"></circle><ellipse cx="150" cy="272" rx="86" ry="12" fill="#000000" opacity=".12"></ellipse><rect x="82" y="118" width="136" height="34" rx="12" fill="#cd8a68"></rect><rect x="76" y="150" width="148" height="104" rx="20" fill="url(#g14)"></rect><rect x="90" y="162" width="16" height="80" rx="8" fill="#ffffff" opacity=".28"></rect><rect x="116" y="182" width="68" height="46" rx="6" fill="#fffaf0" opacity=".94"></rect><text x="150" y="212" text-anchor="middle" font-size="22" fill="#0d3b3e" font-family="serif" font-weight="bold">دار</text></svg></button><span class="badge">خصم 17%</span><button class="wish" data-wish="clay" aria-pressed="false" aria-label="أضف قناع الطين المغربي للمفضلة">♡</button></div><div class="card-body"><span class="cat">العناية بالبشرة</span><h3><button data-open="clay" style="background:none;border:0;padding:0;font:inherit;font-weight:700;min-height:36px;text-align:start">قناع الطين المغربي</button></h3><span class="stock-note">المتبقي 8 فقط من الدفعة الحالية</span><div class="price-row"><span class="price">290 ج.م</span><span class="old-price">350 ج.م</span><span class="muted small">100 جم</span></div></div><button class="btn add" data-add="clay">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="giftbox" aria-label="عرض صندوق هدية الدار" style="display:block"><svg viewBox="0 0 300 300" role="img" aria-label="صندوق هدية الدار"><defs><linearGradient id="g15" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b5502f"></stop><stop offset="1" stop-color="#0d3b3e"></stop></linearGradient></defs><rect width="300" height="300" fill="#efe3cd"></rect><path d="M52 300 V150 a98 98 0 0 1 196 0 V300 Z" fill="#ffffff" opacity=".38"></path><circle cx="232" cy="66" r="26" fill="#b5502f" opacity=".5"></circle><ellipse cx="150" cy="272" rx="86" ry="12" fill="#000000" opacity=".12"></ellipse><rect x="62" y="150" width="176" height="116" rx="10" fill="url(#g15)"></rect><rect x="52" y="122" width="196" height="36" rx="10" fill="#0d3b3e"></rect><rect x="140" y="122" width="20" height="144" fill="#b5502f"></rect><path d="M150 122 c-34-40-74-18-58 4 c12 17 44 8 58-4 c14 12 46 21 58 4 c16-22-24-44-58-4z" fill="#b5502f"></path><text x="150" y="222" text-anchor="middle" font-size="24" fill="#f6ecdb" font-family="serif" font-weight="bold">دار</text></svg></button><span class="badge">خصم 16%</span><button class="wish" data-wish="giftbox" aria-pressed="false" aria-label="أضف صندوق هدية الدار للمفضلة">♡</button></div><div class="card-body"><span class="cat">الهدايا والباقات</span><h3><button data-open="giftbox" style="background:none;border:0;padding:0;font:inherit;font-weight:700;min-height:36px;text-align:start">صندوق هدية الدار</button></h3><span class="stock-note">المتبقي 6 فقط من الدفعة الحالية</span><div class="price-row"><span class="price">1,890 ج.م</span><span class="old-price">2,250 ج.م</span><span class="muted small">الصندوق الأساسي</span></div></div><button class="btn add" data-add="giftbox">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="ritual" aria-label="عرض مجموعة العناية الكاملة" style="display:block"><svg viewBox="0 0 300 300" role="img" aria-label="مجموعة العناية الكاملة"><defs><linearGradient id="g16" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c98a2d"></stop><stop offset="1" stop-color="#6d4c2f"></stop></linearGradient></defs><rect width="300" height="300" fill="#f3e7d3"></rect><path d="M52 300 V150 a98 98 0 0 1 196 0 V300 Z" fill="#ffffff" opacity=".38"></path><circle cx="232" cy="66" r="26" fill="#c98a2d" opacity=".5"></circle><ellipse cx="150" cy="272" rx="86" ry="12" fill="#000000" opacity=".12"></ellipse><rect x="62" y="150" width="176" height="116" rx="10" fill="url(#g16)"></rect><rect x="52" y="122" width="196" height="36" rx="10" fill="#6d4c2f"></rect><rect x="140" y="122" width="20" height="144" fill="#c98a2d"></rect><path d="M150 122 c-34-40-74-18-58 4 c12 17 44 8 58-4 c14 12 46 21 58 4 c16-22-24-44-58-4z" fill="#c98a2d"></path><text x="150" y="222" text-anchor="middle" font-size="24" fill="#f6ecdb" font-family="serif" font-weight="bold">دار</text></svg></button><span class="badge">خصم 13%</span><button class="wish" data-wish="ritual" aria-pressed="false" aria-label="أضف مجموعة العناية الكاملة للمفضلة">♡</button></div><div class="card-body"><span class="cat">الهدايا والباقات</span><h3><button data-open="ritual" style="background:none;border:0;padding:0;font:inherit;font-weight:700;min-height:36px;text-align:start">مجموعة العناية الكاملة</button></h3><div class="price-row"><span class="price">1,290 ج.م</span><span class="old-price">1,480 ج.م</span><span class="muted small">المجموعة الأساسية</span></div></div><button class="btn add" data-add="ritual">أضف للسلة</button></article></div>
+    <div class="grid" id="shopGrid"><article class="card"><div class="art"><button class="art" data-open="oud" aria-label="عرض عود الدار"><img src="assets/product-oud.webp" alt="زجاجة عطر كهرمانية زجاجية مائلة على سطح أخضر فاتح" width="900" height="900" loading="lazy" decoding="async"></button><span class="badge">خصم 17%</span><button class="wish" data-wish="oud" aria-pressed="false" aria-label="أضف عود الدار للمفضلة">♡</button></div><div class="card-body"><span class="cat">العطور</span><h3><button class="name-btn" data-open="oud">عود الدار</button></h3><div class="price-row"><span class="price">1,450 ج.م</span><span class="old-price">1,750 ج.م</span><span class="muted small">50 مل</span></div></div><button class="btn add" data-add="oud">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="amber" aria-label="عرض عنبر ليلي"><img src="assets/product-amber.webp" alt="زجاجة عطر داكنة على سطح عاكس مع دخان خفيف في الخلفية" width="900" height="900" loading="lazy" decoding="async"></button><span class="badge new">جديد</span><button class="wish" data-wish="amber" aria-pressed="false" aria-label="أضف عنبر ليلي للمفضلة">♡</button></div><div class="card-body"><span class="cat">العطور</span><h3><button class="name-btn" data-open="amber">عنبر ليلي</button></h3><div class="price-row"><span class="price">1,250 ج.م</span><span class="muted small">50 مل</span></div></div><button class="btn add" data-add="amber">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="jasmine" aria-label="عرض ياسمين الصباح"><img src="assets/product-jasmine.webp" alt="زجاجة عطر شفافة بجانب بلورات بيضاء وزهرة على قماش" width="900" height="900" loading="lazy" decoding="async"></button><span class="badge">خصم 15%</span><button class="wish" data-wish="jasmine" aria-pressed="false" aria-label="أضف ياسمين الصباح للمفضلة">♡</button></div><div class="card-body"><span class="cat">العطور</span><h3><button class="name-btn" data-open="jasmine">ياسمين الصباح</button></h3><div class="price-row"><span class="price">980 ج.م</span><span class="old-price">1,150 ج.م</span><span class="muted small">50 مل</span></div></div><button class="btn add" data-add="jasmine">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="musk" aria-label="عرض مسك أبيض"><img src="assets/product-musk.webp" alt="زجاجة عطر بيضاء بسيطة على خلفية رمادية بظل ناعم" width="900" height="900" loading="lazy" decoding="async"></button><button class="wish" data-wish="musk" aria-pressed="false" aria-label="أضف مسك أبيض للمفضلة">♡</button></div><div class="card-body"><span class="cat">العطور</span><h3><button class="name-btn" data-open="musk">مسك أبيض</button></h3><div class="price-row"><span class="price">860 ج.م</span><span class="muted small">50 مل</span></div></div><button class="btn add" data-add="musk">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="bergamot" aria-label="عرض برغموت البحر"><img src="assets/product-bergamot.webp" alt="زجاجة عطر ذهبية على خلفية صفراء دافئة" width="900" height="900" loading="lazy" decoding="async"></button><span class="badge out">نفد حالياً</span><button class="wish" data-wish="bergamot" aria-pressed="false" aria-label="أضف برغموت البحر للمفضلة">♡</button></div><div class="card-body"><span class="cat">العطور</span><h3><button class="name-btn" data-open="bergamot">برغموت البحر</button></h3><div class="price-row"><span class="price">1,100 ج.م</span><span class="muted small">50 مل</span></div></div><button class="btn ghost add" data-notify="bergamot">أعلمني عند التوفر</button></article><article class="card"><div class="art"><button class="art" data-open="vitc" aria-label="عرض سيروم فيتامين C"><img src="assets/product-vitc.webp" alt="زجاجة سيروم بقطارة بجانب شرائح برتقال على سطح عاكس" width="900" height="900" loading="lazy" decoding="async"></button><span class="badge">خصم 16%</span><button class="wish" data-wish="vitc" aria-pressed="false" aria-label="أضف سيروم فيتامين C للمفضلة">♡</button></div><div class="card-body"><span class="cat">العناية بالبشرة</span><h3><button class="name-btn" data-open="vitc">سيروم فيتامين C</button></h3><div class="price-row"><span class="price">640 ج.م</span><span class="old-price">760 ج.م</span><span class="muted small">30 مل</span></div></div><button class="btn add" data-add="vitc">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="aloe" aria-label="عرض كريم الترطيب بالصبار"><img src="assets/product-aloe.webp" alt="برطمان كريم أبيض بجانب علبته على سطح أبيض" width="900" height="900" loading="lazy" decoding="async"></button><span class="badge new">جديد</span><button class="wish" data-wish="aloe" aria-pressed="false" aria-label="أضف كريم الترطيب بالصبار للمفضلة">♡</button></div><div class="card-body"><span class="cat">العناية بالبشرة</span><h3><button class="name-btn" data-open="aloe">كريم الترطيب بالصبار</button></h3><div class="price-row"><span class="price">420 ج.م</span><span class="muted small">100 مل</span></div></div><button class="btn add" data-add="aloe">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="argan" aria-label="عرض زيت الأرغان النقي"><img src="assets/product-argan.webp" alt="زجاجة زيت داكنة بقطارة على رخام بجانب أغصان زيتون" width="900" height="900" loading="lazy" decoding="async"></button><button class="wish" data-wish="argan" aria-pressed="false" aria-label="أضف زيت الأرغان النقي للمفضلة">♡</button></div><div class="card-body"><span class="cat">العناية بالبشرة</span><h3><button class="name-btn" data-open="argan">زيت الأرغان النقي</button></h3><div class="price-row"><span class="price">380 ج.م</span><span class="muted small">50 مل</span></div></div><button class="btn add" data-add="argan">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="cleanser" aria-label="عرض غسول لطيف للوجه"><img src="assets/product-cleanser.webp" alt="زجاجة غسول بمضخة على سطح فاتح بجانب زجاجة صغيرة" width="900" height="900" loading="lazy" decoding="async"></button><button class="wish" data-wish="cleanser" aria-pressed="false" aria-label="أضف غسول لطيف للوجه للمفضلة">♡</button></div><div class="card-body"><span class="cat">العناية بالبشرة</span><h3><button class="name-btn" data-open="cleanser">غسول لطيف للوجه</button></h3><div class="price-row"><span class="price">310 ج.م</span><span class="muted small">150 مل</span></div></div><button class="btn add" data-add="cleanser">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="clay" aria-label="عرض قناع الطين المغربي"><img src="assets/product-clay.webp" alt="برطمان طين مفتوح على صينية خشبية" width="900" height="900" loading="lazy" decoding="async"></button><span class="badge">خصم 17%</span><button class="wish" data-wish="clay" aria-pressed="false" aria-label="أضف قناع الطين المغربي للمفضلة">♡</button></div><div class="card-body"><span class="cat">العناية بالبشرة</span><h3><button class="name-btn" data-open="clay">قناع الطين المغربي</button></h3><div class="price-row"><span class="price">290 ج.م</span><span class="old-price">350 ج.م</span><span class="muted small">100 جم</span></div></div><button class="btn add" data-add="clay">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="giftbox" aria-label="عرض صندوق هدية الدار"><img src="assets/product-giftbox.webp" alt="علبة هدية مخملية بداخلها زجاجة عطر وشريط أبيض" width="900" height="900" loading="lazy" decoding="async"></button><span class="badge">خصم 16%</span><button class="wish" data-wish="giftbox" aria-pressed="false" aria-label="أضف صندوق هدية الدار للمفضلة">♡</button></div><div class="card-body"><span class="cat">الهدايا والباقات</span><h3><button class="name-btn" data-open="giftbox">صندوق هدية الدار</button></h3><div class="price-row"><span class="price">1,890 ج.م</span><span class="old-price">2,250 ج.م</span><span class="muted small">الصندوق الأساسي</span></div></div><button class="btn add" data-add="giftbox">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="ritual" aria-label="عرض مجموعة العناية الكاملة"><img src="assets/product-ritual.webp" alt="مجموعة منتجات عناية موزعة على سطح أبيض" width="900" height="900" loading="lazy" decoding="async"></button><span class="badge">خصم 13%</span><button class="wish" data-wish="ritual" aria-pressed="false" aria-label="أضف مجموعة العناية الكاملة للمفضلة">♡</button></div><div class="card-body"><span class="cat">الهدايا والباقات</span><h3><button class="name-btn" data-open="ritual">مجموعة العناية الكاملة</button></h3><div class="price-row"><span class="price">1,290 ج.م</span><span class="old-price">1,480 ج.م</span><span class="muted small">المجموعة الأساسية</span></div></div><button class="btn add" data-add="ritual">أضف للسلة</button></article></div>
     <div class="empty" id="shopEmpty" hidden="">
-      <div class="big" aria-hidden="true">⌕</div>
+      <div class="big" aria-hidden="true"><svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.2"/><path d="m15.6 15.6 4 4"/></svg></div>
       <h3>لا توجد نتائج مطابقة</h3>
       <p class="muted">جرّب كلمة أقصر، أو امسح الفلاتر وشوف التشكيلة كلها.</p>
       <button class="btn ghost" id="clearFiltersBtn">مسح البحث والفلاتر</button>
@@ -474,11 +148,11 @@ footer.site button:hover{color:#fff;text-decoration:underline}
 
 <!-- ============ PRODUCT ============ -->
 <div class="view" id="view-product">
-  <section class="wrap" style="padding-top:10px">
+  <section class="wrap pt10">
     <button class="back-btn" data-nav="shop">→ رجوع للمتجر</button>
     <div id="productDetail"></div>
-    <section class="block" style="padding-top:26px">
-      <div class="sec-head"><div><h2>قد يعجبك أيضاً</h2></div></div>
+    <section class="block pt26">
+      <div class="sec-head" data-reveal><div><h2>قد يعجبك أيضاً</h2></div></div>
       <div class="grid" id="relatedGrid"></div>
     </section>
   </section>
@@ -486,15 +160,15 @@ footer.site button:hover{color:#fff;text-decoration:underline}
 
 <!-- ============ CHECKOUT ============ -->
 <div class="view" id="view-checkout">
-  <section class="wrap" style="padding-top:10px">
+  <section class="wrap pt10">
     <button class="back-btn" id="checkoutBackBtn">→ رجوع للسلة</button>
-    <div class="sec-head"><div><h2>إتمام الطلب كضيف</h2>
+    <div class="sec-head" data-reveal><div><h2>إتمام الطلب كضيف</h2>
       <p>من غير حساب ومن غير كلمة سر. بياناتك تُحفظ على جهازك فقط في هذه النسخة.</p></div></div>
     <div class="alert err" id="checkoutError" hidden="" role="alert"></div>
     <form id="checkoutForm" novalidate="">
       <div class="checkout-layout">
-        <div style="display:grid;gap:20px">
-          <div class="panel">
+        <div class="grid-gap20">
+          <div class="panel" data-reveal>
             <h2>بيانات التوصيل</h2>
             <div class="form-grid two">
               <div class="field" data-field="name">
@@ -504,7 +178,7 @@ footer.site button:hover{color:#fff;text-decoration:underline}
               </div>
               <div class="field" data-field="phone">
                 <label for="fPhone">رقم الموبايل *</label>
-                <input id="fPhone" name="phone" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" placeholder="01xxxxxxxxx">
+                <input id="fPhone" name="phone" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" class="right">
                 <span class="err-text">اكتب رقم موبايل مصري صحيح من 11 رقماً يبدأ بـ 01.</span>
               </div>
               <div class="field" data-field="gov">
@@ -528,19 +202,19 @@ footer.site button:hover{color:#fff;text-decoration:underline}
                 <input id="fCity" name="city" autocomplete="address-level2" placeholder="مثال: مدينة نصر">
                 <span class="err-text">اكتب المدينة أو الحي.</span>
               </div>
-              <div class="field" data-field="address" style="grid-column:1/-1">
+              <div class="field col-full" data-field="address">
                 <label for="fAddress">العنوان بالتفصيل *</label>
                 <input id="fAddress" name="address" autocomplete="street-address" placeholder="الشارع، رقم العمارة، الدور، الشقة">
                 <span class="err-text">اكتب عنواناً واضحاً لشركة الشحن (8 أحرف على الأقل).</span>
               </div>
-              <div class="field" style="grid-column:1/-1">
+              <div class="field col-full">
                 <label for="fNotes">ملاحظات للطلب (اختياري)</label>
                 <textarea id="fNotes" name="notes" placeholder="أي تعليمات للتوصيل أو الإهداء"></textarea>
               </div>
             </div>
           </div>
 
-          <div class="panel">
+          <div class="panel" data-reveal>
             <h2>طريقة الشحن</h2>
             <div class="form-grid">
               <label class="radio-card">
@@ -554,7 +228,7 @@ footer.site button:hover{color:#fff;text-decoration:underline}
             </div>
           </div>
 
-          <div class="panel">
+          <div class="panel" data-reveal>
             <h2>طريقة الدفع</h2>
             <div class="form-grid">
               <label class="radio-card">
@@ -566,7 +240,7 @@ footer.site button:hover{color:#fff;text-decoration:underline}
                 <span><b>دفع إلكتروني (وضع تجريبي)</b><span>محاكاة فقط في هذه النسخة: لا نطلب رقم بطاقة ولا نخزّن أي بيانات دفع. اختر نتيجة المحاكاة بالأسفل.</span></span>
               </label>
               <div id="testPayOptions" hidden="">
-                <p class="small muted" style="margin:0 0 8px">نتيجة الدفع التجريبي:</p>
+                <p class="small muted mb8">نتيجة الدفع التجريبي:</p>
                 <div class="form-grid two">
                   <label class="radio-card"><input type="radio" name="testResult" value="success" checked="" aria-label="نجاح الدفع التجريبي">
                     <span><b>نجاح</b><span>يُؤكَّد الطلب مباشرة.</span></span></label>
@@ -578,12 +252,12 @@ footer.site button:hover{color:#fff;text-decoration:underline}
           </div>
         </div>
 
-        <div class="panel" style="align-self:start">
+        <div class="panel self-start">
           <h2>ملخص الطلب</h2>
           <div id="checkoutItems"></div>
           <div class="totals" id="checkoutTotals"></div>
           <button type="submit" class="btn block" id="placeOrderBtn">تأكيد الطلب</button>
-          <p class="small muted" style="margin:12px 0 0">بالضغط على تأكيد الطلب أنت توافق على سياسة الشحن والاسترجاع. هذا الطلب يُحفظ على جهازك فقط في نسخة العرض العامة.</p>
+          <p class="small muted mt12">بالضغط على تأكيد الطلب أنت توافق على سياسة الشحن والاسترجاع. هذا الطلب يُحفظ على جهازك فقط في نسخة العرض العامة.</p>
         </div>
       </div>
     </form>
@@ -592,17 +266,17 @@ footer.site button:hover{color:#fff;text-decoration:underline}
 
 <!-- ============ CONFIRMATION ============ -->
 <div class="view" id="view-confirm">
-  <section class="wrap" style="padding-top:18px;max-width:760px">
+  <section class="wrap pt18 max760">
     <div class="panel success-hero">
       <div class="seal" aria-hidden="true">✓</div>
-      <h2 style="margin:0 0 6px">تم استلام طلبك</h2>
-      <p class="muted" style="margin:0">رقم الطلب</p>
+      <h2 class="mb6">تم استلام طلبك</h2>
+      <p class="muted m0">رقم الطلب</p>
       <p class="order-num" id="confirmNum" dir="ltr">DAR-000000</p>
       <p id="confirmMeta" class="muted"></p>
-      <div style="text-align:start" id="confirmItems"></div>
-      <div class="totals" id="confirmTotals" style="text-align:start"></div>
-      <p class="honest" style="text-align:start">احتفظ برقم الطلب ورقم موبايلك لتتبعه من صفحة «تتبع طلبك» على نفس الجهاز والمتصفح، لأن الطلب محفوظ محلياً في هذه النسخة.</p>
-      <div class="hero-cta" style="justify-content:center;margin-top:16px">
+      <div id="confirmItems" class="start"></div>
+      <div class="totals start" id="confirmTotals"></div>
+      <p class="honest start">احتفظ برقم الطلب ورقم موبايلك لتتبعه من صفحة «تتبع طلبك» على نفس الجهاز والمتصفح، لأن الطلب محفوظ محلياً في هذه النسخة.</p>
+      <div class="hero-cta center mt16">
         <button class="btn" data-nav="track">تتبع الطلب</button>
         <button class="btn ghost" data-nav="shop">متابعة التسوق</button>
       </div>
@@ -612,34 +286,34 @@ footer.site button:hover{color:#fff;text-decoration:underline}
 
 <!-- ============ TRACK ============ -->
 <div class="view" id="view-track">
-  <section class="block wrap" style="padding-top:24px;max-width:820px">
-    <div class="sec-head"><div><h2>تتبع طلبك</h2>
-      <p>برقم الطلب ورقم الموبايل، من غير حساب. التتبع يعمل على الجهاز الذي طلبت منه.</p></div></div>
+  <section class="block wrap pt24 max820">
+    <div class="sec-head" data-reveal><div><h2>تتبع طلبك</h2>
+      <p>برقم الطلب ورقم الموبايل، من غير حساب. التتبع يعمل على الجهاز الذي طلبت منه، لأن الطلبات في هذا العرض لا تُرسل إلى أي جهة.</p></div></div>
     <form class="panel" id="trackForm" novalidate="">
       <div class="form-grid two">
         <div class="field">
           <label for="trackNum">رقم الطلب</label>
-          <input id="trackNum" dir="ltr" style="text-align:right" placeholder="DAR-123456" autocomplete="off">
+          <input id="trackNum" dir="ltr" placeholder="DAR-123456" autocomplete="off" class="right">
         </div>
         <div class="field">
           <label for="trackPhone">رقم الموبايل</label>
-          <input id="trackPhone" inputmode="tel" dir="ltr" style="text-align:right" placeholder="01xxxxxxxxx" autocomplete="tel">
+          <input id="trackPhone" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" autocomplete="tel" class="right">
         </div>
       </div>
-      <button type="submit" class="btn" style="margin-top:16px">ابحث عن الطلب</button>
+      <button type="submit" class="btn mt16">ابحث عن الطلب</button>
       <p class="msg err" id="trackMsg" hidden=""></p>
     </form>
-    <div id="trackResult" style="margin-top:18px"></div>
-    <h3 style="margin:30px 0 12px">طلباتي على هذا الجهاز</h3>
+    <div id="trackResult" class="mt18"></div>
+    <h3 class="my30">طلباتي على هذا الجهاز</h3>
     <div id="myOrders"></div>
   </section>
 </div>
 
 <!-- ============ INFO ============ -->
 <div class="view" id="view-info">
-  <section class="block wrap info-body" style="padding-top:24px;max-width:820px">
+  <section class="block wrap info-body pt24 max820">
     <button class="back-btn" data-nav="home">→ رجوع للرئيسية</button>
-    <h2 id="infoTitle" style="font-size:1.8rem"></h2>
+    <h2 id="infoTitle" class="fs-18"></h2>
     <div id="infoBody"></div>
   </section>
 </div>
@@ -652,7 +326,7 @@ footer.site button:hover{color:#fff;text-decoration:underline}
       <p>عطور وعناية بالبشرة بمكونات واضحة وأسعار بالجنيه المصري. نسخة عرض عامة: السلة والطلبات تُحفظ على جهاز كل زائر فقط، والدفع الإلكتروني تجريبي من غير بيانات بطاقة.</p>
     </div>
     <div>
-      <h2 style="font-size:1.15rem">المتجر</h2>
+      <h2 class="fs-115">المتجر</h2>
       <div class="footer-links">
         <button data-nav="shop">كل المنتجات</button>
         <button data-nav="shop" data-cat-link="perfumes">العطور</button>
@@ -662,7 +336,7 @@ footer.site button:hover{color:#fff;text-decoration:underline}
       </div>
     </div>
     <div>
-      <h2 style="font-size:1.15rem">مساعدة</h2>
+      <h2 class="fs-115">مساعدة</h2>
       <div class="footer-links">
         <button data-info="shipping">الشحن والتوصيل</button>
         <button data-info="returns">الاسترجاع والاستبدال</button>
@@ -672,8 +346,9 @@ footer.site button:hover{color:#fff;text-decoration:underline}
       </div>
     </div>
   </div>
-  <div class="wrap" style="margin-top:26px;border-top:1px solid rgba(243,231,211,.25);padding-top:16px">
-    <span class="small">© دار — الأسعار بالجنيه المصري شاملة الضريبة. الدفع: عند الاستلام، أو إلكتروني تجريبي في هذه النسخة.</span>
+  <div class="wrap footer-sep">
+    <span class="small">© دار — الأسعار بالجنيه المصري شاملة الضريبة. الدفع: عند الاستلام، أو إلكتروني تجريبي في هذه النسخة. </span>
+    <span class="small blk"><a class="credit" href="https://www.pexels.com/license/" rel="noopener noreferrer" target="_blank">الصور من Pexels بترخيص الاستخدام المجاني</a></span>
   </div>
 </footer>
 
@@ -684,769 +359,27 @@ footer.site button:hover{color:#fff;text-decoration:underline}
     <h2>سلة التسوق <span class="muted small" id="drawerCount"></span></h2>
     <button class="icon-btn" id="closeCartBtn" aria-label="أغلق السلة">✕</button>
   </div>
-  <div class="drawer-body" id="cartBody"><div class="empty"><div class="big" aria-hidden="true">🛍</div><h3>سلتك فارغة</h3><p class="muted">لسه ما أضفتش حاجة. ابدأ من مختارات الدار.</p><button class="btn" id="emptyShopBtn">تصفح المتجر</button></div></div>
-  <div class="drawer-foot" id="cartFoot"><p class="small muted" style="margin:0;text-align:center">السلة تُحفظ على جهازك فقط في هذه النسخة.</p></div>
+  <div class="drawer-body" id="cartBody"><div class="empty"><div class="big" aria-hidden="true"><svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8h11l-1 12h-9l-1-12Z"/><path d="M9.5 8V6.2a2.5 2.5 0 0 1 5 0V8"/></svg></div><h3>سلتك فارغة</h3><p class="muted">لسه ما أضفتش حاجة. ابدأ من مختارات الدار.</p><button class="btn" id="emptyShopBtn">تصفح المتجر</button></div></div>
+  <div class="drawer-foot" id="cartFoot"><p class="small muted m0 center">سلة عرض تجريبي: محفوظة على جهازك فقط، ولا تصل إلى متجر حقيقي.</p></div>
 </aside>
 
 <nav class="bottom-nav" aria-label="التنقل السفلي">
-  <button data-nav="home" class="active"><span class="ic">⌂</span>الرئيسية</button>
-  <button data-nav="shop"><span class="ic">▦</span>المتجر</button>
-  <button id="bottomCartBtn"><span class="ic">🛍</span>السلة<span class="cart-count" id="cartCountMobile" hidden="">0</span></button>
-  <button data-nav="track"><span class="ic">◎</span>طلباتي</button>
+  <button data-nav="home" class="active"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4v-9Z"/></svg></span>الرئيسية</button>
+  <button data-nav="shop"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span>المتجر</button>
+  <button id="bottomCartBtn"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8h11l-1 12h-9l-1-12Z"/><path d="M9.5 8V6.2a2.5 2.5 0 0 1 5 0V8"/></svg></span>السلة<span class="cart-count" id="cartCountMobile" hidden="">0</span></button>
+  <button data-nav="track"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12V20l-3-1.8-3 1.8-3-1.8L6 20V3.5Z"/><path d="M9 8.5h6M9 12h6"/></svg></span>طلباتي</button>
 </nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script>
-"use strict";
-/* ===== data (demo catalog, EGP) ===== */
-var CATS = { perfumes:"العطور", skincare:"العناية بالبشرة", gifts:"الهدايا والباقات" };
-var PRODUCTS = [
- {id:"oud",name:"عود الدار",cat:"perfumes",price:1450,old:1750,stock:14,shape:"perfume",color:"#8a4b16",accent:"#c98a2d",bg:"#f0dfC2",badge:"",featured:true,
-  desc:"عود دافئ مع عنبر وخشب صندل، ثبات طويل وحضور هادئ يناسب السهرات.",
-  benefits:["ثبات يدوم ساعات طويلة على الجلد والملابس","تركيز أو دو برفان","مناسب للمساء والمناسبات"],
-  ingredients:"المقدمة: زعفران وهيل. القلب: عود وورد. القاعدة: عنبر وخشب صندل ومسك.",
-  variants:[{label:"50 مل",delta:0},{label:"100 مل",delta:550}]},
- {id:"amber",name:"عنبر ليلي",cat:"perfumes",price:1250,old:0,stock:9,shape:"perfume",color:"#3d2b4f",accent:"#8a6bb5",bg:"#e6ddf2",badge:"جديد",featured:true,
-  desc:"عنبر وفانيليا داكنة بلمسة قهوة، عطر مسائي دافئ من غير ما يكون ثقيل.",
-  benefits:["دافئ وحلو بتوازن","مناسب للشتاء والسهرات","زجاجة قابلة لإعادة التعبئة في المتجر"],
-  ingredients:"المقدمة: قهوة وبرغموت. القلب: عنبر وفانيليا. القاعدة: تونكا وباتشولي.",
-  variants:[{label:"50 مل",delta:0},{label:"100 مل",delta:480}]},
- {id:"jasmine",name:"ياسمين الصباح",cat:"perfumes",price:980,old:1150,stock:18,shape:"round",color:"#b56a7d",accent:"#e3a7b5",bg:"#f7e3e6",badge:"",featured:false,
-  desc:"ياسمين وزهر برتقال على قاعدة مسك نظيفة، خفيف ومناسب كل يوم.",
-  benefits:["خفيف ومنعش للنهار","لا يزعج في الأماكن المغلقة","مناسب للعمل والجامعة"],
-  ingredients:"المقدمة: برغموت وليمون. القلب: ياسمين وزهر برتقال. القاعدة: مسك أبيض.",
-  variants:[{label:"50 مل",delta:0},{label:"100 مل",delta:380}]},
- {id:"musk",name:"مسك أبيض",cat:"perfumes",price:860,old:0,stock:22,shape:"round",color:"#7d8b74",accent:"#b3c2a8",bg:"#e9efe2",badge:"",featured:false,
-  desc:"مسك نظيف بنعومة قطنية، عطر القرب والهدوء بعد الشاور.",
-  benefits:["رائحة نظافة هادئة","يناسب كل الفصول","طبقة أساسية تحت أي عطر آخر"],
-  ingredients:"المقدمة: ألدهيدات خفيفة. القلب: زنبق الوادي. القاعدة: مسك أبيض وعنبر رمادي.",
-  variants:[{label:"50 مل",delta:0},{label:"100 مل",delta:330}]},
- {id:"bergamot",name:"برغموت البحر",cat:"perfumes",price:1100,old:0,stock:0,shape:"perfume",color:"#14555a",accent:"#3f929a",bg:"#dceeed",badge:"",featured:false,
-  desc:"برغموت وملح بحر ونعناع، انتعاش صيفي صريح. نفدت الدفعة الحالية.",
-  benefits:["منعش جداً للصيف","حمضي بحري واضح","مناسب للنهار والرياضة الخفيفة"],
-  ingredients:"المقدمة: برغموت ونعناع. القلب: ملح بحر ومريمية. القاعدة: خشب أرز.",
-  variants:[{label:"50 مل",delta:0},{label:"100 مل",delta:420}]},
- {id:"vitc",name:"سيروم فيتامين C",cat:"skincare",price:640,old:760,stock:16,shape:"dropper",color:"#c97b1e",accent:"#eda94f",bg:"#fbeed3",badge:"",featured:true,
-  desc:"فيتامين C مستقر مع حمض الهيالورونيك لإشراقة وتوحيد لون تدريجي.",
-  benefits:["يُستخدم صباحاً قبل واقي الشمس","قوام خفيف لا يترك لزوجة","مناسب لمعظم أنواع البشرة"],
-  ingredients:"فيتامين C بنسبة 12%، حمض هيالورونيك، بانثينول. من غير عطور مضافة.",
-  variants:[{label:"30 مل",delta:0},{label:"50 مل",delta:260}]},
- {id:"aloe",name:"كريم الترطيب بالصبار",cat:"skincare",price:420,old:0,stock:25,shape:"jar",color:"#4e7a52",accent:"#93b894",bg:"#e6f0e2",badge:"جديد",featured:true,
-  desc:"مرطب يومي بالصبار والسيراميد، يهدئ البشرة بعد الشمس أو الحلاقة.",
-  benefits:["ترطيب من غير دهنية","يهدئ الاحمرار الخفيف","مناسب للوجه والجسم"],
-  ingredients:"جل صبار، سيراميد NP، جلسرين، فيتامين E. من غير كحول.",
-  variants:[{label:"100 مل",delta:0},{label:"200 مل",delta:210}]},
- {id:"argan",name:"زيت الأرغان النقي",cat:"skincare",price:380,old:0,stock:12,shape:"dropper",color:"#9a6a1c",accent:"#d3a24e",bg:"#f6ead0",badge:"",featured:false,
-  desc:"زيت أرغان معصور على البارد للشعر والأطراف والبشرة الجافة.",
-  benefits:["نقطتان تكفيان للأطراف","لا يثقل الشعر","زجاجة زجاج داكنة لحماية الزيت"],
-  ingredients:"زيت أرغان 100%، مكوّن واحد فقط من غير إضافات.",
-  variants:[{label:"50 مل",delta:0},{label:"100 مل",delta:240}]},
- {id:"cleanser",name:"غسول لطيف للوجه",cat:"skincare",price:310,old:0,stock:30,shape:"tube",color:"#5b7d8a",accent:"#9db8c2",bg:"#e3edf0",badge:"",featured:false,
-  desc:"غسول جل بلا صابون ينظف من غير ما يشدّ البشرة أو يجففها.",
-  benefits:["مناسب للبشرة الحساسة","pH متوازن قريب من الجلد","يُستخدم صباحاً ومساءً"],
-  ingredients:"بانثينول، ألانتوين، مستخلص خيار. من غير عطور ولا صابون.",
-  variants:[{label:"150 مل",delta:0},{label:"250 مل",delta:140}]},
- {id:"clay",name:"قناع الطين المغربي",cat:"skincare",price:290,old:350,stock:8,shape:"jar",color:"#a05538",accent:"#cd8a68",bg:"#f6e2d6",badge:"",featured:false,
-  desc:"طين مغربي لتنظيف المسام وامتصاص الدهون الزائدة مرة أسبوعياً.",
-  benefits:["يناسب البشرة الدهنية والمختلطة","يُخلط بالماء أو ماء الورد","عبوة تكفي أسابيع"],
-  ingredients:"طين غاسول مغربي مطحون، من غير ملونات.",
-  variants:[{label:"100 جم",delta:0},{label:"200 جم",delta:160}]},
- {id:"giftbox",name:"صندوق هدية الدار",cat:"gifts",price:1890,old:2250,stock:6,shape:"box",color:"#0d3b3e",accent:"#b5502f",bg:"#efe3cd",badge:"",featured:false,
-  desc:"عطر عود الدار 50 مل وكريم الصبار وشمعة معطرة في صندوق جاهز للإهداء مع بطاقة.",
-  benefits:["تغليف هدية جاهز وبطاقة إهداء","توفير واضح عن شراء كل منتج وحده","مناسب للمناسبات والزيارات"],
-  ingredients:"المحتويات: عود الدار 50 مل، كريم الترطيب بالصبار 100 مل، شمعة عنبر.",
-  variants:[{label:"الصندوق الأساسي",delta:0},{label:"مع عطر 100 مل",delta:550}]},
- {id:"ritual",name:"مجموعة العناية الكاملة",cat:"gifts",price:1290,old:1480,stock:10,shape:"box",color:"#6d4c2f",accent:"#c98a2d",bg:"#f3e7d3",badge:"جديد",featured:false,
-  desc:"غسول لطيف وسيروم فيتامين C وكريم صبار: روتين صباحي ومسائي كامل في باقة واحدة.",
-  benefits:["روتين كامل من 3 خطوات","أرخص من شرائها منفردة","بطاقة شرح ترتيب الاستخدام"],
-  ingredients:"المحتويات: غسول لطيف 150 مل، سيروم فيتامين C ‏30 مل، كريم صبار 100 مل.",
-  variants:[{label:"المجموعة الأساسية",delta:0},{label:"مع زيت أرغان",delta:300}]}
-];
-var COUPONS = {
-  DAR10:{type:"percent",value:10,label:"خصم 10%"},
-  WELCOME50:{type:"fixed",value:50,min:500,label:"خصم 50 ج.م"},
-  FREESHIP:{type:"freeship",value:0,label:"شحن مجاني"}
-};
-var FREE_SHIP_THRESHOLD = 1500;
-var SHIP_COST = {standard:60, express:110};
-
-/* ===== storage (this device only) ===== */
-function load(key, fallback){
-  try{ var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
-  catch(e){ return fallback; }
-}
-function save(key, value){
-  try{ localStorage.setItem(key, JSON.stringify(value)); }catch(e){}
-}
-var cart = load("dar_cart_v1", []);          // [{id, variant, qty}]
-var couponCode = load("dar_coupon_v1", null);
-var wishlist = load("dar_wishlist_v1", []);
-var orders = load("dar_orders_v1", []);
-var notifyList = load("dar_notify_v1", []);
-
-function byId(id){ for(var i=0;i<PRODUCTS.length;i++) if(PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
-function money(n){ return n.toLocaleString("ar-EG-u-nu-latn") + " ج.م"; }
-function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
-  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
-function $(sel){ return document.querySelector(sel); }
-function $all(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
-
-var toastTimer = null;
-function toast(text){
-  var t = $("#toast"); t.textContent = text; t.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
-}
-
-/* ===== product artwork (authored SVG, no fake photos) ===== */
-var artSeq = 0;
-function productArt(p){
-  artSeq++;
-  var g = "g" + artSeq;
-  var body = "";
-  if(p.shape==="perfume"){
-    body = '<rect x="118" y="52" width="64" height="46" rx="8" fill="#2b2b26"/>'
-      + '<rect x="136" y="98" width="28" height="18" fill="'+p.accent+'"/>'
-      + '<rect x="92" y="116" width="116" height="150" rx="16" fill="url(#'+g+')"/>'
-      + '<rect x="104" y="128" width="18" height="126" rx="9" fill="#ffffff" opacity=".28"/>'
-      + '<rect x="118" y="168" width="64" height="52" rx="6" fill="#fffaf0" opacity=".94"/>'
-      + '<text x="150" y="202" text-anchor="middle" font-size="24" fill="#0d3b3e" font-family="serif" font-weight="bold">دار</text>';
-  } else if(p.shape==="round"){
-    body = '<rect x="126" y="58" width="48" height="42" rx="10" fill="#e8dcc4"/>'
-      + '<rect x="140" y="100" width="20" height="16" fill="'+p.accent+'"/>'
-      + '<circle cx="150" cy="192" r="78" fill="url(#'+g+')"/>'
-      + '<ellipse cx="118" cy="160" rx="16" ry="34" fill="#ffffff" opacity=".3"/>'
-      + '<rect x="118" y="172" width="64" height="44" rx="6" fill="#fffaf0" opacity=".94"/>'
-      + '<text x="150" y="202" text-anchor="middle" font-size="22" fill="#0d3b3e" font-family="serif" font-weight="bold">دار</text>';
-  } else if(p.shape==="jar"){
-    body = '<rect x="82" y="118" width="136" height="34" rx="12" fill="'+p.accent+'"/>'
-      + '<rect x="76" y="150" width="148" height="104" rx="20" fill="url(#'+g+')"/>'
-      + '<rect x="90" y="162" width="16" height="80" rx="8" fill="#ffffff" opacity=".28"/>'
-      + '<rect x="116" y="182" width="68" height="46" rx="6" fill="#fffaf0" opacity=".94"/>'
-      + '<text x="150" y="212" text-anchor="middle" font-size="22" fill="#0d3b3e" font-family="serif" font-weight="bold">دار</text>';
-  } else if(p.shape==="dropper"){
-    body = '<rect x="136" y="44" width="28" height="34" rx="13" fill="'+p.accent+'"/>'
-      + '<rect x="128" y="78" width="44" height="34" rx="6" fill="#2b2b26"/>'
-      + '<rect x="104" y="112" width="92" height="154" rx="18" fill="url(#'+g+')"/>'
-      + '<rect x="146" y="112" width="8" height="104" fill="#ffffff" opacity=".45"/>'
-      + '<rect x="116" y="172" width="68" height="48" rx="6" fill="#fffaf0" opacity=".94"/>'
-      + '<text x="150" y="203" text-anchor="middle" font-size="22" fill="#0d3b3e" font-family="serif" font-weight="bold">دار</text>';
-  } else if(p.shape==="tube"){
-    body = '<rect x="122" y="238" width="56" height="26" rx="6" fill="#2b2b26"/>'
-      + '<path d="M104 66 h92 l10 172 h-112 z" fill="url(#'+g+')"/>'
-      + '<rect x="104" y="52" width="92" height="16" rx="6" fill="'+p.accent+'"/>'
-      + '<rect x="118" y="130" width="64" height="52" rx="6" fill="#fffaf0" opacity=".94"/>'
-      + '<text x="150" y="164" text-anchor="middle" font-size="22" fill="#0d3b3e" font-family="serif" font-weight="bold">دار</text>';
-  } else { /* gift box */
-    body = '<rect x="62" y="150" width="176" height="116" rx="10" fill="url(#'+g+')"/>'
-      + '<rect x="52" y="122" width="196" height="36" rx="10" fill="'+p.color+'"/>'
-      + '<rect x="140" y="122" width="20" height="144" fill="'+p.accent+'"/>'
-      + '<path d="M150 122 c-34-40-74-18-58 4 c12 17 44 8 58-4 c14 12 46 21 58 4 c16-22-24-44-58-4z" fill="'+p.accent+'"/>'
-      + '<text x="150" y="222" text-anchor="middle" font-size="24" fill="#f6ecdb" font-family="serif" font-weight="bold">دار</text>';
-  }
-  return '<svg viewBox="0 0 300 300" role="img" aria-label="'+esc(p.name)+'">'
-    + '<defs><linearGradient id="'+g+'" x1="0" y1="0" x2="1" y2="1">'
-    + '<stop offset="0" stop-color="'+p.accent+'"/><stop offset="1" stop-color="'+p.color+'"/>'
-    + '</linearGradient></defs>'
-    + '<rect width="300" height="300" fill="'+p.bg+'"/>'
-    + '<path d="M52 300 V150 a98 98 0 0 1 196 0 V300 Z" fill="#ffffff" opacity=".38"/>'
-    + '<circle cx="232" cy="66" r="26" fill="'+p.accent+'" opacity=".5"/>'
-    + '<ellipse cx="150" cy="272" rx="86" ry="12" fill="#000000" opacity=".12"/>'
-    + body + '</svg>';
-}
-
-function discountPct(p){ return p.old > p.price ? Math.round((1 - p.price/p.old) * 100) : 0; }
-function cardHTML(p){
-  var wished = wishlist.indexOf(p.id) > -1;
-  var badge = "";
-  if(p.stock === 0) badge = '<span class="badge out">نفد حالياً</span>';
-  else if(discountPct(p)) badge = '<span class="badge">خصم ' + discountPct(p) + '%</span>';
-  else if(p.badge) badge = '<span class="badge new">' + esc(p.badge) + '</span>';
-  var action = p.stock === 0
-    ? '<button class="btn ghost add" data-notify="'+p.id+'">أعلمني عند التوفر</button>'
-    : '<button class="btn add" data-add="'+p.id+'">أضف للسلة</button>';
-  return '<article class="card">'
-    + '<div class="art"><button class="art" data-open="'+p.id+'" aria-label="عرض '+esc(p.name)+'" style="display:block">'
-    + productArt(p) + '</button>' + badge
-    + '<button class="wish" data-wish="'+p.id+'" aria-pressed="'+wished+'" aria-label="أضف '+esc(p.name)+' للمفضلة">'
-    + (wished ? "♥" : "♡") + '</button></div>'
-    + '<div class="card-body"><span class="cat">'+CATS[p.cat]+'</span>'
-    + '<h3><button data-open="'+p.id+'" style="background:none;border:0;padding:0;font:inherit;font-weight:700;min-height:36px;text-align:start">'+esc(p.name)+'</button></h3>'
-    + (p.stock>0 && p.stock<=8 ? '<span class="stock-note">المتبقي '+p.stock+' فقط من الدفعة الحالية</span>' : '')
-    + '<div class="price-row"><span class="price">'+money(p.price)+'</span>'
-    + (p.old ? '<span class="old-price">'+money(p.old)+'</span>' : '')
-    + '<span class="muted small">'+esc(p.variants[0].label)+'</span></div></div>'
-    + action + '</article>';
-}
-function renderFeatured(){
-  $("#featuredGrid").innerHTML = PRODUCTS.filter(function(p){return p.featured;}).map(cardHTML).join("");
-}
-
-/* ===== shop ===== */
-var filters = {cat:"all", q:"", maxPrice:0, inStock:false, sort:"featured"};
-function visibleProducts(){
-  var list = PRODUCTS.filter(function(p){
-    if(filters.cat !== "all" && p.cat !== filters.cat) return false;
-    if(filters.maxPrice && p.price > filters.maxPrice) return false;
-    if(filters.inStock && p.stock === 0) return false;
-    if(filters.q){
-      var hay = (p.name + " " + p.desc + " " + CATS[p.cat] + " " + p.ingredients).toLowerCase();
-      if(hay.indexOf(filters.q.toLowerCase()) === -1) return false;
-    }
-    return true;
-  });
-  if(filters.sort==="price-asc") list.sort(function(a,b){return a.price-b.price;});
-  if(filters.sort==="price-desc") list.sort(function(a,b){return b.price-a.price;});
-  if(filters.sort==="name") list.sort(function(a,b){return a.name.localeCompare(b.name,"ar");});
-  return list;
-}
-function renderShop(){
-  var list = visibleProducts();
-  $("#shopGrid").innerHTML = list.map(cardHTML).join("");
-  $("#shopEmpty").hidden = list.length > 0;
-  $("#shopGrid").hidden = list.length === 0;
-  $("#resultCount").textContent = list.length + " منتج";
-  $("#shopTitle").textContent = filters.cat==="all" ? "المتجر" : CATS[filters.cat];
-  $all("#catChips .chip").forEach(function(ch){
-    ch.setAttribute("aria-pressed", ch.getAttribute("data-cat")===filters.cat ? "true" : "false");
-  });
-}
-function setCategory(cat){
-  filters.cat = cat; renderShop();
-}
-</script>
-
-<script>
-"use strict";
-/* ===== product detail ===== */
-var currentProduct = null, currentVariant = 0, currentQty = 1;
-function openProduct(id){
-  var p = byId(id); if(!p) return;
-  currentProduct = p; currentVariant = 0; currentQty = 1;
-  renderProduct();
-  var related = PRODUCTS.filter(function(x){ return x.id!==p.id && x.cat===p.cat; });
-  if(related.length < 4) related = related.concat(PRODUCTS.filter(function(x){
-    return x.id!==p.id && x.cat!==p.cat; })).slice(0,4);
-  $("#relatedGrid").innerHTML = related.slice(0,4).map(cardHTML).join("");
-  showView("product");
-}
-function variantPrice(p, vi){ return p.price + p.variants[vi].delta; }
-function renderProduct(){
-  var p = currentProduct;
-  var price = variantPrice(p, currentVariant);
-  var oldPrice = p.old ? p.old + p.variants[currentVariant].delta : 0;
-  var variants = p.variants.map(function(v,i){
-    return '<button class="chip" data-variant="'+i+'" aria-pressed="'+(i===currentVariant)+'">'
-      + esc(v.label) + ' · ' + money(p.price+v.delta) + '</button>';
-  }).join("");
-  var stockLine = p.stock===0
-    ? '<p class="stock-note">نفدت الدفعة الحالية — اضغط «أعلمني عند التوفر» وسنحتفظ بطلبك على هذا الجهاز.</p>'
-    : '<p class="muted">متوفر الآن' + (p.stock<=8 ? ' — المتبقي '+p.stock+' فقط من الدفعة الحالية' : '') + '</p>';
-  var buyRow = p.stock===0
-    ? '<div class="buy-row"><button class="btn block" data-notify="'+p.id+'">أعلمني عند التوفر</button></div>'
-    : '<div class="buy-row"><button class="btn" id="pdAdd">أضف للسلة</button>'
-      + '<button class="btn teal" id="pdBuyNow">اشترِ الآن</button></div>';
-  $("#productDetail").innerHTML =
-    '<div class="product-layout">'
-    + '<div class="product-art">' + productArt(p) + '</div>'
-    + '<div class="product-info">'
-    + '<span class="cat muted">' + CATS[p.cat] + '</span>'
-    + '<h1>' + esc(p.name) + '</h1>'
-    + '<p class="muted" style="margin:0">' + esc(p.desc) + '</p>'
-    + '<div class="price-row" style="margin-top:12px"><span class="price" style="font-size:1.5rem">' + money(price) + '</span>'
-    + (oldPrice ? '<span class="old-price">' + money(oldPrice) + '</span><span class="badge" style="position:static">خصم '+discountPct(p)+'%</span>' : '')
-    + '</div>'
-    + stockLine
-    + '<span class="field-label">الحجم</span><div class="variant-row">' + variants + '</div>'
-    + (p.stock>0 ? '<span class="field-label">الكمية</span><div class="qty-row">'
-        + '<span class="qty-ctrl"><button id="qtyMinus" aria-label="قلل الكمية">−</button>'
-        + '<output id="qtyOut" aria-live="polite">' + currentQty + '</output>'
-        + '<button id="qtyPlus" aria-label="زود الكمية">+</button></span>'
-        + '<span class="muted small">الحد الأقصى '+p.stock+' من الدفعة الحالية</span></div>' : '')
-    + buyRow
-    + '<p class="trust-line">الشحن 60 ج.م (2–4 أيام عمل) ومجاني فوق 1,500 ج.م · الدفع عند الاستلام متاح · استرجاع غير المفتوح خلال 14 يوماً. لا توجد تقييمات منشورة لهذا المنتج بعد، ولن نعرض أرقاماً غير موثقة.</p>'
-    + '<ul class="benefits">' + p.benefits.map(function(b){return "<li>"+esc(b)+"</li>";}).join("") + '</ul>'
-    + '<details class="acc"><summary>المكونات والمحتويات</summary><p>'+esc(p.ingredients)+'</p></details>'
-    + '<details class="acc"><summary>الشحن والاسترجاع</summary><p>يُشحن الطلب خلال يوم عمل، والتوصيل العادي 2–4 أيام عمل بسعر 60 ج.م، والسريع يوم–يومين بسعر 110 ج.م. الاسترجاع للمنتج غير المفتوح خلال 14 يوماً من الاستلام.</p></details>'
-    + '</div></div>';
-  $all("[data-variant]").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      currentVariant = Number(btn.getAttribute("data-variant")); renderProduct();
-    });
-  });
-  var minus = $("#qtyMinus"), plus = $("#qtyPlus");
-  if(minus) minus.addEventListener("click", function(){
-    currentQty = Math.max(1, currentQty-1); $("#qtyOut").textContent = currentQty; });
-  if(plus) plus.addEventListener("click", function(){
-    currentQty = Math.min(p.stock, currentQty+1); $("#qtyOut").textContent = currentQty; });
-  var add = $("#pdAdd"), buy = $("#pdBuyNow");
-  if(add) add.addEventListener("click", function(){
-    addToCart(p.id, currentVariant, currentQty); openCart(); });
-  if(buy) buy.addEventListener("click", function(){
-    addToCart(p.id, currentVariant, currentQty); goCheckout(); });
-}
-
-/* ===== cart ===== */
-function cartCountTotal(){ return cart.reduce(function(s,i){return s+i.qty;},0); }
-function addToCart(id, variant, qty){
-  var p = byId(id); if(!p || p.stock===0) return;
-  var found = null;
-  cart.forEach(function(i){ if(i.id===id && i.variant===variant) found = i; });
-  var inCart = found ? found.qty : 0;
-  var allowed = Math.min(qty, p.stock - inCart);
-  if(allowed <= 0){ toast("وصلت للحد الأقصى المتوفر من «"+p.name+"» في سلتك."); return; }
-  if(found) found.qty += allowed; else cart.push({id:id, variant:variant, qty:allowed});
-  save("dar_cart_v1", cart);
-  renderCart(); updateCartBadges();
-  toast("أُضيف «"+p.name+"» إلى السلة. سلتك محفوظة على جهازك.");
-}
-function setQty(index, qty){
-  var item = cart[index]; if(!item) return;
-  var p = byId(item.id);
-  if(qty <= 0){ cart.splice(index,1); }
-  else { item.qty = Math.min(qty, p ? p.stock : qty); }
-  save("dar_cart_v1", cart);
-  renderCart(); updateCartBadges();
-  if($("#view-checkout").classList.contains("active")) renderCheckoutSummary();
-}
-function updateCartBadges(){
-  var n = cartCountTotal();
-  ["#cartCount","#cartCountMobile"].forEach(function(sel){
-    var el = $(sel); el.textContent = n; el.hidden = n===0;
-  });
-  $("#drawerCount").textContent = n ? "("+n+" قطعة)" : "";
-}
-function couponCheck(code, subtotal){
-  var c = COUPONS[code];
-  if(!c) return {ok:false, msg:"هذا الكود غير صالح. جرّب DAR10 أو WELCOME50 أو FREESHIP."};
-  if(c.min && subtotal < c.min)
-    return {ok:false, msg:"كوبون "+code+" يعمل على الطلبات من "+money(c.min)+"، وقيمة منتجاتك الآن "+money(subtotal)+"."};
-  return {ok:true, msg:"تم تطبيق كوبون "+code+" — "+c.label+"."};
-}
-function calcTotals(shipMethod){
-  var subtotal = 0;
-  cart.forEach(function(i){
-    var p = byId(i.id); if(p) subtotal += variantPrice(p, i.variant) * i.qty;
-  });
-  var discount = 0, freeShip = false;
-  if(couponCode && COUPONS[couponCode]){
-    var c = COUPONS[couponCode];
-    if(c.type==="percent") discount = Math.round(subtotal * c.value / 100);
-    else if(c.type==="fixed" && subtotal >= (c.min||0)) discount = Math.min(c.value, subtotal);
-    else if(c.type==="freeship") freeShip = true;
-  }
-  if(subtotal - discount >= FREE_SHIP_THRESHOLD) freeShip = true;
-  var shipping = cart.length===0 ? 0 : (freeShip ? 0 : SHIP_COST[shipMethod||"standard"]);
-  return {subtotal:subtotal, discount:discount, shipping:shipping,
-          total:Math.max(0, subtotal - discount + shipping), freeShip:freeShip};
-}
-function totalsHTML(t, shipLabel){
-  var h = '<div><span>قيمة المنتجات</span><span>'+money(t.subtotal)+'</span></div>';
-  if(t.discount) h += '<div class="disc"><span>خصم الكوبون ('+esc(couponCode)+')</span><span>−'+money(t.discount)+'</span></div>';
-  h += '<div><span>الشحن'+(shipLabel?' ('+shipLabel+')':'')+'</span><span>'
-     + (t.shipping===0 ? "مجاني" : money(t.shipping)) + '</span></div>';
-  h += '<div class="grand"><span>الإجمالي</span><span>'+money(t.total)+'</span></div>';
-  return h;
-}
-function renderCart(){
-  var body = $("#cartBody"), foot = $("#cartFoot");
-  updateCartBadges();
-  if(cart.length===0){
-    body.innerHTML = '<div class="empty"><div class="big" aria-hidden="true">🛍</div>'
-      + '<h3>سلتك فارغة</h3><p class="muted">لسه ما أضفتش حاجة. ابدأ من مختارات الدار.</p>'
-      + '<button class="btn" id="emptyShopBtn">تصفح المتجر</button></div>';
-    foot.innerHTML = '<p class="small muted" style="margin:0;text-align:center">السلة تُحفظ على جهازك فقط في هذه النسخة.</p>';
-    var b = $("#emptyShopBtn");
-    if(b) b.addEventListener("click", function(){ closeCart(); showView("shop"); });
-    return;
-  }
-  var t = calcTotals("standard");
-  var remaining = FREE_SHIP_THRESHOLD - (t.subtotal - t.discount);
-  var pct = Math.min(100, Math.round((t.subtotal - t.discount) / FREE_SHIP_THRESHOLD * 100));
-  var progress = t.freeShip
-    ? '<div class="ship-progress">🎉 شحنك مجاني في هذا الطلب.<div class="progress-track"><div class="progress-fill" style="width:100%"></div></div></div>'
-    : '<div class="ship-progress">أضف منتجات بقيمة <b>'+money(remaining)+'</b> ليصبح الشحن مجانياً.'
-      + '<div class="progress-track"><div class="progress-fill" style="width:'+pct+'%"></div></div></div>';
-  var items = cart.map(function(i, idx){
-    var p = byId(i.id); if(!p) return "";
-    return '<div class="cart-item"><div class="thumb">'+productArt(p)+'</div>'
-      + '<div><h3>'+esc(p.name)+'</h3><div class="meta">'+esc(p.variants[i.variant].label)
-      + ' · '+money(variantPrice(p,i.variant))+'</div>'
-      + '<span class="qty-ctrl small"><button data-dec="'+idx+'" aria-label="قلل الكمية">−</button>'
-      + '<output>'+i.qty+'</output><button data-inc="'+idx+'" aria-label="زود الكمية">+</button></span> '
-      + '<button class="remove-btn" data-remove="'+idx+'">حذف</button></div>'
-      + '<b>'+money(variantPrice(p,i.variant)*i.qty)+'</b></div>';
-  }).join("");
-  body.innerHTML = progress + items;
-  foot.innerHTML =
-    '<div class="coupon-row"><input id="couponInput" placeholder="كود الخصم" aria-label="كود الخصم" value="'+esc(couponCode||"")+'" />'
-    + '<button class="btn ghost" id="applyCouponBtn">تطبيق</button></div>'
-    + '<p class="msg" id="couponMsg" aria-live="polite"></p>'
-    + '<div class="totals">'+totalsHTML(t,"عادي")+'</div>'
-    + '<button class="btn block" id="goCheckoutBtn">إتمام الطلب كضيف</button>'
-    + '<p class="small muted" style="margin:10px 0 0;text-align:center">سلتك محفوظة على جهازك، وستبقى بعد تحديث الصفحة.</p>';
-  $all("[data-inc]").forEach(function(b){ b.addEventListener("click", function(){
-    var i = Number(b.getAttribute("data-inc")); setQty(i, cart[i].qty+1); }); });
-  $all("[data-dec]").forEach(function(b){ b.addEventListener("click", function(){
-    var i = Number(b.getAttribute("data-dec")); setQty(i, cart[i].qty-1); }); });
-  $all("[data-remove]").forEach(function(b){ b.addEventListener("click", function(){
-    setQty(Number(b.getAttribute("data-remove")), 0); toast("حُذف المنتج من السلة."); }); });
-  $("#applyCouponBtn").addEventListener("click", applyCoupon);
-  $("#couponInput").addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); applyCoupon(); } });
-  $("#goCheckoutBtn").addEventListener("click", function(){ closeCart(); goCheckout(); });
-}
-function applyCoupon(){
-  var code = $("#couponInput").value.trim().toUpperCase();
-  var msg = $("#couponMsg");
-  if(!code){ couponCode = null; save("dar_coupon_v1", null); renderCart(); return; }
-  var check = couponCheck(code, calcTotals("standard").subtotal);
-  if(check.ok){
-    couponCode = code; save("dar_coupon_v1", code); renderCart();
-    var m = $("#couponMsg"); m.textContent = check.msg; m.className = "msg ok";
-  } else {
-    msg.textContent = check.msg; msg.className = "msg err";
-  }
-}
-function openCart(){
-  renderCart();
-  $("#cartDrawer").classList.add("open");
-  $("#cartDrawer").setAttribute("aria-hidden","false");
-  $("#overlay").classList.add("show");
-}
-function closeCart(){
-  $("#cartDrawer").classList.remove("open");
-  $("#cartDrawer").setAttribute("aria-hidden","true");
-  $("#overlay").classList.remove("show");
-}
-</script>
-
-<script>
-"use strict";
-/* ===== checkout ===== */
-function shipMethod(){ var r = document.querySelector('input[name="shipMethod"]:checked'); return r ? r.value : "standard"; }
-function payMethod(){ var r = document.querySelector('input[name="payMethod"]:checked'); return r ? r.value : "cod"; }
-function goCheckout(){
-  if(cart.length===0){ toast("سلتك فارغة، أضف منتجاً أولاً."); showView("shop"); return; }
-  $("#checkoutError").hidden = true;
-  renderCheckoutSummary();
-  showView("checkout");
-}
-function renderCheckoutSummary(){
-  $("#checkoutItems").innerHTML = cart.map(function(i){
-    var p = byId(i.id); if(!p) return "";
-    return '<div class="summary-item"><span>'+esc(p.name)+' <span class="muted small">('+esc(p.variants[i.variant].label)+' × '+i.qty+')</span></span>'
-      + '<b>'+money(variantPrice(p,i.variant)*i.qty)+'</b></div>';
-  }).join("");
-  var t = calcTotals(shipMethod());
-  $("#checkoutTotals").innerHTML = totalsHTML(t, shipMethod()==="express" ? "سريع" : "عادي");
-  $("#placeOrderBtn").textContent = payMethod()==="cod"
-    ? "تأكيد الطلب — الدفع عند الاستلام " + money(t.total)
-    : "تأكيد الطلب والدفع التجريبي " + money(t.total);
-}
-function setFieldError(name, bad){
-  var f = document.querySelector('[data-field="'+name+'"]');
-  if(f) f.classList.toggle("invalid", bad);
-  return !bad;
-}
-var placingOrder = false;
-function placeOrder(e){
-  e.preventDefault();
-  if(placingOrder) return;
-  if(cart.length===0){ toast("سلتك فارغة."); showView("shop"); return; }
-  var name = $("#fName").value.trim();
-  var phone = $("#fPhone").value.replace(/[\s-]/g,"");
-  var gov = $("#fGov").value;
-  var city = $("#fCity").value.trim();
-  var address = $("#fAddress").value.trim();
-  var notes = $("#fNotes").value.trim();
-  var ok = true;
-  ok = setFieldError("name", name.length < 2) && ok;
-  ok = setFieldError("phone", !/^01[0125][0-9]{8}$/.test(phone)) && ok;
-  ok = setFieldError("gov", !gov) && ok;
-  ok = setFieldError("city", city.length < 2) && ok;
-  ok = setFieldError("address", address.length < 8) && ok;
-  var errBox = $("#checkoutError");
-  if(!ok){
-    errBox.textContent = "راجع الحقول المعلّمة بالأحمر، فيه بيانات ناقصة أو غير صحيحة.";
-    errBox.hidden = false;
-    errBox.scrollIntoView({behavior:"smooth", block:"center"});
-    return;
-  }
-  errBox.hidden = true;
-  placingOrder = true;
-  var btn = $("#placeOrderBtn");
-  btn.disabled = true; btn.textContent = "جارٍ تأكيد الطلب…";
-  setTimeout(function(){
-    placingOrder = false; btn.disabled = false;
-    if(payMethod()==="test"){
-      var res = document.querySelector('input[name="testResult"]:checked');
-      if(res && res.value==="fail"){
-        errBox.textContent = "فشل الدفع التجريبي ولم يُخصم أي مبلغ. سلتك محفوظة كما هي — جرّب مرة أخرى أو اختر الدفع عند الاستلام.";
-        errBox.hidden = false;
-        renderCheckoutSummary();
-        errBox.scrollIntoView({behavior:"smooth", block:"center"});
-        return;
-      }
-    }
-    var t = calcTotals(shipMethod());
-    var order = {
-      num: "DAR-" + Math.floor(100000 + Math.random()*900000),
-      date: new Date().toISOString(),
-      items: cart.map(function(i){
-        var p = byId(i.id);
-        return {name:p.name, variant:p.variants[i.variant].label, qty:i.qty, price:variantPrice(p,i.variant)};
-      }),
-      subtotal:t.subtotal, discount:t.discount, shipping:t.shipping, total:t.total,
-      coupon:couponCode, ship:shipMethod(), payment:payMethod(),
-      customer:{name:name, phone:phone, gov:gov, city:city, address:address, notes:notes},
-      status:"تم استلام الطلب"
-    };
-    orders.unshift(order);
-    save("dar_orders_v1", orders);
-    cart = []; couponCode = null;
-    save("dar_cart_v1", cart); save("dar_coupon_v1", null);
-    renderCart(); updateCartBadges();
-    showConfirmation(order);
-  }, 700);
-}
-function orderItemsHTML(order){
-  return order.items.map(function(i){
-    return '<div class="summary-item"><span>'+esc(i.name)+' <span class="muted small">('+esc(i.variant)+' × '+i.qty+')</span></span>'
-      + '<b>'+money(i.price*i.qty)+'</b></div>';
-  }).join("");
-}
-function orderTotalsHTML(order){
-  var h = '<div><span>قيمة المنتجات</span><span>'+money(order.subtotal)+'</span></div>';
-  if(order.discount) h += '<div class="disc"><span>خصم الكوبون ('+esc(order.coupon||"")+')</span><span>−'+money(order.discount)+'</span></div>';
-  h += '<div><span>الشحن ('+(order.ship==="express"?"سريع":"عادي")+')</span><span>'
-     + (order.shipping===0 ? "مجاني" : money(order.shipping)) + '</span></div>';
-  h += '<div class="grand"><span>الإجمالي</span><span>'+money(order.total)+'</span></div>';
-  return h;
-}
-function showConfirmation(order){
-  $("#confirmNum").textContent = order.num;
-  $("#confirmMeta").textContent = "شكراً يا " + order.customer.name + ". "
-    + (order.payment==="cod"
-        ? "الدفع عند الاستلام: جهّز " + money(order.total) + " عند وصول المندوب."
-        : "تم الدفع التجريبي بنجاح، ولم تُستخدم أي بيانات بطاقة.")
-    + " التوصيل إلى " + order.customer.city + "، " + order.customer.gov
-    + (order.ship==="express" ? " خلال يوم إلى يومين عمل." : " خلال 2–4 أيام عمل.");
-  $("#confirmItems").innerHTML = orderItemsHTML(order);
-  $("#confirmTotals").innerHTML = orderTotalsHTML(order);
-  showView("confirm");
-}
-
-/* ===== tracking ===== */
-function orderCardHTML(order, detailed){
-  var d = new Date(order.date);
-  var dateText = d.toLocaleDateString("ar-EG-u-nu-latn", {day:"numeric",month:"long",year:"numeric"});
-  var steps = ["تم استلام الطلب","جارٍ تجهيز الطلب","في الطريق إليك","تم التوصيل"];
-  var timeline = detailed
-    ? '<ul class="timeline">' + steps.map(function(s,i){
-        return '<li class="'+(i===0?"done":"")+'">'+s+(i===0?' — '+dateText:'')+'</li>'; }).join("") + '</ul>'
-    : "";
-  return '<div class="order-card">'
-    + '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">'
-    + '<b dir="ltr">'+esc(order.num)+'</b><span class="muted small">'+dateText+'</span></div>'
-    + '<p style="margin:6px 0"><span class="badge new" style="position:static">'+esc(order.status)+'</span> '
-    + '<span class="muted small">'+(order.payment==="cod"?"الدفع عند الاستلام":"دفع إلكتروني تجريبي")
-    + ' · الشحن '+(order.ship==="express"?"السريع":"العادي")
-    + ' · '+esc(order.customer.city)+'، '+esc(order.customer.gov)+'</span></p>'
-    + timeline + orderItemsHTML(order)
-    + '<div class="totals">'+orderTotalsHTML(order)+'</div></div>';
-}
-function renderMyOrders(){
-  var box = $("#myOrders");
-  if(orders.length===0){
-    box.innerHTML = '<div class="empty"><div class="big" aria-hidden="true">◎</div>'
-      + '<h3>لا توجد طلبات على هذا الجهاز بعد</h3>'
-      + '<p class="muted">عندما تطلب من هذا المتصفح ستظهر طلباتك هنا لتتبعها.</p>'
-      + '<button class="btn" data-nav="shop">ابدأ التسوق</button></div>';
-    return;
-  }
-  box.innerHTML = orders.map(function(o){ return orderCardHTML(o,false); }).join("");
-}
-function trackOrder(e){
-  e.preventDefault();
-  var num = $("#trackNum").value.trim().toUpperCase();
-  var phone = $("#trackPhone").value.replace(/[\s-]/g,"");
-  var msg = $("#trackMsg"), result = $("#trackResult");
-  var found = null;
-  orders.forEach(function(o){ if(o.num===num && o.customer.phone===phone) found = o; });
-  if(found){
-    msg.hidden = true;
-    result.innerHTML = orderCardHTML(found, true);
-  } else {
-    result.innerHTML = "";
-    msg.textContent = "لم نجد طلباً بهذا الرقم ورقم الموبايل على هذا الجهاز. تأكد من الرقمين، وتذكّر أن التتبع في هذه النسخة يعمل على نفس الجهاز والمتصفح الذي طلبت منه.";
-    msg.hidden = false;
-  }
-}
-
-/* ===== info pages ===== */
-var INFO = {
-  shipping:{title:"الشحن والتوصيل", body:
-    "<h3>الأسعار والمواعيد</h3><p>الشحن العادي 60 ج.م ويصل خلال 2–4 أيام عمل، والشحن السريع 110 ج.م ويصل خلال يوم إلى يومين عمل. الشحن مجاني للطلبات التي تصل قيمة منتجاتها بعد الخصم إلى 1,500 ج.م أو أكثر، أو باستخدام كوبون FREESHIP.</p>"
-    + "<h3>متى يظهر سعر الشحن؟</h3><p>يظهر في السلة قبل إتمام الطلب، ويُحسب نهائياً في ملخص الطلب. لا توجد رسوم مفاجئة عند الاستلام غير قيمة الطلب نفسها عند اختيار الدفع عند الاستلام.</p>"
-    + "<h3>تتبع الطلب</h3><p>برقم الطلب ورقم الموبايل من صفحة «تتبع طلبك». في نسخة العرض العامة تُحفظ الطلبات على جهازك فقط، فالتتبع يعمل على نفس الجهاز والمتصفح.</p>"},
-  returns:{title:"الاسترجاع والاستبدال", body:
-    "<h3>الاسترجاع</h3><p>يمكنك استرجاع أي منتج غير مفتوح وبغلافه الأصلي خلال 14 يوماً من الاستلام، ويُردّ ثمن المنتج بنفس طريقة الدفع أو نقداً عند الاستلام.</p>"
-    + "<h3>منتج وصل تالفاً أو مختلفاً</h3><p>صوّر المنتج والغلاف عند الاستلام واحتفظ برقم الطلب، وسيُستبدل المنتج أو يُردّ ثمنه من غير تكلفة شحن عليك.</p>"
-    + "<h3>ما لا يُسترجع</h3><p>المنتجات المفتوحة من العناية بالبشرة والعطور المستخدمة، لأسباب صحية، إلا إذا كان بها عيب تصنيع.</p>"},
-  faq:{title:"الأسئلة الشائعة", body:
-    "<h3>هل أحتاج حساباً للشراء؟</h3><p>لا. الشراء كضيف هو الأساس في دار، وتحتاج فقط اسمك ورقم موبايلك وعنوان التوصيل.</p>"
-    + "<h3>كيف أدفع؟</h3><p>الدفع عند الاستلام نقداً أو بالبطاقة للمندوب. الدفع الإلكتروني في نسخة العرض العامة تجريبي فقط ولا يطلب بيانات بطاقة أبداً؛ عند ربط بوابة دفع حقيقية سيتم الدفع على صفحة البوابة نفسها.</p>"
-    + "<h3>هل الأسعار شاملة الضريبة؟</h3><p>نعم، كل الأسعار بالجنيه المصري شاملة الضريبة، والشحن يُضاف بوضوح في الملخص قبل التأكيد.</p>"
-    + "<h3>أين تُحفظ سلتي وطلباتي؟</h3><p>في هذه النسخة العامة تُحفظ على جهازك ومتصفحك فقط، ولا تصل إلى خادم. مسح بيانات المتصفح يمسحها.</p>"
-    + "<h3>كيف أستخدم كوبوناً؟</h3><p>اكتب الكود في خانة الكوبون داخل السلة واضغط تطبيق، وسيظهر الخصم فوراً في الملخص أو رسالة توضح سبب عدم قبوله.</p>"},
-  privacy:{title:"الخصوصية", body:
-    "<h3>ما الذي نجمعه في هذه النسخة؟</h3><p>لا شيء يغادر جهازك. السلة والمفضلة والطلبات تُحفظ في متصفحك أنت فقط لغرض إتمام تجربة الشراء وتتبع طلبك على نفس الجهاز.</p>"
-    + "<h3>بيانات الدفع</h3><p>لا نطلب ولا نخزّن بيانات بطاقات دفع في أي وقت. الدفع الإلكتروني هنا محاكاة تجريبية، والدفع الحقيقي عند تفعيله سيكون عبر بوابة دفع معروفة على صفحتها.</p>"
-    + "<h3>حذف بياناتك</h3><p>امسح بيانات هذا الموقع من إعدادات متصفحك وستختفي السلة والطلبات المحفوظة محلياً فوراً.</p>"},
-  about:{title:"عن دار", body:
-    "<p>دار متجر صغير للعطور والعناية بالبشرة، فكرته بسيطة: تشكيلة قصيرة مختارة بعناية بدل كتالوج ضخم، مكونات مكتوبة بوضوح على كل منتج، وأسعار بالجنيه المصري من غير مفاجآت عند الدفع.</p>"
-    + "<p>لا نعرض تقييمات أو أرقام مبيعات حتى تكون حقيقية وموثقة، ولا نستخدم عدّادات وهمية أو ندرة مصطنعة؛ كمية «المتبقي» التي تراها هي مخزون الدفعة الحالية فعلاً.</p>"
-    + "<p>هذه نسخة عرض عامة قابلة للنشر بلينك: الشراء كضيف، والدفع عند الاستلام أو دفع إلكتروني تجريبي، والحفظ على جهاز كل زائر فقط.</p>"}
-};
-function openInfo(key){
-  var info = INFO[key]; if(!info) return;
-  $("#infoTitle").textContent = info.title;
-  $("#infoBody").innerHTML = info.body;
-  showView("info");
-}
-
-/* ===== navigation ===== */
-function showView(name){
-  $all(".view").forEach(function(v){ v.classList.toggle("active", v.id==="view-"+name); });
-  $all("[data-nav]").forEach(function(b){
-    if(b.closest(".bottom-nav") || b.closest("nav.main"))
-      b.classList.toggle("active", b.getAttribute("data-nav")===name);
-  });
-  if(name==="track") renderMyOrders();
-  window.scrollTo({top:0, behavior:"smooth"});
-}
-
-/* ===== global events ===== */
-document.addEventListener("click", function(e){
-  var nav = e.target.closest("[data-nav]");
-  if(nav){
-    e.preventDefault();
-    var cat = nav.getAttribute("data-cat-link");
-    if(cat) setCategory(cat);
-    else if(nav.getAttribute("data-nav")==="shop") setCategory("all");
-    showView(nav.getAttribute("data-nav"));
-    return;
-  }
-  var info = e.target.closest("[data-info]");
-  if(info){ openInfo(info.getAttribute("data-info")); return; }
-  var open = e.target.closest("[data-open]");
-  if(open){ openProduct(open.getAttribute("data-open")); return; }
-  var add = e.target.closest("[data-add]");
-  if(add){ addToCart(add.getAttribute("data-add"), 0, 1); openCart(); return; }
-  var wish = e.target.closest("[data-wish]");
-  if(wish){
-    var id = wish.getAttribute("data-wish");
-    var i = wishlist.indexOf(id);
-    if(i>-1){ wishlist.splice(i,1); toast("أُزيل من المفضلة."); }
-    else { wishlist.push(id); toast("أُضيف إلى المفضلة على جهازك."); }
-    save("dar_wishlist_v1", wishlist);
-    renderFeatured(); renderShop();
-    return;
-  }
-  var notify = e.target.closest("[data-notify]");
-  if(notify){
-    var nid = notify.getAttribute("data-notify");
-    if(notifyList.indexOf(nid)===-1) notifyList.push(nid);
-    save("dar_notify_v1", notifyList);
-    toast("تمام، سنعلّم طلبك على هذا الجهاز وسنخبرك عند عودة «"+byId(nid).name+"» في النسخة الكاملة.");
-    return;
-  }
-  var copy = e.target.closest("[data-copy]");
-  if(copy){
-    var code = copy.getAttribute("data-copy");
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(code).then(function(){ toast("نُسخ الكود "+code+" — الصقه في السلة."); },
-        function(){ toast("الكود هو "+code); });
-    } else toast("الكود هو "+code);
-  }
-});
-$("#headerCartBtn").addEventListener("click", openCart);
-$("#bottomCartBtn").addEventListener("click", openCart);
-$("#closeCartBtn").addEventListener("click", closeCart);
-$("#overlay").addEventListener("click", closeCart);
-document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeCart(); });
-$("#headerSearchBtn").addEventListener("click", function(){
-  showView("shop");
-  setTimeout(function(){ $("#searchInput").focus(); }, 350);
-});
-$("#checkoutBackBtn").addEventListener("click", function(){ showView("shop"); openCart(); });
-
-/* shop controls */
-$all("#catChips .chip").forEach(function(ch){
-  ch.addEventListener("click", function(){ setCategory(ch.getAttribute("data-cat")); });
-});
-$("#priceFilter").addEventListener("change", function(){ filters.maxPrice = Number(this.value); renderShop(); });
-$("#sortSelect").addEventListener("change", function(){ filters.sort = this.value; renderShop(); });
-$("#inStockOnly").addEventListener("change", function(){ filters.inStock = this.checked; renderShop(); });
-$("#clearFiltersBtn").addEventListener("click", function(){
-  filters = {cat:"all", q:"", maxPrice:0, inStock:false, sort:"featured"};
-  $("#searchInput").value = ""; $("#priceFilter").value = "0";
-  $("#sortSelect").value = "featured"; $("#inStockOnly").checked = false;
-  renderShop();
-});
-var searchInput = $("#searchInput"), suggestBox = $("#suggestBox");
-searchInput.addEventListener("input", function(){
-  filters.q = this.value.trim();
-  renderShop();
-  if(filters.q.length < 1){ suggestBox.hidden = true; return; }
-  var matches = PRODUCTS.filter(function(p){
-    return (p.name+" "+CATS[p.cat]).toLowerCase().indexOf(filters.q.toLowerCase()) > -1;
-  }).slice(0,5);
-  if(matches.length===0){ suggestBox.hidden = true; return; }
-  suggestBox.innerHTML = matches.map(function(p){
-    return '<button type="button" data-suggest="'+p.id+'"><span>'+esc(p.name)+'</span>'
-      + '<span class="muted small">'+CATS[p.cat]+' · '+money(p.price)+'</span></button>';
-  }).join("");
-  suggestBox.hidden = false;
-  $all("[data-suggest]").forEach(function(b){
-    b.addEventListener("click", function(){
-      suggestBox.hidden = true; openProduct(b.getAttribute("data-suggest"));
-    });
-  });
-});
-searchInput.addEventListener("blur", function(){
-  setTimeout(function(){ suggestBox.hidden = true; }, 200);
-});
-
-/* checkout controls */
-$all('input[name="shipMethod"], input[name="payMethod"]').forEach(function(r){
-  r.addEventListener("change", function(){
-    $("#testPayOptions").hidden = payMethod() !== "test";
-    renderCheckoutSummary();
-  });
-});
-$("#checkoutForm").addEventListener("submit", placeOrder);
-$("#trackForm").addEventListener("submit", trackOrder);
-
-/* init */
-renderFeatured();
-renderShop();
-renderCart();
-updateCartBadges();
-</script>
 
 
-<script>(() => {
-  addEventListener("click", (event) => {
-    if (event.defaultPrevented || event.button !== 0 ||
-        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const link = event.composedPath().find((node) =>
-      node instanceof HTMLAnchorElement || node instanceof HTMLAreaElement);
-    if (!link || link.hasAttribute("download")) return;
-    let url;
-    try { url = new URL(link.href); } catch { return; }
-    if ((url.protocol !== "https:" && url.protocol !== "http:") || url.origin === location.origin) return;
-    if (["", "_self", "_top", "_parent"].includes(link.target.toLowerCase())) link.target = "_blank";
-  });
-})();</script></body></html>
+
+
+
+
+
+</body>
+<script src="js/app.js" defer></script>
+</body>
+</html>
