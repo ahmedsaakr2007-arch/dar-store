@@ -1432,9 +1432,8 @@ var COUPONS = ["DAR10","WELCOME50","FREESHIP"];
 var _renderCart3 = renderCart;
 renderCart = function(){
   _renderCart3();
-  var foot = $("#cartFoot"); if(!foot) return;
-  if(foot.querySelector(".coupon-chips")) return;
-  var row = foot.querySelector(".coupon-row");
+  if(document.querySelector(".coupon-chips")) return;
+  var row = document.querySelector("#cartBody .coupon-row") || document.querySelector("#cartFoot .coupon-row");
   if(!row) return;
   var box = document.createElement("div");
   box.className = "coupon-chips";
