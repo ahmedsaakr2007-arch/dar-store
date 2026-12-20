@@ -856,8 +856,13 @@ function openInfo(key){
 function showView(name){
   $all(".view").forEach(function(v){ v.classList.toggle("active", v.id==="view-"+name); });
   $all("[data-nav]").forEach(function(b){
-    if(b.closest(".bottom-nav") || b.closest("nav.main"))
-      b.classList.toggle("active", b.getAttribute("data-nav")===name);
+    if(!(b.closest(".bottom-nav") || b.closest("nav.main"))) return;
+    var active = b.getAttribute("data-nav")===name;
+    if(active && name==="shop"){
+      var cat = b.getAttribute("data-cat-link");
+      active = cat ? (cat===(filters.cat||"all")) : ((filters.cat||"all")==="all");
+    }
+    b.classList.toggle("active", active);
   });
   if(name==="track") renderMyOrders();
   window.scrollTo({top:0, behavior:"smooth"});
