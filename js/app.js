@@ -1268,7 +1268,9 @@ renderCart = function(){
   var box = document.createElement("div");
   box.className = "xsell";
   box.innerHTML = '<h3>يكمّل طلبك</h3>' + rows;
-  body.appendChild(box);
+  var progress = body.querySelector(".ship-progress");
+  if(progress && progress.nextSibling) body.insertBefore(box, progress.nextSibling);
+  else body.insertBefore(box, body.firstChild);
 };
 
 /* ---- checkout steps --------------------------------------------------- */
