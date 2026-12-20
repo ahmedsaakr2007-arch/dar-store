@@ -562,3 +562,13 @@ section.block{padding-top:var(--space-xl)}
 .qv-sheet{background:rgba(10,20,20,.42)}
 .drawer-body{padding-bottom:16px}
 .drawer-foot{position:relative;z-index:2}
+
+/* hover-only affordances */
+@media(hover:hover){
+  .card:hover .art .alt2{opacity:1}
+  .card:hover .art img{transform:scale(1.03)}
+  .card:hover .qv{opacity:1;transform:none}
+}
+@media(hover:none){
+  .card .art .alt2{display:none}
+}
