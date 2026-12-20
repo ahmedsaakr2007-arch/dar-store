@@ -557,3 +557,8 @@ section.block{padding-top:var(--space-xl)}
   .buy-row .qty{flex:0 0 auto}
   .buy-row .btn{flex:1 1 100%;order:-1}
 }
+
+/* ---- overlay + drawer spacing --------------------------------------- */
+.qv-sheet{background:rgba(10,20,20,.42)}
+.drawer-body{padding-bottom:16px}
+.drawer-foot{position:relative;z-index:2}
