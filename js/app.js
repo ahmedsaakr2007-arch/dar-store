@@ -671,9 +671,16 @@ function goCheckout(){
 function renderCheckoutSummary(){
   $("#checkoutItems").innerHTML = cart.map(function(i){
     var p = byId(i.id); if(!p) return "";
-    return '<div class="summary-item"><span>'+esc(p.name)+' <span class="muted small">('+esc(p.variants[i.variant].label)+' × '+i.qty+')</span></span>'
-      + '<b>'+money(variantPrice(p,i.variant)*i.qty)+'</b></div>';
+    return '<div class="co-item"><div class="thumb">'+productArt(p)+'</div>'
+      + '<div class="co-item-txt"><b>'+esc(p.name)+'</b>'
+      + '<span class="muted small">'+esc(p.variants[i.variant].label)+' × '+i.qty+'</span></div>'
+      + '<span class="co-item-price">'+money(variantPrice(p,i.variant)*i.qty)+'</span></div>';
   }).join("");
+  var countEl = $("#checkoutCount");
+  if(countEl){
+    var n = cart.reduce(function(a,i){ return a + i.qty; }, 0);
+    countEl.textContent = "(" + n + (n === 1 ? " قطعة" : " قطع") + ")";
+  }
   var t = calcTotals(shipMethod());
   $("#checkoutTotals").innerHTML = totalsHTML(t, shipMethod()==="express" ? "سريع" : "عادي");
   $("#placeOrderBtn").textContent = payMethod()==="cod"
@@ -1290,7 +1297,8 @@ function paintSteps(){
   var box = $("#checkoutSteps"); if(!box) return;
   box.querySelectorAll(".step").forEach(function(s){
     var i = Number(s.getAttribute("data-step"));
-    s.classList.toggle("on", i <= n);
+    s.classList.toggle("done", i < n);
+    s.classList.toggle("on", i === n);
   });
 }
 var _renderCheckoutSummary = renderCheckoutSummary;

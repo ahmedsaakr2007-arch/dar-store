@@ -10,7 +10,7 @@
 <link rel="preload" href="assets/fonts/IBMPlexSansArabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ElMessiri-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
@@ -152,11 +152,11 @@
 <div class="view" id="view-checkout">
   <section class="wrap pt10">
     <button class="back-btn" id="checkoutBackBtn">→ رجوع للسلة</button>
-    <div class="steps" id="checkoutSteps" aria-label="خطوات الطلب">
-      <span class="step on" data-step="1"><b>1</b> بيانات التوصيل</span>
-      <span class="step" data-step="2"><b>2</b> الشحن</span>
-      <span class="step" data-step="3"><b>3</b> الدفع</span>
-    </div>
+    <ol class="steps" id="checkoutSteps" aria-label="خطوات الطلب">
+      <li class="step on" data-step="1"><b>1</b><span>بيانات التوصيل</span></li>
+      <li class="step" data-step="2"><b>2</b><span>الشحن</span></li>
+      <li class="step" data-step="3"><b>3</b><span>الدفع</span></li>
+    </ol>
     <div class="sec-head" data-reveal><div><h2>إتمام الطلب كضيف</h2>
       <p>من غير حساب ومن غير كلمة سر. بياناتك تُحفظ على جهازك فقط في هذه النسخة.</p></div></div>
     <div class="alert err" id="checkoutError" hidden="" role="alert"></div>
@@ -214,11 +214,13 @@
             <div class="form-grid">
               <label class="radio-card">
                 <input type="radio" name="shipMethod" value="standard" checked="" aria-label="شحن عادي 60 جنيه">
-                <span><b>شحن عادي — 60 ج.م</b><span>التوصيل خلال 2–4 أيام عمل. مجاني للطلبات فوق 1,500 ج.م أو بكوبون FREESHIP.</span></span>
+                <span class="rc-body"><b>شحن عادي</b><span>التوصيل خلال 2–4 أيام عمل. مجاني فوق 1,500 ج.م أو بكوبون FREESHIP.</span></span>
+                <span class="rc-price">60 ج.م</span>
               </label>
               <label class="radio-card">
                 <input type="radio" name="shipMethod" value="express" aria-label="شحن سريع 110 جنيه">
-                <span><b>شحن سريع — 110 ج.م</b><span>التوصيل خلال يوم إلى يومين عمل.</span></span>
+                <span class="rc-body"><b>شحن سريع</b><span>التوصيل خلال يوم إلى يومين عمل.</span></span>
+                <span class="rc-price">110 ج.م</span>
               </label>
             </div>
           </div>
@@ -247,13 +249,14 @@
           </div>
         </div>
 
-        <div class="panel self-start">
-          <h2>ملخص الطلب</h2>
-          <div id="checkoutItems"></div>
+        <aside class="panel self-start checkout-summary" aria-label="ملخص الطلب">
+          <h2>ملخص الطلب <span class="co-count" id="checkoutCount"></span></h2>
+          <div id="checkoutItems" class="co-items"></div>
           <div class="totals" id="checkoutTotals"></div>
-          <button type="submit" class="btn block" id="placeOrderBtn">تأكيد الطلب</button>
-          <p class="small muted mt12">بالضغط على تأكيد الطلب أنت توافق على سياسة الشحن والاسترجاع. هذا الطلب يُحفظ على جهازك فقط في نسخة العرض العامة.</p>
-        </div>
+          <p class="reassure">هذا متجر عرض: لا يُخصم أي مبلغ ولا يُرسل الطلب إلى أي جهة. والاسترجاع متاح خلال 14 يوماً في كل الأحوال.</p>
+          <button type="submit" class="btn block btn-pay" id="placeOrderBtn">تأكيد الطلب</button>
+          <p class="small muted mt10 center">بالضغط على الزر أنت توافق على سياسة الشحن والاسترجاع.</p>
+        </aside>
       </div>
     </form>
   </section>
@@ -377,6 +380,6 @@
 
 
 </body>
-<script src="js/app.js?v=6" defer></script>
+<script src="js/app.js?v=7" defer></script>
 </body>
 </html>
