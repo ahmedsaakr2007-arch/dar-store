@@ -3,25 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0d3b3e">
+<meta name="theme-color" content="#411e28">
 <meta name="description" content="دار — عطور وعناية بالبشرة. كتالوج وسلة وطلب كضيف بالجنيه المصري، مع دفع عند الاستلام.">
 <title>دار — عطور وعناية بالبشرة</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/IBMPlexSansArabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ElMessiri-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="editorial.css?v=1">
 </head>
 <body>
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
-<div class="announce">شحن مجاني للطلبات فوق 1,500 ج.م · الدفع عند الاستلام متاح في كل المحافظات</div>
+<div class="announce">توصيل داخل مصر <span>·</span> شحن عادي مجاني من ١٬٥٠٠ ج.م</div>
 
 <header class="site">
   <div class="wrap header-in">
-    <a class="brand" href="#" data-nav="home">دار<small>عطور وعناية بالبشرة</small></a>
+    <a class="brand" href="#/" data-nav="home" aria-label="دار، الصفحة الرئيسية">دار<span dir="ltr">DAR</span></a>
     <nav class="main" aria-label="التنقل الرئيسي">
-      <button data-nav="home">الرئيسية</button>
       <button data-nav="shop">المتجر</button>
+      <button data-nav="shop" data-cat-link="perfumes">العطور</button>
+      <button data-nav="shop" data-cat-link="skincare">العناية</button>
       <button data-nav="shop" data-cat-link="gifts">الهدايا</button>
       <button data-nav="track">تتبع طلبك</button>
     </nav>
@@ -35,50 +37,44 @@
 </header>
 
 <main id="main">
-<!-- ============ HOME ============ -->
+
 <div class="view active" id="view-home">
-  <div class="hero">
-    <img src="assets/hero.webp" width="1600" height="1000" fetchpriority="high" alt="زجاجة عطر كهرمانية على خلفية زرقاء مخضرة بجانب ورق أصفر">
-    <div class="hero-copy">
-      <div class="wrap">
-        <p class="eyebrow">دار — عطور وعناية بالبشرة</p>
-        <h1>عطرٌ يليق بدارك</h1>
-        <p>تشكيلة صغيرة مختارة بعناية: عطور شرقية ومسكية، وعناية يومية بمكونات مكتوبة على كل منتج. الأسعار بالجنيه المصري شاملة الضريبة، والشحن يظهر قبل ما تدفع.</p>
-        <div class="hero-cta">
-          <button class="btn" data-nav="shop">تصفح المتجر</button>
-          <button class="btn ghost" data-nav="shop" data-cat-link="perfumes">العطور</button>
-        </div>
+  <section class="campaign" aria-label="تشكيلات دار">
+    <div class="campaign-copy">
+      <p class="campaign-kicker"><span class="star" aria-hidden="true">✦</span> <span id="campaignKicker">تشكيلة العطور</span></p>
+      <div class="campaign-content" aria-live="polite" aria-atomic="true">
+        <h1 id="campaignTitle"><span>عطر يبقى</span><span>في الذاكرة.</span></h1>
+        <p id="campaignDesc">من مسك خفيف للصباح لعود دافئ بالليل. اختار عطرك على مزاجك.</p>
+      </div>
+      <button class="campaign-cta" id="campaignLink" data-nav="shop" data-cat-link="perfumes"><span>تسوّق العطور</span><span aria-hidden="true">↖</span></button>
+      <div class="campaign-controls" role="group" aria-label="تغيير التشكيلة">
+        <button class="campaign-tab" data-campaign="perfumes" aria-label="العطور" aria-pressed="true">٠١</button>
+        <button class="campaign-tab" data-campaign="skincare" aria-label="العناية بالبشرة" aria-pressed="false">٠٢</button>
+        <button class="campaign-tab" data-campaign="gifts" aria-label="الهدايا" aria-pressed="false">٠٣</button>
       </div>
     </div>
-  </div>
+    <div class="campaign-stage">
+      <img class="campaign-photo is-active" data-campaign-photo="perfumes" src="assets/dar-campaign-fragrance.webp" alt="زجاجة عطر زجاجية في ضوء جانبي" fetchpriority="high" width="1320" height="1030">
+      <img class="campaign-photo" data-campaign-photo="skincare" src="assets/dar-campaign-skin.webp" alt="عبوات عناية بالبشرة تحت إضاءة جانبية" width="1320" height="1030" decoding="async" aria-hidden="true">
+      <img class="campaign-photo" data-campaign-photo="gifts" src="assets/dar-campaign-gifts.webp" alt="مجموعة شموع داخل أكواب زجاجية" width="1320" height="1030" decoding="async" aria-hidden="true">
+      <span class="campaign-index" id="campaignIndex" dir="ltr" aria-hidden="true">01 / 03</span>
+    </div>
+  </section>
+  <div class="dar-promise" aria-label="مزايا التسوق"><span>الأسعار بالجنيه المصري</span><i aria-hidden="true">✦</i><span>الدفع عند الاستلام</span><i aria-hidden="true">✦</i><span>التسوق من غير حساب</span></div>
 
-  <section class="block wrap" data-reveal>
-    <div class="sec-head" data-reveal><div><h2>تسوق حسب ما تحتاجه</h2><p>ثلاث فئات، من غير لفّ كتير.</p></div></div>
+  <section class="block wrap dar-feature">
+    <div class="sec-head dar-sec" data-reveal><div><p class="dar-folio" dir="ltr">THE DAR EDIT / 01</p><h2>مختارات الدار</h2></div><button class="dar-link" data-nav="shop">كل المنتجات <span aria-hidden="true">↖</span></button></div>
+    <div class="grid" id="featuredGrid"></div>
+  </section>
+
+  <section class="block wrap dar-categories">
+    <div class="sec-head dar-sec" data-reveal><div><p class="dar-folio" dir="ltr">THE COLLECTIONS / 02</p><h2>تسوّق حسب المجموعة</h2></div></div>
     <div class="tiles" data-reveal>
-      <button class="tile" data-nav="shop" data-cat-link="perfumes">
-        <img src="assets/tile-perfumes.webp" width="900" height="600" alt="رفوف متجر عطور مليئة بزجاجات العطر">
-        <span>العطور<small>عود وعنبر ومسك وياسمين</small></span>
-      </button>
-      <button class="tile" data-nav="shop" data-cat-link="skincare">
-        <img src="assets/tile-skincare.webp" width="900" height="600" alt="منتجات عناية موزعة على قماش وردي">
-        <span>العناية بالبشرة<small>ترطيب وسيروم وتنظيف لطيف</small></span>
-      </button>
-      <button class="tile" data-nav="shop" data-cat-link="gifts">
-        <img src="assets/tile-gifts.webp" width="900" height="600" alt="صناديق هدايا مغلفة بأشرطة على منصة عرض">
-        <span>الهدايا والباقات<small>صناديق جاهزة للإهداء</small></span>
-      </button>
+      <button class="tile" data-nav="shop" data-cat-link="perfumes"><img src="assets/dar-campaign-fragrance.webp" alt="" width="780" height="700" loading="lazy"><span>العطور <b aria-hidden="true">↖</b></span></button>
+      <button class="tile" data-nav="shop" data-cat-link="skincare"><img src="assets/dar-campaign-skin.webp" alt="" width="780" height="700" loading="lazy"><span>العناية بالبشرة <b aria-hidden="true">↖</b></span></button>
+      <button class="tile" data-nav="shop" data-cat-link="gifts"><img src="assets/dar-campaign-gifts.webp" alt="" width="780" height="700" loading="lazy"><span>الهدايا والباقات <b aria-hidden="true">↖</b></span></button>
     </div>
   </section>
-
-  <section class="block wrap" data-reveal>
-    <div class="sec-head" data-reveal>
-      <div><h2>مختارات الدار</h2><p>أربعة منتجات نبدأ بها عادةً.</p></div>
-      <button class="link-btn" data-nav="shop">كل المنتجات ←</button>
-    </div>
-    <div class="grid" id="featuredGrid"><article class="card"><div class="art"><button class="art" data-open="oud" aria-label="عرض عود الدار"><img src="assets/product-oud.webp" alt="زجاجة عطر كهرمانية زجاجية مائلة على سطح أخضر فاتح" width="900" height="900"></button><span class="badge">خصم 17%</span><button class="wish" data-wish="oud" aria-pressed="false" aria-label="أضف عود الدار للمفضلة">♡</button></div><div class="card-body"><span class="cat">العطور</span><h3><button class="name-btn" data-open="oud">عود الدار</button></h3><div class="price-row"><span class="price">1,450 ج.م</span><span class="old-price">1,750 ج.م</span><span class="muted small">50 مل</span></div></div><button class="btn add" data-add="oud">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="amber" aria-label="عرض عنبر ليلي"><img src="assets/product-amber.webp" alt="زجاجة عطر داكنة على سطح عاكس مع دخان خفيف في الخلفية" width="900" height="900"></button><span class="badge new">جديد</span><button class="wish" data-wish="amber" aria-pressed="false" aria-label="أضف عنبر ليلي للمفضلة">♡</button></div><div class="card-body"><span class="cat">العطور</span><h3><button class="name-btn" data-open="amber">عنبر ليلي</button></h3><div class="price-row"><span class="price">1,250 ج.م</span><span class="muted small">50 مل</span></div></div><button class="btn add" data-add="amber">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="vitc" aria-label="عرض سيروم فيتامين C"><img src="assets/product-vitc.webp" alt="زجاجة سيروم بقطارة بجانب شرائح برتقال على سطح عاكس" width="900" height="900"></button><span class="badge">خصم 16%</span><button class="wish" data-wish="vitc" aria-pressed="false" aria-label="أضف سيروم فيتامين C للمفضلة">♡</button></div><div class="card-body"><span class="cat">العناية بالبشرة</span><h3><button class="name-btn" data-open="vitc">سيروم فيتامين C</button></h3><div class="price-row"><span class="price">640 ج.م</span><span class="old-price">760 ج.م</span><span class="muted small">30 مل</span></div></div><button class="btn add" data-add="vitc">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="aloe" aria-label="عرض كريم الترطيب بالصبار"><img src="assets/product-aloe.webp" alt="برطمان كريم أبيض بجانب علبته على سطح أبيض" width="900" height="900"></button><span class="badge new">جديد</span><button class="wish" data-wish="aloe" aria-pressed="false" aria-label="أضف كريم الترطيب بالصبار للمفضلة">♡</button></div><div class="card-body"><span class="cat">العناية بالبشرة</span><h3><button class="name-btn" data-open="aloe">كريم الترطيب بالصبار</button></h3><div class="price-row"><span class="price">420 ج.م</span><span class="muted small">100 مل</span></div></div><button class="btn add" data-add="aloe">أضف للسلة</button></article></div>
-  </section>
-
-  
 
   <section class="block wrap" data-reveal>
     <div class="panel" data-reveal>
@@ -93,10 +89,10 @@
   </section>
 </div>
 
-<!-- ============ SHOP ============ -->
+
 <div class="view" id="view-shop">
   <section class="block wrap pt24">
-    <div class="sec-head" data-reveal><div><h2 id="shopTitle">المتجر</h2><p id="shopSub">كل المنتجات، بالجنيه المصري.</p></div></div>
+    <div class="shop-lede"><p class="dar-folio" dir="ltr">DAR / THE SHOP</p><h1 id="shopTitle">كل المنتجات</h1><p id="shopSub">عطور وعناية وهدايا من دار.</p></div>
     <div class="toolbar">
       <div class="search-box">
         <span class="s-icon" aria-hidden="true"><svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.2"/><path d="m15.6 15.6 4 4"/></svg></span>
@@ -126,7 +122,7 @@
         <span class="muted small" id="resultCount" aria-live="polite">12 منتج</span>
       </div>
     </div>
-    <div class="grid" id="shopGrid"><article class="card"><div class="art"><button class="art" data-open="oud" aria-label="عرض عود الدار"><img src="assets/product-oud.webp" alt="زجاجة عطر كهرمانية زجاجية مائلة على سطح أخضر فاتح" width="900" height="900"></button><span class="badge">خصم 17%</span><button class="wish" data-wish="oud" aria-pressed="false" aria-label="أضف عود الدار للمفضلة">♡</button></div><div class="card-body"><span class="cat">العطور</span><h3><button class="name-btn" data-open="oud">عود الدار</button></h3><div class="price-row"><span class="price">1,450 ج.م</span><span class="old-price">1,750 ج.م</span><span class="muted small">50 مل</span></div></div><button class="btn add" data-add="oud">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="amber" aria-label="عرض عنبر ليلي"><img src="assets/product-amber.webp" alt="زجاجة عطر داكنة على سطح عاكس مع دخان خفيف في الخلفية" width="900" height="900"></button><span class="badge new">جديد</span><button class="wish" data-wish="amber" aria-pressed="false" aria-label="أضف عنبر ليلي للمفضلة">♡</button></div><div class="card-body"><span class="cat">العطور</span><h3><button class="name-btn" data-open="amber">عنبر ليلي</button></h3><div class="price-row"><span class="price">1,250 ج.م</span><span class="muted small">50 مل</span></div></div><button class="btn add" data-add="amber">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="jasmine" aria-label="عرض ياسمين الصباح"><img src="assets/product-jasmine.webp" alt="زجاجة عطر شفافة بجانب بلورات بيضاء وزهرة على قماش" width="900" height="900"></button><span class="badge">خصم 15%</span><button class="wish" data-wish="jasmine" aria-pressed="false" aria-label="أضف ياسمين الصباح للمفضلة">♡</button></div><div class="card-body"><span class="cat">العطور</span><h3><button class="name-btn" data-open="jasmine">ياسمين الصباح</button></h3><div class="price-row"><span class="price">980 ج.م</span><span class="old-price">1,150 ج.م</span><span class="muted small">50 مل</span></div></div><button class="btn add" data-add="jasmine">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="musk" aria-label="عرض مسك أبيض"><img src="assets/product-musk.webp" alt="زجاجة عطر بيضاء بسيطة على خلفية رمادية بظل ناعم" width="900" height="900"></button><button class="wish" data-wish="musk" aria-pressed="false" aria-label="أضف مسك أبيض للمفضلة">♡</button></div><div class="card-body"><span class="cat">العطور</span><h3><button class="name-btn" data-open="musk">مسك أبيض</button></h3><div class="price-row"><span class="price">860 ج.م</span><span class="muted small">50 مل</span></div></div><button class="btn add" data-add="musk">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="bergamot" aria-label="عرض برغموت البحر"><img src="assets/product-bergamot.webp" alt="زجاجة عطر ذهبية على خلفية صفراء دافئة" width="900" height="900"></button><span class="badge out">نفد حالياً</span><button class="wish" data-wish="bergamot" aria-pressed="false" aria-label="أضف برغموت البحر للمفضلة">♡</button></div><div class="card-body"><span class="cat">العطور</span><h3><button class="name-btn" data-open="bergamot">برغموت البحر</button></h3><div class="price-row"><span class="price">1,100 ج.م</span><span class="muted small">50 مل</span></div></div><button class="btn ghost add" data-notify="bergamot">أعلمني عند التوفر</button></article><article class="card"><div class="art"><button class="art" data-open="vitc" aria-label="عرض سيروم فيتامين C"><img src="assets/product-vitc.webp" alt="زجاجة سيروم بقطارة بجانب شرائح برتقال على سطح عاكس" width="900" height="900"></button><span class="badge">خصم 16%</span><button class="wish" data-wish="vitc" aria-pressed="false" aria-label="أضف سيروم فيتامين C للمفضلة">♡</button></div><div class="card-body"><span class="cat">العناية بالبشرة</span><h3><button class="name-btn" data-open="vitc">سيروم فيتامين C</button></h3><div class="price-row"><span class="price">640 ج.م</span><span class="old-price">760 ج.م</span><span class="muted small">30 مل</span></div></div><button class="btn add" data-add="vitc">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="aloe" aria-label="عرض كريم الترطيب بالصبار"><img src="assets/product-aloe.webp" alt="برطمان كريم أبيض بجانب علبته على سطح أبيض" width="900" height="900"></button><span class="badge new">جديد</span><button class="wish" data-wish="aloe" aria-pressed="false" aria-label="أضف كريم الترطيب بالصبار للمفضلة">♡</button></div><div class="card-body"><span class="cat">العناية بالبشرة</span><h3><button class="name-btn" data-open="aloe">كريم الترطيب بالصبار</button></h3><div class="price-row"><span class="price">420 ج.م</span><span class="muted small">100 مل</span></div></div><button class="btn add" data-add="aloe">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="argan" aria-label="عرض زيت الأرغان النقي"><img src="assets/product-argan.webp" alt="زجاجة زيت داكنة بقطارة على رخام بجانب أغصان زيتون" width="900" height="900"></button><button class="wish" data-wish="argan" aria-pressed="false" aria-label="أضف زيت الأرغان النقي للمفضلة">♡</button></div><div class="card-body"><span class="cat">العناية بالبشرة</span><h3><button class="name-btn" data-open="argan">زيت الأرغان النقي</button></h3><div class="price-row"><span class="price">380 ج.م</span><span class="muted small">50 مل</span></div></div><button class="btn add" data-add="argan">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="cleanser" aria-label="عرض غسول لطيف للوجه"><img src="assets/product-cleanser.webp" alt="زجاجة غسول بمضخة على سطح فاتح بجانب زجاجة صغيرة" width="900" height="900"></button><button class="wish" data-wish="cleanser" aria-pressed="false" aria-label="أضف غسول لطيف للوجه للمفضلة">♡</button></div><div class="card-body"><span class="cat">العناية بالبشرة</span><h3><button class="name-btn" data-open="cleanser">غسول لطيف للوجه</button></h3><div class="price-row"><span class="price">310 ج.م</span><span class="muted small">150 مل</span></div></div><button class="btn add" data-add="cleanser">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="clay" aria-label="عرض قناع الطين المغربي"><img src="assets/product-clay.webp" alt="برطمان طين مفتوح على صينية خشبية" width="900" height="900"></button><span class="badge">خصم 17%</span><button class="wish" data-wish="clay" aria-pressed="false" aria-label="أضف قناع الطين المغربي للمفضلة">♡</button></div><div class="card-body"><span class="cat">العناية بالبشرة</span><h3><button class="name-btn" data-open="clay">قناع الطين المغربي</button></h3><div class="price-row"><span class="price">290 ج.م</span><span class="old-price">350 ج.م</span><span class="muted small">100 جم</span></div></div><button class="btn add" data-add="clay">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="giftbox" aria-label="عرض صندوق هدية الدار"><img src="assets/product-giftbox.webp" alt="علبة هدية مخملية بداخلها زجاجة عطر وشريط أبيض" width="900" height="900"></button><span class="badge">خصم 16%</span><button class="wish" data-wish="giftbox" aria-pressed="false" aria-label="أضف صندوق هدية الدار للمفضلة">♡</button></div><div class="card-body"><span class="cat">الهدايا والباقات</span><h3><button class="name-btn" data-open="giftbox">صندوق هدية الدار</button></h3><div class="price-row"><span class="price">1,890 ج.م</span><span class="old-price">2,250 ج.م</span><span class="muted small">الصندوق الأساسي</span></div></div><button class="btn add" data-add="giftbox">أضف للسلة</button></article><article class="card"><div class="art"><button class="art" data-open="ritual" aria-label="عرض مجموعة العناية الكاملة"><img src="assets/product-ritual.webp" alt="مجموعة منتجات عناية موزعة على سطح أبيض" width="900" height="900"></button><span class="badge">خصم 13%</span><button class="wish" data-wish="ritual" aria-pressed="false" aria-label="أضف مجموعة العناية الكاملة للمفضلة">♡</button></div><div class="card-body"><span class="cat">الهدايا والباقات</span><h3><button class="name-btn" data-open="ritual">مجموعة العناية الكاملة</button></h3><div class="price-row"><span class="price">1,290 ج.م</span><span class="old-price">1,480 ج.م</span><span class="muted small">المجموعة الأساسية</span></div></div><button class="btn add" data-add="ritual">أضف للسلة</button></article></div>
+    <div class="grid" id="shopGrid"></div>
     <div class="empty" id="shopEmpty" hidden="">
       <div class="big" aria-hidden="true"><svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.2"/><path d="m15.6 15.6 4 4"/></svg></div>
       <h3>لا توجد نتائج مطابقة</h3>
@@ -136,7 +132,7 @@
   </section>
 </div>
 
-<!-- ============ PRODUCT ============ -->
+
 <div class="view" id="view-product">
   <section class="wrap pt10">
     <button class="back-btn" data-nav="shop">→ رجوع للمتجر</button>
@@ -148,7 +144,7 @@
   </section>
 </div>
 
-<!-- ============ CHECKOUT ============ -->
+
 <div class="view" id="view-checkout">
   <section class="wrap pt10">
     <button class="back-btn" id="checkoutBackBtn">→ رجوع للسلة</button>
@@ -158,7 +154,8 @@
       <li class="step" data-step="3"><b>3</b><span>الدفع</span></li>
     </ol>
     <div class="sec-head" data-reveal><div><h2>إتمام الطلب كضيف</h2>
-      <p>من غير حساب ومن غير كلمة سر. بياناتك تُحفظ على جهازك فقط في هذه النسخة.</p></div></div>
+      <p>من غير حساب. استخدم بيانات المثال، ما فيش طلب أو دفع فعلي.</p></div></div>
+    <button class="checkout-peek" type="button" id="fillExample"><span>املأ ببيانات مثال <span aria-hidden="true">↖</span></span><span>الإجمالي <b id="checkoutPeek"></b></span></button>
     <div class="alert err" id="checkoutError" hidden="" role="alert"></div>
     <form id="checkoutForm" novalidate="">
       <div class="checkout-layout">
@@ -262,7 +259,7 @@
   </section>
 </div>
 
-<!-- ============ CONFIRMATION ============ -->
+
 <div class="view" id="view-confirm">
   <section class="wrap pt18 max760">
     <div class="panel success-hero">
@@ -282,7 +279,7 @@
   </section>
 </div>
 
-<!-- ============ TRACK ============ -->
+
 <div class="view" id="view-track">
   <section class="block wrap pt24 max820">
     <div class="sec-head" data-reveal><div><h2>تتبع طلبك</h2>
@@ -307,7 +304,7 @@
   </section>
 </div>
 
-<!-- ============ INFO ============ -->
+
 <div class="view" id="view-info">
   <section class="block wrap info-body pt24 max820">
     <button class="back-btn" data-nav="home">→ رجوع للرئيسية</button>
@@ -350,9 +347,9 @@
   </div>
 </footer>
 
-<!-- cart drawer -->
+
 <div class="overlay" id="overlay"></div>
-<aside class="drawer" id="cartDrawer" aria-label="سلة التسوق" aria-hidden="true">
+<aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="سلة التسوق" aria-hidden="true" inert>
   <div class="drawer-head">
     <h2>سلة التسوق <span class="muted small" id="drawerCount"></span></h2>
     <button class="icon-btn" id="closeCartBtn" aria-label="أغلق السلة">✕</button>
@@ -368,7 +365,7 @@
   <button data-nav="track"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12V20l-3-1.8-3 1.8-3-1.8L6 20V3.5Z"/><path d="M9 8.5h6M9 12h6"/></svg></span>طلباتي</button>
 </nav>
 
-<div class="qv-sheet" id="qvSheet" aria-hidden="true"></div>
+<div class="qv-sheet" id="qvSheet" role="dialog" aria-modal="true" aria-label="نظرة سريعة على المنتج" aria-hidden="true" inert></div>
 <div class="sticky-buy" id="stickyBuy" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -379,7 +376,8 @@
 
 
 
-</body>
-<script src="js/app.js?v=9" defer></script>
+<script src="js/catalogue.js?v=1" defer></script>
+<script src="js/app.js?v=10" defer></script>
+<script src="js/editorial.js?v=1" defer></script>
 </body>
 </html>

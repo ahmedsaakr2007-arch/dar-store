@@ -22,12 +22,15 @@ says so in one quiet line.
 
 ```
 index.html          one page, client-side views (home, shop, product, checkout, confirm, track, info)
-styles.css          all styling
+styles.css          base views and components
+editorial.css       storefront theme and campaign motion
 js/app.js           catalog, cart, checkout, tracking
+js/catalogue.js     20 added products with per-photo source links
+js/editorial.js     campaign controls
 assets/             photography (Pexels, see CREDITS.md), self-hosted fonts, favicon
 vercel.json         security headers (CSP, HSTS, frame, referrer, permissions) and cache rules
 ```
 
 ## Deploy
 
-Static site on Vercel, connected to this repository: every push to `main` deploys.
+Static site on Vercel, connected to this repository: `master` is the production branch. Use a separate branch for a Vercel preview before merging.
