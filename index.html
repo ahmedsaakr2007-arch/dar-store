@@ -39,16 +39,16 @@
 <div class="view active" id="view-home">
   <div class="hero">
     <img src="assets/hero.webp" width="1600" height="1000" fetchpriority="high" alt="زجاجة عطر كهرمانية على خلفية زرقاء مخضرة بجانب ورق أصفر">
-  </div>
-  <div class="wrap">
-    <div class="hero-card" data-reveal>
-      <h1 class="mask">عطرٌ يليق بدارك، وعناية تليق ببشرتك</h1>
-      <p>تشكيلة صغيرة مختارة بعناية: عطور شرقية ومسكية، وعناية يومية بمكونات واضحة مكتوبة على كل منتج. الأسعار بالجنيه المصري شاملة الضريبة، والشحن يظهر قبل ما تدفع.</p>
-      <div class="hero-cta">
-        <button class="btn" data-nav="shop">تصفح المتجر</button>
-        <button class="btn ghost" data-nav="shop" data-cat-link="gifts">صناديق الهدايا</button>
+    <div class="hero-copy">
+      <div class="wrap">
+        <p class="eyebrow">دار — عطور وعناية بالبشرة</p>
+        <h1>عطرٌ يليق بدارك</h1>
+        <p>تشكيلة صغيرة مختارة بعناية: عطور شرقية ومسكية، وعناية يومية بمكونات مكتوبة على كل منتج. الأسعار بالجنيه المصري شاملة الضريبة، والشحن يظهر قبل ما تدفع.</p>
+        <div class="hero-cta">
+          <button class="btn" data-nav="shop">تصفح المتجر</button>
+          <button class="btn ghost" data-nav="shop" data-cat-link="perfumes">العطور</button>
+        </div>
       </div>
-      <p class="honest">نسخة عرض عامة: سلتك وطلباتك تُحفظ على جهازك أنت فقط، ولا تصل إلى خادم. الشراء كضيف من غير حساب، والدفع الإلكتروني هنا تجريبي ولا يطلب بيانات بطاقة أبداً.</p>
     </div>
   </div>
 
@@ -162,6 +162,11 @@
 <div class="view" id="view-checkout">
   <section class="wrap pt10">
     <button class="back-btn" id="checkoutBackBtn">→ رجوع للسلة</button>
+    <div class="steps" id="checkoutSteps" aria-label="خطوات الطلب">
+      <span class="step on" data-step="1"><b>1</b> بيانات التوصيل</span>
+      <span class="step" data-step="2"><b>2</b> الشحن</span>
+      <span class="step" data-step="3"><b>3</b> الدفع</span>
+    </div>
     <div class="sec-head" data-reveal><div><h2>إتمام الطلب كضيف</h2>
       <p>من غير حساب ومن غير كلمة سر. بياناتك تُحفظ على جهازك فقط في هذه النسخة.</p></div></div>
     <div class="alert err" id="checkoutError" hidden="" role="alert"></div>
@@ -370,6 +375,8 @@
   <button data-nav="track"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12V20l-3-1.8-3 1.8-3-1.8L6 20V3.5Z"/><path d="M9 8.5h6M9 12h6"/></svg></span>طلباتي</button>
 </nav>
 
+<div class="qv-sheet" id="qvSheet" aria-hidden="true"></div>
+<div class="sticky-buy" id="stickyBuy" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 
