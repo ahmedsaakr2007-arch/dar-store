@@ -115,3 +115,4 @@ footer.site a,footer.site button,footer.site p{color:#f6e9ee}
 @media(max-width:600px){.pdp .buy-row,.pdp-info .stock-line{margin-top:8px}.pdp .buy-row .btn{font-size:14px;padding:6px 8px}.pdp .qty{flex-shrink:0}.pdp .qty input{width:31px}#view-checkout .panel h2{font-family:var(--display)}}
 body:has(#cartDrawer.open) .toast{transform:translateY(-12px);inset-block-start:87px;inset-block-end:auto;z-index:39;pointer-events:none}
 .card .wish{width:44px;height:44px}.pdp .gal-thumbs button{min-width:44px;min-height:44px}
+@media(max-width:600px){.drawer .xsell .xrow:nth-child(3){display:none}.drawer-body{padding-bottom:18px}}
