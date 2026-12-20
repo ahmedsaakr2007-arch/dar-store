@@ -610,7 +610,7 @@ section.block{padding-top:var(--space-xl)}
 /* ---- checkout, lifted to the rest of the shop ------------------------ */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:6px 0 26px;padding:0;list-style:none}
 .step{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);
-  position:relative;padding-inline-end:16px;min-width:0}
+  position:relative;padding:0;padding-inline-end:16px;min-width:0;border:0;background:none;border-radius:0}
 .step b{width:30px;height:30px;border-radius:50%;background:var(--surface);border:1px solid var(--rule-2);
   display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--muted);flex:none;position:relative;z-index:1}
 .step span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

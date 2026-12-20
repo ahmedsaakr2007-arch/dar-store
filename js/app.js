@@ -1343,7 +1343,8 @@ function applyHash(){
     var cat = parts[1] && CATS[parts[1]] ? parts[1] : "all";
     setCategory(cat); showView("shop"); return;
   }
-  if(head === "checkout" || head === "track" || head === "confirm" || head === "info"){ showView(head); return; }
+  if(head === "checkout"){ showView(head); renderCheckoutSummary(); return; }
+  if(head === "track" || head === "confirm" || head === "info"){ showView(head); return; }
   showView("home");
 }
 window.addEventListener("hashchange", function(){ if(!suppressHash) applyHash(); });
