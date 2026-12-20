@@ -613,15 +613,15 @@ function renderCart(){
       + '<button class="remove-btn" data-remove="'+idx+'">حذف</button></div>'
       + '<b>'+money(variantPrice(p,i.variant)*i.qty)+'</b></div>';
   }).join("");
-  body.innerHTML = progress + items;
+  body.innerHTML = progress + items + '<div class="coupon-block">'
+    + '<div class="coupon-row"><input id="couponInput" placeholder="كود الخصم" aria-label="كود الخصم" value="'+esc(couponCode||"")+'" />'
+    + '<button class="btn ghost" id="applyCouponBtn">تطبيق</button></div>'
+    + '<p class="msg" id="couponMsg" aria-live="polite"></p>'
+    + '<div class="totals">'+totalsHTML(t,"عادي")+'</div></div>';
   var pf = body.querySelector(".progress-fill");
   if(pf && pf.getAttribute("data-pct")) pf.style.width = pf.getAttribute("data-pct") + "%";
   foot.innerHTML =
-    '<div class="coupon-row"><input id="couponInput" placeholder="كود الخصم" aria-label="كود الخصم" value="'+esc(couponCode||"")+'" />'
-    + '<button class="btn ghost" id="applyCouponBtn">تطبيق</button></div>'
-    + '<p class="msg" id="couponMsg" aria-live="polite"></p>'
-    + '<div class="totals">'+totalsHTML(t,"عادي")+'</div>'
-    + '<button class="btn block" id="goCheckoutBtn">إتمام الطلب كضيف</button>'
+    '<button class="btn block" id="goCheckoutBtn">إتمام الطلب كضيف</button>'
     + '<p class="small muted mt10 center">سلة عرض تجريبي: محفوظة على جهازك فقط، ولا تصل إلى متجر حقيقي.</p>';
   $all("[data-inc]").forEach(function(b){ b.addEventListener("click", function(){
     var i = Number(b.getAttribute("data-inc")); setQty(i, cart[i].qty+1); }); });
@@ -1268,9 +1268,9 @@ renderCart = function(){
   var box = document.createElement("div");
   box.className = "xsell";
   box.innerHTML = '<h3>يكمّل طلبك</h3>' + rows;
-  var progress = body.querySelector(".ship-progress");
-  if(progress && progress.nextSibling) body.insertBefore(box, progress.nextSibling);
-  else body.insertBefore(box, body.firstChild);
+  var anchor = body.querySelector(".coupon-block");
+  if(anchor) body.insertBefore(box, anchor);
+  else body.appendChild(box);
 };
 
 /* ---- checkout steps --------------------------------------------------- */

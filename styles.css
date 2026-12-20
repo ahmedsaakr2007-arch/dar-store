@@ -600,3 +600,8 @@ section.block{padding-top:var(--space-xl)}
 @media(min-width:860px){.view#view-product{padding-bottom:0}}
 .sample-btn{min-height:44px;padding:0 16px;border:1px solid var(--rule-2);background:none;border-radius:999px;font-weight:600;font-size:14px}
 .tl-note{font-size:13px;color:var(--muted);margin:10px 0 0}
+
+/* cart: coupons and totals live in the scrolling body so the cross-sell row is never cut */
+.coupon-block{margin-top:16px;border-top:1px solid var(--rule);padding-top:14px}
+.coupon-block .totals{margin-top:10px}
+.drawer-foot{background:var(--paper)}
