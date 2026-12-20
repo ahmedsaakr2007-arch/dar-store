@@ -572,3 +572,9 @@ section.block{padding-top:var(--space-xl)}
 @media(hover:none){
   .card .art .alt2{display:none}
 }
+
+/* mobile hero: keep the copy on a dark bed */
+@media(max-width:859px){
+  .hero img{height:clamp(380px,58vh,540px);object-position:50% 32%}
+  .hero::after{background:linear-gradient(to top,rgba(8,20,22,.93) 0%,rgba(8,20,22,.58) 40%,rgba(8,20,22,.14) 72%,rgba(8,20,22,0) 100%)}
+}
