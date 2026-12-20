@@ -1348,3 +1348,135 @@ document.addEventListener("click", function(e){
   renderFeatured(); renderShop(); renderCart();
   if(location.hash) applyHash();
 })();
+
+/* =====================================================================
+   v3 — order timeline, coupons inside the cart, a sample order, and a
+   sticky buy bar that waits until the product name has scrolled away.
+   ===================================================================== */
+var TL_STEPS = [
+  {key:"placed",   label:"تم استلام الطلب",  note:"وصلنا طلبك وسُجّل على هذا الجهاز.",  hours:0},
+  {key:"confirmed",label:"تم التأكيد",        note:"راجعنا الطلب وبيانات التوصيل.",       hours:2},
+  {key:"packed",   label:"قيد التغليف",       note:"المنتجات تُجهّز وتُغلّف في الدار.",     hours:24},
+  {key:"shipped",  label:"خرج للتوصيل",       note:"الطلب مع مندوب الشحن إلى عنوانك.",     hours:48},
+  {key:"delivered",label:"تم التوصيل",        note:"وصل الطلب.",                           hours:72}
+];
+function orderStage(order){
+  var hours = (Date.now() - new Date(order.date).getTime()) / 36e5;
+  var stage = 0;
+  for(var i=0;i<TL_STEPS.length;i++) if(hours >= TL_STEPS[i].hours) stage = i;
+  return stage;
+}
+function timelineHTML(order){
+  var stage = orderStage(order);
+  var base = new Date(order.date).getTime();
+  var rows = TL_STEPS.map(function(s,i){
+    var when = new Date(base + s.hours*36e5);
+    var txt = when.toLocaleDateString("ar-EG-u-nu-latn",{day:"numeric",month:"short"}) + " · "
+            + when.toLocaleTimeString("ar-EG-u-nu-latn",{hour:"2-digit",minute:"2-digit"});
+    var cls = i < stage ? "tl done" : (i === stage ? "tl now" : "tl");
+    var mark = i < stage ? "✓" : (i === stage ? "•" : "");
+    return '<div class="'+cls+'"><i>'+mark+'</i><div><b>'+s.label+'</b><span>'+s.note
+      + (i <= stage ? ' — '+txt : ' — المتوقع '+txt) + '</span></div></div>';
+  }).join("");
+  return '<div class="timeline">'+rows+'</div>';
+}
+var _trackOrder = trackOrder;
+trackOrder = function(e){
+  _trackOrder(e);
+  var result = $("#trackResult");
+  if(!result) return;
+  var card = result.querySelector(".order-card");
+  if(!card) return;
+  var old = card.querySelector(".timeline");
+  var order = null;
+  orders.forEach(function(o){
+    if(card.textContent.indexOf(o.num) > -1) order = o;
+  });
+  if(!order) return;
+  var holder = document.createElement("div");
+  holder.innerHTML = timelineHTML(order);
+  if(old) card.replaceChild(holder.firstChild, old);
+  else card.appendChild(holder.firstChild);
+};
+
+/* ---- a sample order, clearly labelled -------------------------------- */
+function sampleOrder(){
+  var d = new Date(Date.now() - 30*36e5);
+  return {
+    num:"DAR-900001", date:d.toISOString(),
+    items:[{name:"عود الدار", variant:"50 مل", qty:1, price:1450},
+           {name:"كريم الترطيب بالصبار", variant:"100 مل", qty:1, price:420}],
+    subtotal:1870, discount:187, shipping:0, total:1683,
+    coupon:"DAR10", ship:"standard", payment:"cod",
+    customer:{name:"طلب تجريبي", phone:"01000000000", gov:"القاهرة", city:"مدينة نصر", address:"عنوان تجريبي للعرض", notes:""},
+    status:"قيد التغليف"
+  };
+}
+function showSampleOrder(){
+  var o = sampleOrder();
+  var result = $("#trackResult");
+  result.innerHTML = orderCardHTML(o, true)
+    + '<p class="tl-note">هذا طلب تجريبي لعرض شكل التتبع فقط. ليس طلباً حقيقياً، ولا يُضاف إلى «طلباتي»، والشحن لا يحدث.</p>';
+  var old = result.querySelector(".timeline");
+  var holder = document.createElement("div");
+  holder.innerHTML = timelineHTML(o);
+  if(old) result.querySelector(".order-card").replaceChild(holder.firstChild, old);
+  var msg = $("#trackMsg"); if(msg) msg.hidden = true;
+  result.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+/* ---- coupons live in the cart --------------------------------------- */
+var COUPONS = ["DAR10","WELCOME50","FREESHIP"];
+var _renderCart3 = renderCart;
+renderCart = function(){
+  _renderCart3();
+  var foot = $("#cartFoot"); if(!foot) return;
+  if(foot.querySelector(".coupon-chips")) return;
+  var row = foot.querySelector(".coupon-row");
+  if(!row) return;
+  var box = document.createElement("div");
+  box.className = "coupon-chips";
+  box.innerHTML = COUPONS.map(function(c){ return '<button data-coupon="'+c+'">'+c+'</button>'; }).join("");
+  row.parentNode.insertBefore(box, row.nextSibling);
+  box.querySelectorAll("[data-coupon]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var input = $("#couponInput");
+      if(input){ input.value = b.getAttribute("data-coupon"); }
+      var apply = $("#applyCouponBtn");
+      if(apply) apply.click();
+    });
+  });
+};
+
+/* ---- sticky bar waits for the product name to leave ------------------ */
+function stickyCheck(){
+  var bar = $("#stickyBuy"); if(!bar) return;
+  var view = document.getElementById("view-product");
+  if(!view || !view.classList.contains("active")){ bar.classList.remove("on"); return; }
+  var h1 = view.querySelector(".pdp-info h1");
+  var add = document.getElementById("pdAdd");
+  if(!h1 || !add){ bar.classList.remove("on"); return; }
+  var pastTitle = h1.getBoundingClientRect().bottom < 0;
+  var r = add.getBoundingClientRect();
+  var addOut = r.bottom < 0 || r.top > window.innerHeight;
+  bar.classList.toggle("on", pastTitle && addOut);
+}
+window.addEventListener("scroll", function(){
+  if(window.__rafSticky) return;
+  window.__rafSticky = requestAnimationFrame(function(){ window.__rafSticky = 0; stickyCheck(); });
+}, {passive:true});
+var _renderProduct3 = renderProduct;
+renderProduct = function(){ _renderProduct3(); stickyCheck(); };
+
+/* ---- track page: sample order button --------------------------------- */
+(function(){
+  var form = document.getElementById("trackForm");
+  if(!form) return;
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "sample-btn mt12";
+  btn.textContent = "اعرض طلباً تجريبياً";
+  btn.addEventListener("click", showSampleOrder);
+  var submit = form.querySelector('button[type="submit"]');
+  if(submit && submit.parentNode) submit.parentNode.insertBefore(btn, submit.nextSibling);
+})();

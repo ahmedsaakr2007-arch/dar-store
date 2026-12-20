@@ -578,3 +578,25 @@ section.block{padding-top:var(--space-xl)}
   .hero img{height:clamp(380px,58vh,540px);object-position:50% 32%}
   .hero::after{background:linear-gradient(to top,rgba(8,20,22,.93) 0%,rgba(8,20,22,.58) 40%,rgba(8,20,22,.14) 72%,rgba(8,20,22,0) 100%)}
 }
+
+/* ---- v3 corrections -------------------------------------------------- */
+#view-shop > section.block:first-child,
+#view-track > section.block:first-child,
+#view-info > section.block:first-child,
+#view-product > section.block:first-child{padding-top:24px}
+@media(min-width:900px){
+  #view-shop > section.block:first-child,
+  #view-track > section.block:first-child{padding-top:32px}
+}
+.coupon-chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 2px}
+.coupon-chips button{min-height:44px;padding:0 12px;border:1px dashed var(--rule-2);background:none;border-radius:2px;font-size:13px;font-weight:600;letter-spacing:.04em}
+.coupon-chips button:hover{border-color:var(--teal);color:var(--teal)}
+.xsell{margin-top:14px;padding-top:12px}
+.xrow{padding:6px 0}
+.xrow img{width:44px;height:44px}
+.xrow .xname{font-size:13px}
+.xrow .xadd{min-height:44px}
+.view#view-product{padding-bottom:88px}
+@media(min-width:860px){.view#view-product{padding-bottom:0}}
+.sample-btn{min-height:44px;padding:0 16px;border:1px solid var(--rule-2);background:none;border-radius:999px;font-weight:600;font-size:14px}
+.tl-note{font-size:13px;color:var(--muted);margin:10px 0 0}
