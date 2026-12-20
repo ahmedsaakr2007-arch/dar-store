@@ -527,10 +527,11 @@ section.block{padding-top:var(--space-xl)}
 .ship-bar p{font-size:13px;margin:0 0 6px;color:var(--muted)}
 .ship-bar .track{height:6px;background:var(--rule);border-radius:3px;overflow:hidden}
 .ship-bar .fill{height:100%;background:var(--teal);transition:width .35s ease}
-.xsell{margin-top:16px;border-top:1px solid var(--rule);padding-top:14px}
-.xsell h3{font-size:14px;margin:0 0 10px;color:var(--muted);font-weight:600}
-.xrow{display:flex;align-items:center;gap:12px;padding:8px 0}
-.xrow img{width:56px;height:56px;object-fit:cover;border-radius:2px}
+.xsell{margin-top:14px;border-top:1px solid var(--rule);padding-top:12px}
+.xsell h3{font-size:13px;margin:0 0 8px;color:var(--muted);font-weight:600}
+.xrow{display:flex;align-items:center;gap:10px;padding:6px 0}
+.xrow img{width:44px;height:44px;object-fit:cover;border-radius:2px}
+.xrow .xadd{min-height:36px}
 .xrow .xname{flex:1;font-size:14px;line-height:1.3}
 .xrow .xadd{min-height:44px;padding:0 14px;border:1px solid var(--rule-2);background:none;border-radius:2px;font-size:13px;font-weight:600}
 
@@ -602,6 +603,6 @@ section.block{padding-top:var(--space-xl)}
 .tl-note{font-size:13px;color:var(--muted);margin:10px 0 0}
 
 /* cart: coupons and totals live in the scrolling body so the cross-sell row is never cut */
-.coupon-block{margin-top:16px;border-top:1px solid var(--rule);padding-top:14px}
+.coupon-block{margin-top:14px;border-top:1px solid var(--rule);padding-top:12px}
 .coupon-block .totals{margin-top:10px}
 .drawer-foot{background:var(--paper)}
