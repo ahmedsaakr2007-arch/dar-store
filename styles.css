@@ -619,7 +619,7 @@ section.block{padding-top:var(--space-xl)}
 .step.done{color:var(--ink-2)}
 .step.done b{background:var(--teal);border-color:var(--teal);color:#fff}
 .step.on{color:var(--ink);font-weight:700}
-.step.on b{border-color:var(--teal);color:var(--teal);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 14%,transparent)}
+.step.on b{background:var(--surface);border-color:var(--teal);color:var(--teal);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 14%,transparent)}
 @media(max-width:520px){.step{font-size:12px;gap:7px;padding-inline-end:8px}
   .step b{width:26px;height:26px;font-size:12px}.step::after{inset-inline-start:26px;top:13px}}
 
