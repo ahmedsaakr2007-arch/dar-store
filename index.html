@@ -10,9 +10,10 @@
 <link rel="preload" href="assets/fonts/IBMPlexSansArabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ElMessiri-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="styles.css?v=10">
-<link rel="stylesheet" href="editorial.css?v=1">
-<link rel="stylesheet" href="editorial-2.css?v=2">
+<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="editorial.css?v=2">
+<link rel="stylesheet" href="editorial-2.css?v=3">
+<link rel="stylesheet" href="editorial-3.css?v=1">
 </head>
 <body>
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
@@ -65,18 +66,23 @@
   </section>
 
   <section class="ed-lead" aria-labelledby="edLeadTitle">
-    <h2 class="ed-big" id="edLeadTitle" data-lines>مختارات الدار</h2>
-    <div class="ed-lead-foot" data-reveal>
-      <p class="ed-lede">قطع قليلة اخترناها لأنها تعمل مع بعضها: عطر، زيت، وشمعة على نفس المزاج. كل صورة هنا للقطعة اللي توصلك، من غير تصنّع.</p>
-      <button class="dar-link" data-nav="shop">كل المنتجات <span aria-hidden="true">↖</span></button>
+    <div class="ed-lead-photo" data-reveal>
+      <img src="assets/dar-edit-lead.webp" alt="زجاجة عطر زجاجية تحت ضوء الشمس على سطح لامع" loading="lazy" width="1200" height="1500" decoding="async">
     </div>
-    <p class="ed-folio ed-folio--foot" dir="ltr">THE DAR EDIT / 01</p>
+    <div class="ed-lead-in">
+      <p class="ed-folio" dir="ltr">THE DAR EDIT / 01</p>
+      <h2 class="ed-big" id="edLeadTitle" data-lines>مختارات الدار</h2>
+      <div class="ed-lead-foot">
+        <p class="ed-lede">قطع قليلة اخترناها لأنها تعمل مع بعضها: عطر، زيت، وشمعة على نفس المزاج. كل صورة هنا للقطعة اللي توصلك، من غير تصنّع.</p>
+        <button class="dar-link" data-nav="shop">كل المنتجات <span aria-hidden="true">↖</span></button>
+      </div>
+    </div>
   </section>
 
   <div class="dar-promise" aria-label="مزايا التسوق"><span>الأسعار بالجنيه المصري</span><i aria-hidden="true">✦</i><span>الدفع عند الاستلام</span><i aria-hidden="true">✦</i><span>التسوق من غير حساب</span></div>
 
   <section class="ed-feature" aria-labelledby="edFeatureTitle">
-    <div class="ed-feature-head">
+    <div class="ed-feature-head" data-reveal>
       <p class="ed-folio" dir="ltr">FOUR TO START WITH</p>
       <h2 class="ed-mid" id="edFeatureTitle" data-lines>القطع اللي بنبدأ بيها</h2>
       <p class="ed-lede" data-reveal>أربع قطع بتتكرر في كل طلب تقريباً. لو مش عارف تبدأ منين، ابدأ من هنا.</p>
@@ -86,7 +92,7 @@
 
   <section class="ed-band" aria-label="من الدار">
     <div class="ed-band-media" data-motion="par">
-      <img src="assets/dar-campaign-gifts.webp" alt="شموع في أكواب زجاجية على سطح خشبي" loading="lazy" width="1320" height="1030">
+      <img src="assets/dar-note-band.webp" alt="شموع بيضاء وأعواد معطر وورود على خلفية داكنة" loading="lazy" width="1600" height="1100" decoding="async">
     </div>
     <div class="ed-band-copy" data-reveal>
       <p class="ed-folio ed-folio--light" dir="ltr">DAR / NOTE 02</p>
@@ -102,22 +108,22 @@
     </div>
     <div class="ed-coll-grid">
       <button class="ed-coll ed-coll--tall" data-nav="shop" data-cat-link="perfumes" data-reveal>
-        <img src="assets/dar-campaign-fragrance.webp" alt="" loading="lazy" width="1320" height="1030">
+        <img src="assets/dar-coll-perfumes.webp" alt="" loading="lazy" width="1100" height="1400" decoding="async">
         <span class="ed-coll-label"><b>01</b> العطور</span>
       </button>
       <button class="ed-coll" data-nav="shop" data-cat-link="skincare" data-reveal>
-        <img src="assets/dar-campaign-skin.webp" alt="" loading="lazy" width="1320" height="1030">
+        <img src="assets/dar-coll-skincare.webp" alt="" loading="lazy" width="1200" height="860" decoding="async">
         <span class="ed-coll-label"><b>02</b> العناية بالبشرة</span>
       </button>
       <button class="ed-coll" data-nav="shop" data-cat-link="gifts" data-reveal>
-        <img src="assets/dar-glass-candle.webp" alt="" loading="lazy" width="900" height="900">
+        <img src="assets/dar-coll-gifts.webp" alt="" loading="lazy" width="1200" height="860" decoding="async">
         <span class="ed-coll-label"><b>03</b> الهدايا والباقات</span>
       </button>
     </div>
   </section>
 
   <section class="ed-split" aria-labelledby="edSplitTitle">
-    <div class="ed-split-media">
+    <div class="ed-split-media" data-reveal>
       <img src="assets/dar-handmade-bars.webp" alt="قطع صابون مصنوعة يدوياً مرصوصة على سطح" loading="lazy" width="900" height="1200">
     </div>
     <div class="ed-split-copy">
@@ -134,10 +140,10 @@
   </section>
 
   <section class="ed-close" aria-label="دار">
-    <img src="assets/dar-campaign-skin.webp" alt="" loading="lazy" width="1320" height="1030">
+    <img src="assets/dar-close.webp" alt="" loading="lazy" width="1600" height="1100" decoding="async">
     <div class="ed-close-copy" data-reveal>
       <p class="ed-close-mark" aria-hidden="true">دار</p>
-      <p class="ed-close-line">32 قطعة. أسعار بالجنيه المصري. توصيل لكل المحافظات.</p>
+      <p class="ed-close-line">54 قطعة. أسعار بالجنيه المصري. توصيل لكل المحافظات.</p>
       <button class="ed-close-cta" data-nav="shop">المتجر كله <span aria-hidden="true">↖</span></button>
     </div>
   </section>
@@ -431,7 +437,8 @@
 
 
 <script src="js/catalogue.js?v=1" defer></script>
-<script src="js/app.js?v=10" defer></script>
-<script src="js/editorial.js?v=2" defer></script>
+<script src="js/catalogue-2.js?v=1" defer></script>
+<script src="js/app.js?v=11" defer></script>
+<script src="js/editorial.js?v=3" defer></script>
 </body>
 </html>
