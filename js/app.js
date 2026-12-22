@@ -1007,11 +1007,6 @@ $all('input[name="shipMethod"], input[name="payMethod"]').forEach(function(r){
   });
 });
 $("#checkoutForm").addEventListener("submit", placeOrder);
-$("#fillExample").addEventListener("click",function(){
-  var sample={fName:"زائر دار",fPhone:"01000000000",fGov:"القاهرة",fCity:"حي افتراضي",fAddress:"عنوان للعرض فقط"};
-  Object.keys(sample).forEach(function(id){ var f=document.getElementById(id); if(!f.value){f.value=sample[id]; f.dispatchEvent(new Event("input",{bubbles:true}));} });
-  $("#fName").focus();
-});
 $("#trackForm").addEventListener("submit", trackOrder);
 
 
