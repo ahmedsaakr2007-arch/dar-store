@@ -59,4 +59,32 @@ was resized and cropped for this site. No AI-generated artwork is used.
 | `assets/dar-campaign-skin.webp` | [Pexels source](https://www.pexels.com/photo/cosmetic-containers-on-white-textile-8101673/) |
 | `assets/dar-campaign-gifts.webp` | [Pexels source](https://www.pexels.com/photo/candles-in-glass-containers-7004676/) |
 
+| `assets/dar-noir-wood.webp` | [Pexels source](https://www.pexels.com/photo/15096784/) | Dhally Romy |
+| `assets/dar-rose-crystal.webp` | [Pexels source](https://www.pexels.com/photo/4735908/) | kaboompics |
+| `assets/dar-blush-veil.webp` | [Pexels source](https://www.pexels.com/photo/32645088/) | Fashion Needles |
+| `assets/dar-stone-anemone.webp` | [Pexels source](https://www.pexels.com/photo/7814961/) | Mikhail Nilov |
+| `assets/dar-amber-glass.webp` | [Pexels source](https://www.pexels.com/photo/11216317/) | Keifer Costa |
+| `assets/dar-twin-shadow.webp` | [Pexels source](https://www.pexels.com/photo/12503618/) | Pegah Sharifi |
+| `assets/dar-silk-amber.webp` | [Pexels source](https://www.pexels.com/photo/16266295/) | Alex Lo |
+| `assets/dar-incense-stone.webp` | [Pexels source](https://www.pexels.com/photo/7814956/) | Mikhail Nilov |
+| `assets/dar-trio-gray.webp` | [Pexels source](https://www.pexels.com/photo/7670680/) | alleksana |
+| `assets/dar-mist-bottle.webp` | [Pexels source](https://www.pexels.com/photo/8101534/) | Polina |
+| `assets/dar-amber-yellow-drops.webp` | [Pexels source](https://www.pexels.com/photo/12146904/) | Rendy Ramdani |
+| `assets/dar-marble-pump.webp` | [Pexels source](https://www.pexels.com/photo/7814941/) | Mikhail Nilov |
+| `assets/dar-dropper-linen.webp` | [Pexels source](https://www.pexels.com/photo/8100775/) | Polina |
+| `assets/dar-palm-shadow.webp` | [Pexels source](https://www.pexels.com/photo/6767763/) | Misolo Cosmetic |
+| `assets/dar-beige-pump.webp` | [Pexels source](https://www.pexels.com/photo/7814991/) | Mikhail Nilov |
+| `assets/dar-gold-tray.webp` | [Pexels source](https://www.pexels.com/photo/6800943/) | Artem Podrez |
+| `assets/dar-reed-burlap.webp` | [Pexels source](https://www.pexels.com/photo/7795656/) | Alesia Kozik |
+| `assets/dar-reed-white.webp` | [Pexels source](https://www.pexels.com/photo/8313229/) | RDNE Stock project |
+| `assets/dar-candle-wood.webp` | [Pexels source](https://www.pexels.com/photo/7005935/) | Vie Studio |
+| `assets/dar-gift-oils.webp` | [Pexels source](https://www.pexels.com/photo/34144841/) | Best Frargrnce And Flavours |
+| `assets/dar-incense-book.webp` | [Pexels source](https://www.pexels.com/photo/8484052/) | Sasha Kim |
+| `assets/dar-bath-jars.webp` | [Pexels source](https://www.pexels.com/photo/11635434/) | Nadine Elephant |
+| `assets/dar-edit-lead.webp` | [Pexels source](https://www.pexels.com/photo/29395412/) | Amoria Made |
+| `assets/dar-note-band.webp` | [Pexels source](https://www.pexels.com/photo/20390718/) | Paul Seling |
+| `assets/dar-coll-perfumes.webp` | [Pexels source](https://www.pexels.com/photo/11809593/) | Eve . |
+| `assets/dar-coll-skincare.webp` | [Pexels source](https://www.pexels.com/photo/6621461/) | Monstera Production |
+| `assets/dar-coll-gifts.webp` | [Pexels source](https://www.pexels.com/photo/34144825/) | Best Frargrnce And Flavours |
+| `assets/dar-close.webp` | [Pexels source](https://www.pexels.com/photo/26859235/) | Carol EspiAldon |
 Noto Naskh Arabic (SIL Open Font License 1.1) is self-hosted; see `assets/fonts/OFL-NotoNaskhArabic.txt`.
