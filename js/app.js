@@ -353,6 +353,7 @@ var PRODUCTS = [
 ];
 PRODUCTS.forEach(function(p){ p.featured = false; });
 PRODUCTS = PRODUCTS.concat(DAR_ADDITIONS);
+PRODUCTS = PRODUCTS.concat(DAR_ADDITIONS_2);
 ["oud","amber","aloe"].forEach(function(id){ var p = byId(id); if(p) p.featured = true; });
 var COUPONS = {
   DAR10:{type:"percent",value:10,label:"خصم 10%"},
@@ -419,7 +420,7 @@ function cardHTML(p){
     + action + '</article>';
 }
 function renderFeatured(){
-  $("#featuredGrid").innerHTML = ["square-spray","serum-duo","oud","candle-trio"].map(byId).map(cardHTML).join("");
+  $("#featuredGrid").innerHTML = ["oud","stone-anemone","care-trio-white","wood-candle"].map(byId).map(cardHTML).join("");
 }
 
 
