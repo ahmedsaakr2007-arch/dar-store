@@ -1159,10 +1159,10 @@ function cardHTML(p){
     + '<button class="qv" data-qv="'+p.id+'">نظرة سريعة</button></div>'
     + '<div class="card-body"><span class="fam"><i data-fam="'+p.id+'"></i>'+esc(fam.label)+'</span>'
     + '<h3><button class="name-btn" data-open="'+p.id+'">'+esc(titleOf(p))+'</button></h3>'
-    + metaLine + sizes
+    + metaLine
     + '<div class="price-row"><span class="price">'+money(price)+'</span>'
     + (oldPrice ? '<span class="old-price">'+money(oldPrice)+'</span>' : '')
-    + '</div></div>'
+    + sizes + '</div></div>'
     + action + '</article>';
 }
 
