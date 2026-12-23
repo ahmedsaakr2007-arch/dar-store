@@ -225,3 +225,9 @@ header.site.is-hidden{transform:translateY(-104%)}
 @media(max-width:859px){
   .ed-hero-veil{background:linear-gradient(to top,rgba(65,30,40,.96) 0%,rgba(65,30,40,.92) 45%,rgba(65,30,40,.55) 75%,rgba(65,30,40,.06) 100%)}
 }
+
+/* ---------- the toast stays clear of the checkout fields on a phone ------ */
+@media(max-width:859px){
+  body:has(#view-checkout.active) .toast{inset-block-start:calc(58px + 42px);inset-block-end:auto;transform:translateY(-12px)}
+  body:has(#view-checkout.active) .toast.show{transform:none}
+}
