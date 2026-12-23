@@ -158,3 +158,21 @@ header.site.is-hidden{transform:translateY(-104%)}
   .steps .step b{width:26px;height:26px;font-size:12px}
   .steps .step::after{top:13px}
 }
+
+/* ---------- the size choice sits on the price row ---------------------- */
+.card .price-row{align-items:center;column-gap:8px}
+.card .card-sizes{margin:0}
+@media(min-width:601px){
+  .card .price-row{min-height:36px}
+  .card .card-sizes{margin-inline-start:auto}
+  .card .card-sizes button{min-height:34px;padding:4px 9px;font-size:12px}
+}
+
+/* ---------- the mosaic rows start together: no vertical stagger -------- */
+#featuredGrid .card:nth-child(2),#featuredGrid .card:nth-child(3),#featuredGrid .card:nth-child(4){margin-top:0}
+
+/* ---------- featured cards fill their row: no white holes -------------- */
+.ed-feature{align-items:stretch}
+#featuredGrid .card{height:100%}
+#featuredGrid .card .art{flex:1 1 auto;min-height:0;aspect-ratio:auto}
+#featuredGrid .card .card-body{flex:0 0 auto}
