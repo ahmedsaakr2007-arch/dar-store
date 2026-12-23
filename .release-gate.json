@@ -1,0 +1,20 @@
+{
+  "runtime": "static",
+  "url": "https://dar-store.vercel.app",
+  "forbid": [],
+  "pages": [
+    {
+      "path": "/",
+      "contains": [
+        "<title>دار — عطور وعناية بالبشرة</title>"
+      ]
+    },
+    {
+      "path": "/styles.css",
+      "html": false,
+      "contains": [
+        "{"
+      ]
+    }
+  ]
+}
