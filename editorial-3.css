@@ -189,3 +189,39 @@ header.site.is-hidden{transform:translateY(-104%)}
   #featuredGrid .card:nth-child(4){grid-column:7/13;grid-row:3;margin-top:0}
   #featuredGrid .card:nth-child(1) .art,#featuredGrid .card:nth-child(2) .art,#featuredGrid .card:nth-child(3) .art,#featuredGrid .card:nth-child(4) .art{margin:0;flex:0 0 auto;aspect-ratio:4/3.05}
 }
+
+/* ---------- captions and small print that sit over photography ---------- */
+.ed-coll-label{background:var(--wine);color:#fff;padding:clamp(12px,1.8vw,20px) clamp(14px,2.2vw,26px);gap:10px}
+.ed-coll-label b{color:#f2d3de}
+.campaign-kicker{background:var(--wine);color:#fff;padding:5px 11px 6px;border-radius:2px;width:max-content;max-width:100%}
+.campaign-kicker .star{color:#f2d3de}
+
+/* ---------- the editorial band keeps its dark ground on small screens --- */
+@media(max-width:859px){
+  .ed-band{background:#20191c}
+  .ed-band-copy{margin-top:0;max-width:none;background:#20191c;padding-top:clamp(16px,4vw,28px);padding-bottom:clamp(24px,5vw,40px)}
+  .ed-band-sub{color:#f4e7ec}
+}
+
+/* ---------- form hints and placeholders that stay readable -------------- */
+::placeholder{color:#6b6b6b;opacity:1}
+.demo-line{margin:0 0 14px;padding:10px 12px;background:#f7eef1;border-inline-start:3px solid var(--wine);color:#411e28;font-size:14px;line-height:1.6}
+
+/* ---------- targets a finger can actually hit --------------------------- */
+@media(max-width:859px){
+  .toolbar .filters-row .toggle{min-height:44px;padding:8px 10px}
+  .toolbar .filters-row .toggle input{width:18px;height:18px}
+}
+.remove-btn{min-width:48px;padding:6px 10px}
+
+/* ---------- the band copy always sits on dark, at every width ----------- */
+.ed-band-media::after{background:linear-gradient(to top,rgba(32,25,28,.98) 0%,rgba(32,25,28,.95) 30%,rgba(32,25,28,.62) 58%,rgba(32,25,28,.15) 82%,rgba(32,25,28,0) 100%)}
+@media(min-width:860px){
+  .ed-band-copy{background:linear-gradient(to top,#20191c 0%,#20191c 58%,rgba(32,25,28,0) 100%)}
+}
+.ed-band{background:#20191c}
+
+/* ---------- the hero copy at phone widths sits on a wine wash ------------ */
+@media(max-width:859px){
+  .ed-hero-veil{background:linear-gradient(to top,rgba(65,30,40,.96) 0%,rgba(65,30,40,.92) 45%,rgba(65,30,40,.55) 75%,rgba(65,30,40,.06) 100%)}
+}
