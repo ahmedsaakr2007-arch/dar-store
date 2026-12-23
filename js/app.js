@@ -14,7 +14,7 @@ var PRODUCTS = [
   "desc": "عود دافئ مع عنبر وخشب صندل، ثبات طويل وحضور هادئ يناسب السهرات.",
   "benefits": [
    "ثبات يدوم ساعات طويلة على الجلد والملابس",
-   "تركيز أو دو برفان",
+   "تركيز أو دو بارفان",
    "مناسب للمساء والمناسبات"
   ],
   "ingredients": "المقدمة: زعفران وهيل. القلب: عود وورد. القاعدة: عنبر وخشب صندل ومسك.",
@@ -412,7 +412,7 @@ function cardHTML(p){
     + '<button class="wish" data-wish="'+p.id+'" aria-pressed="'+wished+'" aria-label="أضف '+esc(p.name)+' للمفضلة">'
     + (wished ? "♥" : "♡") + '</button></div>'
     + '<div class="card-body"><span class="cat">'+CATS[p.cat]+'</span>'
-    + '<h3><button class="name-btn" data-open="'+p.id+'">'+esc(p.name)+'</button></h3>'
+    + '<h3><button class="name-btn" data-open="'+p.id+'">'+esc(titleOf(p))+'</button></h3>'
     + (p.stock>0 && p.stock<=8 ? '<span class="stock-note">المتبقي '+p.stock+' فقط من الدفعة الحالية</span>' : '')
     + '<div class="price-row"><span class="price">'+money(p.price)+'</span>'
     + (p.old ? '<span class="old-price">'+money(p.old)+'</span>' : '')
@@ -425,6 +425,7 @@ function renderFeatured(){
 
 
 var filters = {cat:"all", q:"", maxPrice:0, inStock:false, sort:"featured"};
+var cardVariant = {};
 function visibleProducts(){
   var list = PRODUCTS.filter(function(p){
     if(filters.cat !== "all" && p.cat !== filters.cat) return false;
@@ -459,7 +460,7 @@ function renderShop(){
   $("#shopGrid").innerHTML = list.map(cardHTML).join("");
   $("#shopEmpty").hidden = list.length > 0;
   $("#shopGrid").hidden = list.length === 0;
-  $("#resultCount").textContent = list.length + " منتج";
+  $("#resultCount").textContent = list.length + (filters.inStock ? " منتج متوفر" : " منتج");
   $("#shopTitle").textContent = filters.q ? "نتائج البحث" : filters.cat==="all" ? "كل المنتجات" : CATS[filters.cat];
   $("#shopSub").textContent = filters.q ? "نتائج عن «" + filters.q + "»" : ({all:"عطور وعناية وهدايا من دار.",perfumes:"عطور وزجاجات بخاخ وأدوات لتجربة عطرك.",skincare:"منتجات وأدوات لروتين عناية يومي.",gifts:"باقات عناية وعطور للبيت وأفكار للهدايا."})[filters.cat];
   $all("#catChips .chip").forEach(function(ch){
@@ -610,7 +611,7 @@ function renderCart(){
     body.innerHTML = '<div class="empty"><div class="big" aria-hidden="true"><svg class="ic-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8h11l-1 12h-9l-1-12Z"/><path d="M9.5 8V6.2a2.5 2.5 0 0 1 5 0V8"/></svg></div>'
       + '<h3>سلتك فارغة</h3><p class="muted">لسه ما أضفتش حاجة. ابدأ من مختارات الدار.</p>'
       + '<button class="btn" id="emptyShopBtn">تصفح المتجر</button></div>';
-    foot.innerHTML = '<p class="small muted m0 center">سلة عرض تجريبي: محفوظة على جهازك فقط، ولا تصل إلى متجر حقيقي.</p>';
+    foot.innerHTML = '<p class="small muted m0 center">الشحن والاسترجاع بيظهروا قبل تأكيد الطلب.</p>';
     var b = $("#emptyShopBtn");
     if(b) b.addEventListener("click", function(){ closeCart(); showView("shop"); });
     return;
@@ -639,7 +640,7 @@ function renderCart(){
     + '<div class="totals">'+totalsHTML(t,"عادي")+'</div></div>';
   foot.innerHTML =
     '<button class="btn block" id="goCheckoutBtn">إتمام الطلب كضيف</button>'
-    + '<p class="small muted mt10 center">سلة عرض تجريبي: محفوظة على جهازك فقط، ولا تصل إلى متجر حقيقي.</p>';
+    + '<p class="small muted mt10 center">الشحن والاسترجاع بيظهروا قبل تأكيد الطلب.</p>';
   $all("[data-inc]").forEach(function(b){ b.addEventListener("click", function(){
     var i = Number(b.getAttribute("data-inc")); setQty(i, cart[i].qty+1); }); });
   $all("[data-dec]").forEach(function(b){ b.addEventListener("click", function(){
@@ -713,9 +714,7 @@ function renderCheckoutSummary(){
   var t = calcTotals(shipMethod());
   $("#checkoutTotals").innerHTML = totalsHTML(t, shipMethod()==="express" ? "سريع" : "عادي");
   $("#checkoutPeek").textContent = money(t.total);
-  $("#placeOrderBtn").textContent = payMethod()==="cod"
-    ? "تأكيد الطلب — الدفع عند الاستلام " + money(t.total)
-    : "تأكيد الطلب والدفع التجريبي " + money(t.total);
+  $("#placeOrderBtn").textContent = "تأكيد الطلب — الدفع عند الاستلام " + money(t.total);
 }
 function setFieldError(name, bad){
   var f = document.querySelector('[data-field="'+name+'"]');
@@ -752,16 +751,6 @@ function placeOrder(e){
   btn.disabled = true; btn.textContent = "جارٍ تأكيد الطلب…";
   setTimeout(function(){
     placingOrder = false; btn.disabled = false;
-    if(payMethod()==="test"){
-      var res = document.querySelector('input[name="testResult"]:checked');
-      if(res && res.value==="fail"){
-        errBox.textContent = "فشل الدفع التجريبي ولم يُخصم أي مبلغ. سلتك محفوظة كما هي — جرّب مرة أخرى أو اختر الدفع عند الاستلام.";
-        errBox.hidden = false;
-        renderCheckoutSummary();
-        errBox.scrollIntoView({behavior:"smooth", block:"center"});
-        return;
-      }
-    }
     var t = calcTotals(shipMethod());
     var order = {
       num: "DAR-" + Math.floor(100000 + Math.random()*900000),
@@ -800,9 +789,7 @@ function orderTotalsHTML(order){
 function showConfirmation(order){
   $("#confirmNum").textContent = order.num;
   $("#confirmMeta").textContent = "شكراً يا " + order.customer.name + ". "
-    + (order.payment==="cod"
-        ? "الدفع عند الاستلام: جهّز " + money(order.total) + " عند وصول المندوب."
-        : "تم الدفع التجريبي بنجاح، ولم تُستخدم أي بيانات بطاقة.")
+    + "الدفع عند الاستلام: جهّز " + money(order.total) + " عند وصول المندوب."
     + " التوصيل إلى " + order.customer.city + "، " + order.customer.gov
     + (order.ship==="express" ? " خلال يوم إلى يومين عمل." : " خلال 2–4 أيام عمل.");
   $("#confirmItems").innerHTML = orderItemsHTML(order);
@@ -823,7 +810,7 @@ function orderCardHTML(order, detailed){
     + '<div class="flex-between">'
     + '<b dir="ltr">'+esc(order.num)+'</b><span class="muted small">'+dateText+'</span></div>'
     + '<p class="my6"><span class="badge new pos-static">'+esc(order.status)+'</span> '
-    + '<span class="muted small">'+(order.payment==="cod"?"الدفع عند الاستلام":"دفع إلكتروني تجريبي")
+    + '<span class="muted small">الدفع عند الاستلام'
     + ' · الشحن '+(order.ship==="express"?"السريع":"العادي")
     + ' · '+esc(order.customer.city)+'، '+esc(order.customer.gov)+'</span></p>'
     + timeline + orderItemsHTML(order)
@@ -852,7 +839,7 @@ function trackOrder(e){
     result.innerHTML = orderCardHTML(found, true);
   } else {
     result.innerHTML = "";
-    msg.textContent = "لم نجد طلباً بهذا الرقم ورقم الموبايل على هذا الجهاز. تأكد من الرقمين، وتذكّر أن التتبع في هذه النسخة يعمل على نفس الجهاز والمتصفح الذي طلبت منه.";
+    msg.textContent = "لم نجد طلباً بهذا الرقم ورقم الموبايل على هذا الجهاز. تأكد من الرقمين، وتذكّر أن التتبع يعمل على نفس الجهاز والمتصفح اللي طلبت منه.";
     msg.hidden = false;
   }
 }
@@ -862,25 +849,25 @@ var INFO = {
   shipping:{title:"الشحن والتوصيل", body:
     "<h3>الأسعار والمواعيد</h3><p>الشحن العادي 60 ج.م ويصل خلال 2–4 أيام عمل، والشحن السريع 110 ج.م ويصل خلال يوم إلى يومين عمل. الشحن مجاني للطلبات التي تصل قيمة منتجاتها بعد الخصم إلى 1,500 ج.م أو أكثر، أو باستخدام كوبون FREESHIP.</p>"
     + "<h3>متى يظهر سعر الشحن؟</h3><p>يظهر في السلة قبل إتمام الطلب، ويُحسب نهائياً في ملخص الطلب. لا توجد رسوم مفاجئة عند الاستلام غير قيمة الطلب نفسها عند اختيار الدفع عند الاستلام.</p>"
-    + "<h3>تتبع الطلب</h3><p>برقم الطلب ورقم الموبايل من صفحة «تتبع طلبك». في نسخة العرض العامة تُحفظ الطلبات على جهازك فقط، فالتتبع يعمل على نفس الجهاز والمتصفح.</p>"},
+    + "<h3>تتبع الطلب</h3><p>برقم الطلب ورقم الموبايل من صفحة «تتبع طلبك»، والتتبع يعمل على نفس الجهاز والمتصفح اللي طلبت منه.</p>"},
   returns:{title:"الاسترجاع والاستبدال", body:
     "<h3>الاسترجاع</h3><p>يمكنك استرجاع أي منتج غير مفتوح وبغلافه الأصلي خلال 14 يوماً من الاستلام، ويُردّ ثمن المنتج بنفس طريقة الدفع أو نقداً عند الاستلام.</p>"
     + "<h3>منتج وصل تالفاً أو مختلفاً</h3><p>صوّر المنتج والغلاف عند الاستلام واحتفظ برقم الطلب، وسيُستبدل المنتج أو يُردّ ثمنه من غير تكلفة شحن عليك.</p>"
     + "<h3>ما لا يُسترجع</h3><p>المنتجات المفتوحة من العناية بالبشرة والعطور المستخدمة، لأسباب صحية، إلا إذا كان بها عيب تصنيع.</p>"},
   faq:{title:"الأسئلة الشائعة", body:
     "<h3>هل أحتاج حساباً للشراء؟</h3><p>لا. الشراء كضيف هو الأساس في دار، وتحتاج فقط اسمك ورقم موبايلك وعنوان التوصيل.</p>"
-    + "<h3>كيف أدفع؟</h3><p>الدفع عند الاستلام نقداً أو بالبطاقة للمندوب. الدفع الإلكتروني في نسخة العرض العامة تجريبي فقط ولا يطلب بيانات بطاقة أبداً؛ عند ربط بوابة دفع حقيقية سيتم الدفع على صفحة البوابة نفسها.</p>"
+    + "<h3>كيف أدفع؟</h3><p>الدفع عند الاستلام: نقداً أو بالبطاقة لمندوب التوصيل. الدفع الإلكتروني هيُضاف قريباً على صفحة بوابة الدفع نفسها.</p>"
     + "<h3>هل الأسعار شاملة الضريبة؟</h3><p>نعم، كل الأسعار بالجنيه المصري شاملة الضريبة، والشحن يُضاف بوضوح في الملخص قبل التأكيد.</p>"
-    + "<h3>أين تُحفظ سلتي وطلباتي؟</h3><p>في هذه النسخة العامة تُحفظ على جهازك ومتصفحك فقط، ولا تصل إلى خادم. مسح بيانات المتصفح يمسحها.</p>"
+    + "<h3>هل التوصيل لكل المحافظات؟</h3><p>نعم، بنوصل لكل محافظات مصر الـ27. سعر الشحن يظهر في السلة وقبل تأكيد الطلب.</p>"
     + "<h3>كيف أستخدم كوبوناً؟</h3><p>اكتب الكود في خانة الكوبون داخل السلة واضغط تطبيق، وسيظهر الخصم فوراً في الملخص أو رسالة توضح سبب عدم قبوله.</p>"},
   privacy:{title:"الخصوصية", body:
-    "<h3>ما الذي نجمعه في هذه النسخة؟</h3><p>لا شيء يغادر جهازك. السلة والمفضلة والطلبات تُحفظ في متصفحك أنت فقط لغرض إتمام تجربة الشراء وتتبع طلبك على نفس الجهاز.</p>"
-    + "<h3>بيانات الدفع</h3><p>لا نطلب ولا نخزّن بيانات بطاقات دفع في أي وقت. الدفع الإلكتروني هنا محاكاة تجريبية، والدفع الحقيقي عند تفعيله سيكون عبر بوابة دفع معروفة على صفحتها.</p>"
+    "<h3>ما الذي تجمعونه عني؟</h3><p>السلة والمفضلة والطلبات تُحفظ في متصفحك أنت لغرض إتمام الشراء وتتبع الطلب، ومافيش بيانات بتوصل لخادم.</p>"
+    + "<h3>بيانات الدفع</h3><p>لا نطلب ولا نخزّن بيانات بطاقات دفع في أي وقت. الدفع عند الاستلام لا يحتاج أي بيانات بطاقة على الموقع.</p>"
     + "<h3>حذف بياناتك</h3><p>امسح بيانات هذا الموقع من إعدادات متصفحك وستختفي السلة والطلبات المحفوظة محلياً فوراً.</p>"},
   about:{title:"عن دار", body:
     "<p>دار متجر صغير للعطور والعناية بالبشرة، فكرته بسيطة: تشكيلة قصيرة مختارة بعناية بدل كتالوج ضخم، مكونات مكتوبة بوضوح على كل منتج، وأسعار بالجنيه المصري من غير مفاجآت عند الدفع.</p>"
     + "<p>لا نعرض تقييمات أو أرقام مبيعات حتى تكون حقيقية وموثقة، ولا نستخدم عدّادات وهمية أو ندرة مصطنعة؛ كمية «المتبقي» التي تراها هي مخزون الدفعة الحالية فعلاً.</p>"
-    + "<p>هذه نسخة عرض عامة قابلة للنشر بلينك: الشراء كضيف، والدفع عند الاستلام أو دفع إلكتروني تجريبي، والحفظ على جهاز كل زائر فقط.</p>"}
+    + "<p>الشراء كضيف من غير حساب، والدفع عند الاستلام، والتوصيل لكل محافظات مصر.</p>"}
 };
 function openInfo(key){
   var info = INFO[key]; if(!info) return;
@@ -912,8 +899,17 @@ document.addEventListener("click", function(e){
   if(info){ openInfo(info.getAttribute("data-info")); return; }
   var open = e.target.closest("[data-open]");
   if(open){ openProduct(open.getAttribute("data-open")); return; }
+  var size = e.target.closest("[data-size]");
+  if(size){
+    cardVariant[size.getAttribute("data-size")] = Number(size.getAttribute("data-vi"));
+    renderFeatured(); renderShop();
+    return;
+  }
   var add = e.target.closest("[data-add]");
-  if(add){ addToCart(add.getAttribute("data-add"), 0, 1); openCart(); return; }
+  if(add){
+    var aid = add.getAttribute("data-add");
+    addToCart(aid, cardVariant[aid] || 0, 1); openCart(); return;
+  }
   var wish = e.target.closest("[data-wish]");
   if(wish){
     var id = wish.getAttribute("data-wish");
@@ -1002,7 +998,6 @@ searchInput.addEventListener("blur", function(){
 
 $all('input[name="shipMethod"], input[name="payMethod"]').forEach(function(r){
   r.addEventListener("change", function(){
-    $("#testPayOptions").hidden = payMethod() !== "test";
     renderCheckoutSummary();
   });
 });
@@ -1115,29 +1110,59 @@ function notesOf(p){
 }
 
 
+function cardMeta(p){
+  if(typeof DAR_CARD_META !== "undefined" && DAR_CARD_META[p.id]) return DAR_CARD_META[p.id];
+  var n = notesOf(p);
+  return [n.top, n.heart, n.base].filter(Boolean).join(" · ");
+}
+function titleOf(p){
+  if(typeof DAR_TYPE !== "undefined" && DAR_TYPE[p.id]) return p.name + " " + DAR_TYPE[p.id];
+  return p.name;
+}
+function contentsOf(p){
+  var s = p.ingredients || "";
+  if(s.indexOf("كتالوج العرض") > -1){
+    return "المحتويات: " + p.desc;
+  }
+  return s;
+}
 function cardHTML(p){
   var wished = wishlist.indexOf(p.id) > -1;
+  var vi = cardVariant[p.id] || 0;
+  if(vi >= p.variants.length) vi = 0;
   var badge = "";
   if(p.stock === 0) badge = '<span class="badge out">نفد حالياً</span>';
   else if(discountPct(p)) badge = '<span class="badge">خصم ' + discountPct(p) + '%</span>';
   else if(p.badge) badge = '<span class="badge new">' + esc(p.badge) + '</span>';
   var fam = famOf(p);
+  var meta = cardMeta(p);
+  var single = p.variants.length === 1;
+  var sizeInline = single && /مل|جم|×/.test(p.variants[0].label) ? p.variants[0].label : "";
+  var metaLine = '<p class="card-meta">'
+    + (sizeInline ? '<b>' + esc(sizeInline) + '</b>' : '')
+    + (meta ? (sizeInline ? ' · ' : '') + esc(meta) : '')
+    + '</p>';
+  var sizes = single ? "" : '<div class="card-sizes" role="group" aria-label="الحجم">' + p.variants.map(function(v,i){
+      return '<button type="button" data-size="'+p.id+'" data-vi="'+i+'" aria-pressed="'+(i===vi)+'">'+esc(v.label)+'</button>';
+    }).join("") + '</div>';
+  var price = p.price + p.variants[vi].delta;
+  var oldPrice = p.old ? p.old + p.variants[vi].delta : 0;
   var action = p.stock === 0
     ? '<button class="btn ghost add" data-notify="'+p.id+'">أعلمني عند التوفر</button>'
     : '<button class="btn add" data-add="'+p.id+'">أضف للسلة</button>';
   return '<article class="card" data-card="'+p.id+'">'
     + '<div class="art"><button class="art" data-open="'+p.id+'" aria-label="عرض '+esc(p.name)+'">'
     + '<img src="'+p.img+'" alt="'+esc(p.alt)+'" width="900" height="1125" loading="lazy">'
-   
     + '</button>' + badge
     + '<button class="wish" data-wish="'+p.id+'" aria-pressed="'+wished+'" aria-label="أضف '+esc(p.name)+' للمفضلة">'
     + (wished ? "♥" : "♡") + '</button>'
     + '<button class="qv" data-qv="'+p.id+'">نظرة سريعة</button></div>'
     + '<div class="card-body"><span class="fam"><i data-fam="'+p.id+'"></i>'+esc(fam.label)+'</span>'
-    + '<h3><button class="name-btn" data-open="'+p.id+'">'+esc(p.name)+'</button></h3>'
-    + '<div class="price-row"><span class="price">'+money(p.price)+'</span>'
-    + (p.old ? '<span class="old-price">'+money(p.old)+'</span>' : '')
-    + '<span class="muted small">'+esc(p.variants[0].label)+'</span></div></div>'
+    + '<h3><button class="name-btn" data-open="'+p.id+'">'+esc(titleOf(p))+'</button></h3>'
+    + metaLine + sizes
+    + '<div class="price-row"><span class="price">'+money(price)+'</span>'
+    + (oldPrice ? '<span class="old-price">'+money(oldPrice)+'</span>' : '')
+    + '</div></div>'
     + action + '</article>';
 }
 
@@ -1178,7 +1203,7 @@ function renderProduct(){
     + '<div class="gal-thumbs">'+thumbs+'</div></div>'
     + '<div class="pdp-info">'
     + '<span class="fam"><i data-fam="'+p.id+'"></i>'+esc(fam.label)+(fam.label===CATS[p.cat]?'':' · '+CATS[p.cat])+'</span>'
-    + '<h1>'+esc(p.name)+'</h1>'
+    + '<h1>'+esc(titleOf(p))+'</h1>'
     + '<p class="pdp-sub">'+esc(p.desc)+'</p>'
     + '<div class="pdp-price"><span class="now">'+money(price)+'</span>'
     + (oldPrice?'<span class="was">'+money(oldPrice)+'</span>':'')
@@ -1189,10 +1214,10 @@ function renderProduct(){
     + '<p class="trust-line">الشحن 60 ج.م (2–4 أيام عمل) ومجاني فوق 1,500 ج.م · الدفع عند الاستلام متاح · استرجاع غير المفتوح خلال 14 يوماً. لا توجد تقييمات منشورة لهذا المنتج بعد، ولن نعرض أرقاماً غير موثقة.</p>'
     + pyramid
     + '<div class="acc">'
-    + '<details><summary>المكونات والمحتويات</summary><div class="acc-body">'+esc(p.ingredients)+'</div></details>'
+    + '<details><summary>المكونات والمحتويات</summary><div class="acc-body">'+esc(contentsOf(p))+'</div></details>'
     + '<details><summary>الشحن والاسترجاع</summary><div class="acc-body">يُشحن الطلب خلال يوم عمل، والتوصيل العادي 2–4 أيام عمل بسعر 60 ج.م، والسريع يوم–يومين بسعر 110 ج.م. الاسترجاع للمنتج غير المفتوح خلال 14 يوماً من الاستلام.</div></details>'
     + (p.source?'<a class="photo-source" href="'+esc(p.source)+'" target="_blank" rel="noopener noreferrer">مصدر صورة المنتج ↖</a>':'')
-    + '<details><summary>عن دار</summary><div class="acc-body">دار متجر عرض: التشكيلة والأسعار مكتوبة داخل الصفحة نفسها، والطلب يبقى على جهازك.</div></details>'
+    + '<details><summary>عن دار</summary><div class="acc-body">دار متجر صغير للعطور والعناية بالبشرة: تشكيلة قصيرة مختارة، ومكونات مكتوبة على كل منتج، وأسعار بالجنيه المصري شاملة الضريبة.</div></details>'
     + '</div></div></div>';
 
   $all("[data-fam]").forEach(function(el){ var f = famOf(byId(el.getAttribute("data-fam"))); el.style.background = f.c; });
@@ -1252,7 +1277,7 @@ function openQuickView(id){
     + '<button class="qv-close" id="qvClose" aria-label="أغلق">✕</button>'
     + '<div class="qv-media"><img src="'+p.img+'" alt="'+esc(p.alt)+'"></div>'
     + '<div class="qv-info"><span class="fam"><i data-fam="'+p.id+'"></i>'+esc(fam.label)+'</span>'
-    + '<h3>'+esc(p.name)+'</h3><p class="muted m0">'+esc(p.desc)+'</p>'
+    + '<h3>'+esc(titleOf(p))+'</h3><p class="muted m0">'+esc(p.desc)+'</p>'
     + '<div class="pdp-price mt12"><span class="now" id="qvPrice">'+money(p.price)+'</span></div>'
     + '<div class="size-row">'+sizes+'</div>'
     + '<div class="buy-row"><button class="btn block" id="qvAdd">أضف للسلة</button></div>'
@@ -1428,32 +1453,6 @@ trackOrder = function(e){
 };
 
 
-function sampleOrder(){
-  var d = new Date(Date.now() - 30*36e5);
-  return {
-    num:"DAR-900001", date:d.toISOString(),
-    items:[{name:"عود الدار", variant:"50 مل", qty:1, price:1450},
-           {name:"كريم الترطيب بالصبار", variant:"100 مل", qty:1, price:420}],
-    subtotal:1870, discount:187, shipping:0, total:1683,
-    coupon:"DAR10", ship:"standard", payment:"cod",
-    customer:{name:"طلب تجريبي", phone:"01000000000", gov:"القاهرة", city:"مدينة نصر", address:"عنوان تجريبي للعرض", notes:""},
-    status:"قيد التغليف"
-  };
-}
-function showSampleOrder(){
-  var o = sampleOrder();
-  var result = $("#trackResult");
-  result.innerHTML = orderCardHTML(o, true)
-    + '<p class="tl-note">هذا طلب تجريبي لعرض شكل التتبع فقط. ليس طلباً حقيقياً، ولا يُضاف إلى «طلباتي»، والشحن لا يحدث.</p>';
-  var old = result.querySelector(".timeline");
-  var holder = document.createElement("div");
-  holder.innerHTML = timelineHTML(o);
-  if(old) result.querySelector(".order-card").replaceChild(holder.firstChild, old);
-  var msg = $("#trackMsg"); if(msg) msg.hidden = true;
-  result.scrollIntoView({behavior:"smooth", block:"start"});
-}
-
-
 var COUPON_CODES = ["DAR10","WELCOME50","FREESHIP"];
 var _renderCart3 = renderCart;
 renderCart = function(){
@@ -1497,13 +1496,21 @@ renderProduct = function(){ _renderProduct3(); stickyCheck(); };
 
 
 (function(){
-  var form = document.getElementById("trackForm");
-  if(!form) return;
-  var btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "sample-btn mt12";
-  btn.textContent = "اعرض طلباً تجريبياً";
-  btn.addEventListener("click", showSampleOrder);
-  var submit = form.querySelector('button[type="submit"]');
-  if(submit && submit.parentNode) submit.parentNode.insertBefore(btn, submit.nextSibling);
+  var head = document.querySelector("header.site");
+  if(!head) return;
+  var last = window.scrollY || 0, ticking = false;
+  function apply(){
+    ticking = false;
+    var y = window.scrollY || 0;
+    var blocked = document.querySelector("#cartDrawer.open, #qvSheet.open, .overlay.show");
+    if(blocked){ head.classList.remove("is-hidden"); last = y; return; }
+    if(y > 170 && y > last + 8) head.classList.add("is-hidden");
+    else if(y < last - 8 || y < 170) head.classList.remove("is-hidden");
+    last = y;
+  }
+  window.addEventListener("scroll", function(){
+    if(ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(apply);
+  }, {passive:true});
 })();
