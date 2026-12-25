@@ -1,0 +1,662 @@
+[
+{
+"id": "oud",
+"name": "عود الدار",
+"price": 1450,
+"old": 1750,
+"img": "assets/product-oud.webp",
+"cat": "perfumes",
+"variants": [
+"50 مل",
+"100 مل"
+],
+"stock": 14
+},
+{
+"id": "amber",
+"name": "عنبر ليلي",
+"price": 1250,
+"old": 0,
+"img": "assets/product-amber.webp",
+"cat": "perfumes",
+"variants": [
+"50 مل",
+"100 مل"
+],
+"stock": 9
+},
+{
+"id": "jasmine",
+"name": "ياسمين الصباح",
+"price": 980,
+"old": 1150,
+"img": "assets/product-jasmine.webp",
+"cat": "perfumes",
+"variants": [
+"50 مل",
+"100 مل"
+],
+"stock": 18
+},
+{
+"id": "musk",
+"name": "مسك أبيض",
+"price": 860,
+"old": 0,
+"img": "assets/product-musk.webp",
+"cat": "perfumes",
+"variants": [
+"50 مل",
+"100 مل"
+],
+"stock": 22
+},
+{
+"id": "bergamot",
+"name": "برغموت البحر",
+"price": 1100,
+"old": 0,
+"img": "assets/product-bergamot.webp",
+"cat": "perfumes",
+"variants": [
+"50 مل",
+"100 مل"
+],
+"stock": 0
+},
+{
+"id": "vitc",
+"name": "سيروم فيتامين C",
+"price": 640,
+"old": 760,
+"img": "assets/product-vitc.webp",
+"cat": "skincare",
+"variants": [
+"30 مل",
+"50 مل"
+],
+"stock": 16
+},
+{
+"id": "aloe",
+"name": "كريم الترطيب بالصبار",
+"price": 420,
+"old": 0,
+"img": "assets/product-aloe.webp",
+"cat": "skincare",
+"variants": [
+"100 مل",
+"200 مل"
+],
+"stock": 25
+},
+{
+"id": "argan",
+"name": "زيت الأرغان النقي",
+"price": 380,
+"old": 0,
+"img": "assets/product-argan.webp",
+"cat": "skincare",
+"variants": [
+"50 مل",
+"100 مل"
+],
+"stock": 12
+},
+{
+"id": "cleanser",
+"name": "غسول لطيف للوجه",
+"price": 310,
+"old": 0,
+"img": "assets/product-cleanser.webp",
+"cat": "skincare",
+"variants": [
+"150 مل",
+"250 مل"
+],
+"stock": 30
+},
+{
+"id": "clay",
+"name": "قناع الطين المغربي",
+"price": 290,
+"old": 350,
+"img": "assets/product-clay.webp",
+"cat": "skincare",
+"variants": [
+"100 جم",
+"200 جم"
+],
+"stock": 8
+},
+{
+"id": "giftbox",
+"name": "صندوق هدية الدار",
+"price": 1890,
+"old": 2250,
+"img": "assets/product-giftbox.webp",
+"cat": "gifts",
+"variants": [
+"الصندوق الأساسي",
+"مع عطر 100 مل"
+],
+"stock": 6
+},
+{
+"id": "ritual",
+"name": "مجموعة العناية الكاملة",
+"price": 1290,
+"old": 1480,
+"img": "assets/product-ritual.webp",
+"cat": "gifts",
+"variants": [
+"المجموعة الأساسية",
+"مع زيت أرغان"
+],
+"stock": 10
+},
+{
+"id": "square-spray",
+"name": "بخاخ عطر بغطاء نحاسي",
+"price": 690,
+"old": 0,
+"img": "assets/dar-square-spray.webp",
+"cat": "perfumes",
+"variants": [
+"قطعة"
+],
+"stock": 20
+},
+{
+"id": "sand-spray",
+"name": "بخاخ عطر مربع",
+"price": 795,
+"old": 0,
+"img": "assets/dar-sand-spray.webp",
+"cat": "perfumes",
+"variants": [
+"قطعة"
+],
+"stock": 20
+},
+{
+"id": "round-spray",
+"name": "زجاجة عطر بقطّارة",
+"price": 750,
+"old": 0,
+"img": "assets/dar-round-spray.webp",
+"cat": "perfumes",
+"variants": [
+"قطعة"
+],
+"stock": 20
+},
+{
+"id": "roll-set",
+"name": "طقم عبوات عطر رول",
+"price": 195,
+"old": 0,
+"img": "assets/dar-roll-set.webp",
+"cat": "perfumes",
+"variants": [
+"طقم"
+],
+"stock": 20
+},
+{
+"id": "amber-reeds",
+"name": "فواحة زجاجية كهرمانية",
+"price": 490,
+"old": 0,
+"img": "assets/dar-amber-reeds.webp",
+"cat": "gifts",
+"variants": [
+"قطعة"
+],
+"stock": 20
+},
+{
+"id": "clear-reeds",
+"name": "فواحة زجاجية شفافة",
+"price": 450,
+"old": 0,
+"img": "assets/dar-clear-reeds.webp",
+"cat": "gifts",
+"variants": [
+"قطعة"
+],
+"stock": 20
+},
+{
+"id": "candle-trio",
+"name": "ثلاث شموع في زجاج داكن",
+"price": 740,
+"old": 0,
+"img": "assets/dar-candle-trio.webp",
+"cat": "gifts",
+"variants": [
+"طقم"
+],
+"stock": 20
+},
+{
+"id": "glass-candle",
+"name": "شمعة في كوب كهرماني",
+"price": 290,
+"old": 0,
+"img": "assets/dar-glass-candle.webp",
+"cat": "gifts",
+"variants": [
+"قطعة"
+],
+"stock": 20
+},
+{
+"id": "serum-duo",
+"name": "ثنائي السيروم بقطّارة",
+"price": 495,
+"old": 0,
+"img": "assets/dar-serum-duo.webp",
+"cat": "skincare",
+"variants": [
+"طقم"
+],
+"stock": 20
+},
+{
+"id": "care-trio",
+"name": "طقم عبوات العناية",
+"price": 640,
+"old": 0,
+"img": "assets/dar-care-trio.webp",
+"cat": "gifts",
+"variants": [
+"طقم"
+],
+"stock": 20
+},
+{
+"id": "amber-dropper",
+"name": "عبوة قطّارة زجاجية",
+"price": 160,
+"old": 0,
+"img": "assets/dar-amber-dropper.webp",
+"cat": "skincare",
+"variants": [
+"قطعة"
+],
+"stock": 20
+},
+{
+"id": "pink-roller",
+"name": "رولر وجه وحجر غوا شا وردي",
+"price": 350,
+"old": 0,
+"img": "assets/dar-pink-roller.webp",
+"cat": "skincare",
+"variants": [
+"طقم"
+],
+"stock": 20
+},
+{
+"id": "silicone-pad",
+"name": "وسادة تنظيف سيليكون",
+"price": 125,
+"old": 0,
+"img": "assets/dar-silicone-pad.webp",
+"cat": "skincare",
+"variants": [
+"قطعة"
+],
+"stock": 20
+},
+{
+"id": "bar-set",
+"name": "تشكيلة صابون قالب",
+"price": 270,
+"old": 0,
+"img": "assets/dar-bar-set.webp",
+"cat": "skincare",
+"variants": [
+"طقم"
+],
+"stock": 20
+},
+{
+"id": "handmade-bars",
+"name": "ثنائي صابون يدوي",
+"price": 220,
+"old": 0,
+"img": "assets/dar-handmade-bars.webp",
+"cat": "skincare",
+"variants": [
+"طقم"
+],
+"stock": 20
+},
+{
+"id": "bath-bombs",
+"name": "كرات فوّارة للاستحمام",
+"price": 290,
+"old": 0,
+"img": "assets/dar-bath-bombs.webp",
+"cat": "skincare",
+"variants": [
+"طقم"
+],
+"stock": 20
+},
+{
+"id": "body-brush-duo",
+"name": "طقم أدوات الاستحمام",
+"price": 330,
+"old": 0,
+"img": "assets/dar-body-brush-duo.webp",
+"cat": "skincare",
+"variants": [
+"طقم"
+],
+"stock": 20
+},
+{
+"id": "pumice-duo",
+"name": "إسفنجة استحمام مسامية",
+"price": 210,
+"old": 0,
+"img": "assets/dar-pumice-duo.webp",
+"cat": "skincare",
+"variants": [
+"قطعة"
+],
+"stock": 20
+},
+{
+"id": "bath-sponge",
+"name": "إسفنجة استحمام أسطوانية",
+"price": 145,
+"old": 0,
+"img": "assets/dar-bath-sponge.webp",
+"cat": "skincare",
+"variants": [
+"قطعة"
+],
+"stock": 20
+},
+{
+"id": "green-gua-sha",
+"name": "رولر وجه وحجر غوا شا أخضر",
+"price": 340,
+"old": 0,
+"img": "assets/dar-green-gua-sha.webp",
+"cat": "skincare",
+"variants": [
+"طقم"
+],
+"stock": 20
+},
+{
+"id": "wood-musk",
+"name": "عود ومسك",
+"price": 1240,
+"old": 0,
+"img": "assets/dar-noir-wood.webp",
+"cat": "perfumes",
+"variants": [
+"50 مل"
+],
+"stock": 16
+},
+{
+"id": "rose-crystal",
+"name": "زجاج وردي",
+"price": 890,
+"old": 0,
+"img": "assets/dar-rose-crystal.webp",
+"cat": "perfumes",
+"variants": [
+"30 مل"
+],
+"stock": 22
+},
+{
+"id": "blush-musk",
+"name": "مسك وردي",
+"price": 980,
+"old": 1120,
+"img": "assets/dar-blush-veil.webp",
+"cat": "perfumes",
+"variants": [
+"50 مل"
+],
+"stock": 12
+},
+{
+"id": "stone-anemone",
+"name": "حجر وبنفسج",
+"price": 1150,
+"old": 0,
+"img": "assets/dar-stone-anemone.webp",
+"cat": "perfumes",
+"variants": [
+"50 مل"
+],
+"stock": 9
+},
+{
+"id": "warm-amber",
+"name": "عنبر دافئ",
+"price": 1320,
+"old": 0,
+"img": "assets/dar-amber-glass.webp",
+"cat": "perfumes",
+"variants": [
+"100 مل"
+],
+"stock": 11
+},
+{
+"id": "twin-shadow",
+"name": "ثنائي الظل",
+"price": 1480,
+"old": 1690,
+"img": "assets/dar-twin-shadow.webp",
+"cat": "perfumes",
+"variants": [
+"2 × 30 مل"
+],
+"stock": 7
+},
+{
+"id": "silk-amber",
+"name": "حرير كهرماني",
+"price": 1260,
+"old": 0,
+"img": "assets/dar-silk-amber.webp",
+"cat": "perfumes",
+"variants": [
+"50 مل"
+],
+"stock": 14
+},
+{
+"id": "incense-marble",
+"name": "بخور ومرمر",
+"price": 1390,
+"old": 0,
+"img": "assets/dar-incense-stone.webp",
+"cat": "perfumes",
+"variants": [
+"50 مل + بخور"
+],
+"stock": 8
+},
+{
+"id": "care-trio-white",
+"name": "طقم ثلاث قطع",
+"price": 1050,
+"old": 0,
+"img": "assets/dar-trio-gray.webp",
+"cat": "skincare",
+"variants": [
+"3 قطع"
+],
+"stock": 18
+},
+{
+"id": "mist-bottle",
+"name": "بخاخ مرطب",
+"price": 620,
+"old": 0,
+"img": "assets/dar-mist-bottle.webp",
+"cat": "skincare",
+"variants": [
+"150 مل"
+],
+"stock": 26
+},
+{
+"id": "amber-serum",
+"name": "سيروم كهرماني",
+"price": 740,
+"old": 0,
+"img": "assets/dar-amber-yellow-drops.webp",
+"cat": "skincare",
+"variants": [
+"30 مل"
+],
+"stock": 20
+},
+{
+"id": "marble-wash",
+"name": "غسول المرمر",
+"price": 480,
+"old": 0,
+"img": "assets/dar-marble-pump.webp",
+"cat": "skincare",
+"variants": [
+"250 مل"
+],
+"stock": 30
+},
+{
+"id": "linen-dropper",
+"name": "قطّارة كتان",
+"price": 690,
+"old": 0,
+"img": "assets/dar-dropper-linen.webp",
+"cat": "skincare",
+"variants": [
+"30 مل"
+],
+"stock": 15
+},
+{
+"id": "palm-serum",
+"name": "سيروم النخيل",
+"price": 560,
+"old": 0,
+"img": "assets/dar-palm-shadow.webp",
+"cat": "skincare",
+"variants": [
+"30 مل"
+],
+"stock": 24
+},
+{
+"id": "beige-lotion",
+"name": "لوشن بيج",
+"price": 520,
+"old": 0,
+"img": "assets/dar-beige-pump.webp",
+"cat": "skincare",
+"variants": [
+"200 مل"
+],
+"stock": 21
+},
+{
+"id": "morning-cream",
+"name": "كريم الصباح",
+"price": 810,
+"old": 0,
+"img": "assets/dar-gold-tray.webp",
+"cat": "skincare",
+"variants": [
+"50 مل"
+],
+"stock": 13
+},
+{
+"id": "reed-burlap",
+"name": "معطر أعواد",
+"price": 720,
+"old": 0,
+"img": "assets/dar-reed-burlap.webp",
+"cat": "gifts",
+"variants": [
+"100 مل"
+],
+"stock": 17
+},
+{
+"id": "reed-white",
+"name": "أعواد أبيض",
+"price": 640,
+"old": 0,
+"img": "assets/dar-reed-white.webp",
+"cat": "gifts",
+"variants": [
+"100 مل"
+],
+"stock": 19
+},
+{
+"id": "wood-candle",
+"name": "شمعة الخشب",
+"price": 580,
+"old": 0,
+"img": "assets/dar-candle-wood.webp",
+"cat": "gifts",
+"variants": [
+"180 جم"
+],
+"stock": 23
+},
+{
+"id": "oil-box",
+"name": "صندوق زيوت",
+"price": 1650,
+"old": 0,
+"img": "assets/dar-gift-oils.webp",
+"cat": "gifts",
+"variants": [
+"4 قطع"
+],
+"stock": 6
+},
+{
+"id": "incense-book",
+"name": "بخور وكتاب",
+"price": 430,
+"old": 0,
+"img": "assets/dar-incense-book.webp",
+"cat": "gifts",
+"variants": [
+"برطمان"
+],
+"stock": 28
+},
+{
+"id": "bath-salts",
+"name": "أملاح الحمام",
+"price": 390,
+"old": 0,
+"img": "assets/dar-bath-jars.webp",
+"cat": "gifts",
+"variants": [
+"4 × 120 جم"
+],
+"stock": 32
+}
+]
